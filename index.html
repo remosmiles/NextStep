@@ -17,7 +17,6 @@
             --uri-white: #FFFFFF;
             --uri-light-bg: #F4F5F7;
             --uri-light-border: #E2E4E9;
-            --kapo-blue: #003A70;
             --text-dark: #141417;
             --text-muted-dark: #52525B;
             --text-light: #F8FAFC;
@@ -37,10 +36,13 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background-color: var(--uri-white);
+            background-color: var(--uri-light-bg);
             color: var(--text-dark);
             line-height: 1.65;
             overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         h1, h2, h3, .font-display {
@@ -49,71 +51,178 @@
             letter-spacing: 0.5px;
         }
 
-        /* --- 1. INTRO ANIMATION (LASTWAGEN IM URNER DESIGN) --- */
+        /* =========================================================
+           1. UPGRADED SVG-LASTWAGEN INTRO ANIMATION
+           ========================================================= */
         #intro-overlay {
             position: fixed;
             inset: 0;
-            background: var(--uri-black);
+            background: radial-gradient(circle at 50% 45%, #181A22 0%, #09090B 75%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.7s ease, visibility 0.7s ease;
+            overflow: hidden;
+            transition: opacity 0.75s ease, visibility 0.75s ease;
         }
 
         #intro-overlay.hidden {
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
         }
 
-        .road {
+        .intro-stage {
+            position: relative;
             width: 100%;
-            max-width: 800px;
-            height: 5px;
-            background: repeating-linear-gradient(90deg, var(--uri-yellow) 0, var(--uri-yellow) 36px, transparent 36px, transparent 72px);
-            position: relative;
-            margin-top: 18px;
+            max-width: 960px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            overflow: hidden;
         }
 
-        .intro-truck {
-            font-size: 5rem;
+        .truck-motion-wrap {
             position: relative;
-            animation: driveAcross 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
-            filter: drop-shadow(0 0 18px rgba(255, 204, 0, 0.45));
+            width: 400px;
+            max-width: 90vw;
+            z-index: 3;
+            margin-bottom: -6px;
+            animation: truckDriveInOut 3.1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
         }
 
-        .intro-text {
-            margin-top: 28px;
-            color: var(--uri-yellow);
+        .truck-chassis-bounce {
+            animation: engineVibration 0.28s infinite alternate ease-in-out;
+        }
+
+        .wheel-rim {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinWheel 0.45s linear infinite;
+        }
+
+        .road-container {
+            width: 100%;
+            height: 22px;
+            background: #141418;
+            border-top: 2px solid #2E2E38;
+            border-bottom: 2px solid #23232B;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .road-dashes {
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 200%;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--uri-yellow) 0px,
+                var(--uri-yellow) 44px,
+                transparent 44px,
+                transparent 96px
+            );
+            animation: roadScroll 0.45s linear infinite;
+        }
+
+        .intro-caption {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .intro-caption-main {
+            color: var(--uri-white);
             font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.55rem;
             letter-spacing: 3px;
             text-transform: uppercase;
-            animation: pulseText 1s infinite alternate;
         }
 
-        @keyframes driveAcross {
-            0% { transform: translateX(-60vw) scaleX(-1); opacity: 0; }
-            20% { opacity: 1; }
-            75% { transform: translateX(0) scaleX(-1); opacity: 1; }
-            100% { transform: translateX(60vw) scaleX(-1); opacity: 0; }
+        .intro-caption-main span {
+            color: var(--uri-yellow);
         }
 
-        @keyframes pulseText {
-            from { opacity: 0.45; }
-            to { opacity: 1; }
+        .intro-progress-bar {
+            width: 260px;
+            height: 3px;
+            background: #27272A;
+            margin: 14px auto 0;
+            overflow: hidden;
         }
 
-        /* --- STICKY NAVBAR (BULLENPOWER STYLE) --- */
+        .intro-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--uri-yellow);
+            animation: fillProgress 3s ease forwards;
+        }
+
+        .intro-skip-btn {
+            position: absolute;
+            bottom: 28px;
+            right: 28px;
+            background: transparent;
+            color: var(--text-muted-light);
+            border: 1px solid #3F3F46;
+            padding: 7px 14px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .intro-skip-btn:hover {
+            color: var(--uri-yellow);
+            border-color: var(--uri-yellow);
+        }
+
+        @keyframes truckDriveInOut {
+            0%   { transform: translateX(-75vw); opacity: 0; }
+            18%  { opacity: 1; }
+            42%  { transform: translateX(-12px); opacity: 1; }
+            68%  { transform: translateX(12px); opacity: 1; }
+            100% { transform: translateX(85vw); opacity: 0; }
+        }
+
+        @keyframes engineVibration {
+            0%   { transform: translateY(0px); }
+            100% { transform: translateY(-1.8px); }
+        }
+
+        @keyframes spinWheel {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        @keyframes roadScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-96px); }
+        }
+
+        @keyframes fillProgress {
+            0%   { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* =========================================================
+           STICKY NAVBAR (BULLENPOWER STYLE)
+           ========================================================= */
         nav {
             position: sticky;
             top: 0;
             z-index: 500;
-            background: rgba(14, 14, 17, 0.96);
+            background: rgba(14, 14, 17, 0.97);
             backdrop-filter: blur(8px);
             border-bottom: 3px solid var(--uri-yellow);
-            padding: 14px 24px;
+            padding: 13px 24px;
         }
 
         .nav-inner {
@@ -123,7 +232,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 14px;
         }
 
         .nav-brand {
@@ -132,6 +241,7 @@
             gap: 12px;
             color: var(--uri-white);
             text-decoration: none;
+            cursor: pointer;
         }
 
         .brand-shield {
@@ -159,35 +269,45 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .nav-links a {
-            color: var(--uri-white);
-            text-decoration: none;
-            font-size: 0.9rem;
+        .nav-link-btn {
+            background: transparent;
+            border: none;
+            color: #E4E4E7;
+            padding: 8px 13px;
+            font-size: 0.86rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            transition: color 0.2s;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
         }
 
-        .nav-links a:hover {
+        .nav-link-btn:hover {
             color: var(--uri-yellow);
+        }
+
+        .nav-link-btn.active {
+            color: var(--uri-yellow);
+            border-bottom-color: var(--uri-yellow);
         }
 
         .nav-cta {
             background: var(--uri-yellow);
-            color: var(--uri-black) !important;
-            padding: 9px 18px;
-            font-weight: 700 !important;
+            color: var(--uri-black);
+            padding: 8px 16px;
+            font-weight: 700;
             border-radius: 3px;
             border: none;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             text-transform: uppercase;
             letter-spacing: 0.6px;
+            margin-left: 6px;
             transition: background 0.2s, transform 0.2s;
         }
 
@@ -196,11 +316,34 @@
             transform: translateY(-1px);
         }
 
-        /* --- HERO SECTION --- */
+        /* =========================================================
+           MULTI-PAGE SPA CONTAINER
+           ========================================================= */
+        main {
+            flex: 1;
+        }
+
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.35s ease;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           HOME PAGE: HERO + ÜBERSICHTS-HUB
+           ========================================================= */
         .hero {
             background: linear-gradient(135deg, #09090B 0%, #151720 65%, #1E202B 100%);
             color: var(--uri-white);
-            padding: 80px 24px 90px;
+            padding: 68px 24px 76px;
             position: relative;
             overflow: hidden;
         }
@@ -220,7 +363,7 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.35fr 0.65fr;
-            gap: 50px;
+            gap: 48px;
             align-items: center;
         }
 
@@ -234,7 +377,7 @@
             color: var(--uri-yellow);
             border: 1px solid var(--uri-yellow);
             padding: 6px 14px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
@@ -242,9 +385,9 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.8rem, 6vw, 4.6rem);
+            font-size: clamp(2.7rem, 5.8vw, 4.4rem);
             line-height: 0.98;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-weight: 800;
         }
 
@@ -254,20 +397,20 @@
 
         .hero-dialect {
             font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             color: #D4D4D8;
             letter-spacing: 1px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .quote-box {
             background: rgba(255, 255, 255, 0.04);
             border-left: 5px solid var(--uri-yellow);
-            padding: 20px 24px;
-            font-size: 1.05rem;
+            padding: 18px 22px;
+            font-size: 1.02rem;
             font-style: italic;
             color: #E4E4E7;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
 
         .hero-actions {
@@ -280,8 +423,8 @@
             background: var(--uri-yellow);
             color: var(--uri-black);
             border: 2px solid var(--uri-yellow);
-            padding: 15px 26px;
-            font-size: 0.95rem;
+            padding: 14px 24px;
+            font-size: 0.92rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -302,8 +445,8 @@
             background: transparent;
             color: var(--uri-white);
             border: 2px solid rgba(255, 255, 255, 0.35);
-            padding: 15px 26px;
-            font-size: 0.95rem;
+            padding: 14px 24px;
+            font-size: 0.92rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -320,19 +463,18 @@
             transform: translateY(-2px);
         }
 
-        /* Profilkarte im Hero */
         .hero-profile-card {
             background: var(--uri-dark-surface);
             border: 1px solid var(--uri-dark-border);
             border-top: 5px solid var(--uri-yellow);
-            padding: 28px;
+            padding: 26px;
             text-align: center;
         }
 
         .profile-photo-wrap {
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 18px;
+            width: 136px;
+            height: 136px;
+            margin: 0 auto 16px;
             border-radius: 50%;
             border: 4px solid var(--uri-yellow);
             overflow: hidden;
@@ -340,7 +482,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
         }
 
         .profile-photo-wrap img {
@@ -363,7 +504,7 @@
 
         .profile-rank {
             color: var(--uri-yellow);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -377,31 +518,133 @@
             border-top: 1px solid var(--uri-dark-border);
             padding-top: 14px;
             display: grid;
-            gap: 8px;
+            gap: 7px;
         }
 
         .profile-meta strong {
             color: var(--uri-white);
         }
 
-        /* --- SHARED SECTION STYLES --- */
+        /* Home Dashboard Hub Cards */
+        .hub-section {
+            padding: 64px 24px 80px;
+            background: var(--uri-light-bg);
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px;
+        }
+
+        .hub-card {
+            background: var(--uri-white);
+            border: 1px solid var(--uri-light-border);
+            border-top: 5px solid var(--uri-black);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--uri-yellow);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+        }
+
+        .hub-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .hub-icon {
+            font-size: 1.9rem;
+        }
+
+        .hub-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--uri-black);
+            background: var(--uri-yellow);
+            padding: 2px 9px;
+        }
+
+        .hub-card h3 {
+            font-size: 1.65rem;
+            color: var(--uri-black);
+            margin-bottom: 8px;
+        }
+
+        .hub-card p {
+            color: var(--text-muted-dark);
+            font-size: 0.94rem;
+            margin-bottom: 20px;
+        }
+
+        .hub-link {
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--uri-black);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hub-card:hover .hub-link {
+            color: #B48F00;
+        }
+
+        .hub-card.highlight-dark {
+            background: var(--uri-black);
+            color: var(--uri-white);
+            border-color: var(--uri-dark-border);
+            border-top-color: var(--uri-yellow);
+        }
+
+        .hub-card.highlight-dark h3 {
+            color: var(--uri-white);
+        }
+
+        .hub-card.highlight-dark p {
+            color: var(--text-muted-light);
+        }
+
+        .hub-card.highlight-dark .hub-link {
+            color: var(--uri-yellow);
+        }
+
+        /* =========================================================
+           SHARED SUBPAGE LAYOUT & NAVIGATION CONTROLS
+           ========================================================= */
         .section {
-            padding: 80px 24px;
+            padding: 50px 24px 75px;
         }
 
         .section-white {
             background: var(--uri-white);
             color: var(--text-dark);
+            min-height: 75vh;
         }
 
         .section-light {
             background: var(--uri-light-bg);
             color: var(--text-dark);
+            min-height: 75vh;
         }
 
         .section-dark {
             background: var(--uri-black);
             color: var(--uri-white);
+            min-height: 75vh;
         }
 
         .container {
@@ -409,8 +652,61 @@
             margin: 0 auto;
         }
 
+        .back-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--uri-light-border);
+            color: var(--text-dark);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--uri-black);
+            background: var(--uri-black);
+            color: var(--uri-yellow);
+        }
+
+        .section-dark .back-btn {
+            border-color: var(--uri-dark-border);
+            color: var(--uri-white);
+        }
+
+        .section-dark .back-btn:hover {
+            border-color: var(--uri-yellow);
+            background: var(--uri-yellow);
+            color: var(--uri-black);
+        }
+
+        .subpage-pager {
+            margin-top: 50px;
+            padding-top: 26px;
+            border-top: 1px solid var(--uri-light-border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .section-dark .subpage-pager {
+            border-top-color: var(--uri-dark-border);
+        }
+
         .section-header {
-            margin-bottom: 42px;
+            margin-bottom: 38px;
         }
 
         .section-eyebrow {
@@ -433,7 +729,7 @@
         .section-header h2 {
             font-size: clamp(2.1rem, 4vw, 3rem);
             line-height: 1.05;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .yellow-bar {
@@ -443,7 +739,9 @@
             margin-top: 10px;
         }
 
-        /* --- 2. INTERAKTIVE KARTE --- */
+        /* =========================================================
+           PAGE 1: INTERAKTIVE KARTE
+           ========================================================= */
         .map-wrapper {
             background: var(--uri-black);
             color: var(--uri-white);
@@ -515,7 +813,9 @@
             font-size: 0.96rem;
         }
 
-        /* --- 3. TAB-SEKTION --- */
+        /* =========================================================
+           PAGE 2: KOMPETENZEN (TABS)
+           ========================================================= */
         .tabs-nav {
             display: flex;
             border-bottom: 2px solid var(--uri-light-border);
@@ -547,23 +847,18 @@
         .tab-btn.active {
             color: var(--uri-black);
             border-bottom-color: var(--uri-yellow);
-            background: rgba(255, 204, 0, 0.12);
+            background: rgba(255, 204, 0, 0.14);
         }
 
         .tab-panel {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: pageFadeIn 0.3s ease;
         }
 
         .tab-panel.active {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 24px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .info-card {
@@ -592,7 +887,9 @@
             font-size: 0.95rem;
         }
 
-        /* --- 4. ZERTIFIKATE & ZEUGNIS-GRID --- */
+        /* =========================================================
+           PAGE 3: ZERTIFIKATE & ZEUGNISSE
+           ========================================================= */
         .cert-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -607,7 +904,6 @@
             flex-direction: column;
             justify-content: space-between;
             transition: all 0.25s ease;
-            position: relative;
         }
 
         .cert-card:hover {
@@ -649,7 +945,9 @@
             padding-top: 12px;
         }
 
-        /* --- 5. LEBENSLAUF TIMELINE --- */
+        /* =========================================================
+           PAGE 4: LEBENSLAUF
+           ========================================================= */
         .cv-layout {
             display: grid;
             grid-template-columns: 1.5fr 0.85fr;
@@ -669,7 +967,7 @@
 
         .timeline-item {
             position: relative;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
             background: var(--uri-light-bg);
             padding: 22px 24px;
             border: 1px solid var(--uri-light-border);
@@ -720,19 +1018,19 @@
         .cv-sidebar-box {
             background: var(--uri-black);
             color: var(--uri-white);
-            padding: 28px;
+            padding: 26px;
             border-top: 5px solid var(--uri-yellow);
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .cv-sidebar-box h3 {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             color: var(--uri-yellow);
             margin-bottom: 14px;
         }
 
         .skill-item {
-            margin-bottom: 14px;
+            margin-bottom: 13px;
             font-size: 0.92rem;
             color: #D4D4D8;
         }
@@ -743,7 +1041,9 @@
             margin-bottom: 2px;
         }
 
-        /* --- 6. MOTIVATIONSSCHREIBEN --- */
+        /* =========================================================
+           PAGE 5: MOTIVATIONSSCHREIBEN
+           ========================================================= */
         .letter-paper {
             background: var(--uri-white);
             border: 1px solid var(--uri-light-border);
@@ -788,12 +1088,15 @@
             color: var(--uri-black);
         }
 
-        /* --- FOOTER --- */
+        /* =========================================================
+           FOOTER
+           ========================================================= */
         footer {
             background: var(--uri-black);
             color: var(--uri-white);
             border-top: 5px solid var(--uri-yellow);
-            padding: 50px 24px 60px;
+            padding: 40px 24px 50px;
+            margin-top: auto;
         }
 
         .footer-inner {
@@ -809,24 +1112,41 @@
         .footer-col h4 {
             font-family: 'Barlow Condensed', sans-serif;
             color: var(--uri-yellow);
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .footer-col p {
             color: var(--text-muted-light);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.7;
         }
 
-        /* --- VERSTECKTER MATRIX BUTTON --- */
+        .footer-link-btn {
+            background: none;
+            border: none;
+            color: var(--uri-yellow);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 2px 0;
+            display: block;
+            text-align: left;
+        }
+
+        .footer-link-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           VERSTECKTER MATRIX BUTTON & MODALS
+           ========================================================= */
         #secret-matrix-btn {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: rgba(14, 14, 17, 0.85);
-            color: rgba(0, 255, 65, 0.55);
+            background: rgba(14, 14, 17, 0.88);
+            color: rgba(0, 255, 65, 0.6);
             border: 1px solid rgba(0, 255, 65, 0.3);
             padding: 8px 13px;
             font-family: 'Courier New', monospace;
@@ -843,7 +1163,6 @@
             box-shadow: 0 0 18px rgba(0, 255, 65, 0.5);
         }
 
-        /* --- MODALS --- */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -958,7 +1277,9 @@
             color: var(--uri-white);
         }
 
-        /* --- MATRIX OVERLAY & TIEFE ORDNERSTRUKTUR --- */
+        /* =========================================================
+           MATRIX OVERLAY & TIEFE ORDNERSTRUKTUR
+           ========================================================= */
         #matrix-overlay {
             position: fixed;
             inset: 0;
@@ -1070,456 +1391,739 @@
 </head>
 <body>
 
-    <!-- 1. INTRO ANIMATION -->
+    <!-- =========================================================
+         1. UPGRADED SVG-LASTWAGEN INTRO
+         ========================================================= -->
     <div id="intro-overlay">
-        <div class="intro-truck">🚛</div>
-        <div class="road"></div>
-        <div class="intro-text">Perspektivenwechsel // Richtung Kriminalpolizei Uri</div>
+        <div class="intro-stage">
+            <div class="truck-motion-wrap">
+                <svg viewBox="0 0 380 125" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="headlightBeam" x1="0%" y1="50%" x2="100%" y2="50%">
+                            <stop offset="0%" stop-color="#FFCC00" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#FFCC00" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="trailerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#272A36"/>
+                            <stop offset="100%" stop-color="#14161D"/>
+                        </linearGradient>
+                        <linearGradient id="cabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#323644"/>
+                            <stop offset="100%" stop-color="#161820"/>
+                        </linearGradient>
+                        <linearGradient id="windshieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.75"/>
+                            <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0.9"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Scheinwerfer-Lichtkegel -->
+                    <polygon points="304,80 380,62 380,114 304,92" fill="url(#headlightBeam)"/>
+
+                    <g class="truck-chassis-bounce">
+                        <!-- Auflieger (Trailer) -->
+                        <rect x="12" y="18" width="206" height="72" rx="4" fill="url(#trailerGrad)" stroke="#3F4454" stroke-width="2"/>
+                        <!-- Gelber Urner Zierstreifen -->
+                        <rect x="12" y="68" width="206" height="10" fill="#FFCC00"/>
+                        <!-- Konturlinien / Rippen auf Auflieger -->
+                        <line x1="55" y1="22" x2="55" y2="66" stroke="#2F3340" stroke-width="1.5"/>
+                        <line x1="100" y1="22" x2="100" y2="66" stroke="#2F3340" stroke-width="1.5"/>
+                        <line x1="145" y1="22" x2="145" y2="66" stroke="#2F3340" stroke-width="1.5"/>
+                        <line x1="190" y1="22" x2="190" y2="66" stroke="#2F3340" stroke-width="1.5"/>
+                        <!-- Beschriftung auf Auflieger -->
+                        <text x="115" y="51" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="3">SVZ ERSTFELD</text>
+                        <!-- Rotes Rücklicht -->
+                        <rect x="10" y="76" width="5" height="10" rx="1" fill="#EF4444"/>
+
+                        <!-- Unterbau / Chassis -->
+                        <rect x="20" y="90" width="265" height="9" rx="2" fill="#0E0E11"/>
+                        <!-- Kupplung zwischen Auflieger & Zugmaschine -->
+                        <rect x="218" y="76" width="12" height="16" fill="#27272A"/>
+
+                        <!-- Zugmaschine (Kabine) -->
+                        <path d="M 226 32 L 284 32 C 294 32 300 40 304 54 L 308 74 C 310 80 308 94 302 94 L 226 94 Z" fill="url(#cabGrad)" stroke="#474C5E" stroke-width="2"/>
+                        <!-- Windabweiser oben -->
+                        <path d="M 228 32 L 254 18 L 280 32 Z" fill="#1F222C" stroke="#3F4454" stroke-width="1.5"/>
+                        <!-- Windschutzscheibe -->
+                        <path d="M 262 39 L 287 39 C 292 39 296 46 299 58 L 262 58 Z" fill="url(#windshieldGrad)"/>
+                        <!-- Seitenfenster -->
+                        <rect x="234" y="40" width="22" height="18" rx="2" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+                        <!-- Gelber Akzentstreifen Kabine -->
+                        <rect x="226" y="68" width="80" height="8" fill="#FFCC00"/>
+                        <!-- Kühlergrill -->
+                        <rect x="296" y="78" width="10" height="3" fill="#71717A"/>
+                        <rect x="296" y="83" width="10" height="3" fill="#71717A"/>
+                        <!-- LED-Scheinwerfer vorne -->
+                        <rect x="301" y="79" width="7" height="8" rx="2" fill="#FEF08A"/>
+                        <!-- Rundumleuchte (Warnlicht) -->
+                        <rect x="258" y="13" width="10" height="5" rx="2" fill="#FFCC00"/>
+                    </g>
+
+                    <!-- 4 Animierte Räder -->
+                    <!-- Rad 1 (Trailer hinten) -->
+                    <g transform="translate(48, 99)">
+                        <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
+                        <g class="wheel-rim">
+                            <circle r="7.5" fill="#71717A"/>
+                            <line x1="-6" y1="0" x2="6" y2="0" stroke="#18181B" stroke-width="2"/>
+                            <line x1="0" y1="-6" x2="0" y2="6" stroke="#18181B" stroke-width="2"/>
+                            <circle r="2.5" fill="#FFCC00"/>
+                        </g>
+                    </g>
+                    <!-- Rad 2 (Trailer) -->
+                    <g transform="translate(86, 99)">
+                        <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
+                        <g class="wheel-rim">
+                            <circle r="7.5" fill="#71717A"/>
+                            <line x1="-6" y1="0" x2="6" y2="0" stroke="#18181B" stroke-width="2"/>
+                            <line x1="0" y1="-6" x2="0" y2="6" stroke="#18181B" stroke-width="2"/>
+                            <circle r="2.5" fill="#FFCC00"/>
+                        </g>
+                    </g>
+                    <!-- Rad 3 (Zugmaschine hinten) -->
+                    <g transform="translate(236, 99)">
+                        <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
+                        <g class="wheel-rim">
+                            <circle r="7.5" fill="#71717A"/>
+                            <line x1="-6" y1="0" x2="6" y2="0" stroke="#18181B" stroke-width="2"/>
+                            <line x1="0" y1="-6" x2="0" y2="6" stroke="#18181B" stroke-width="2"/>
+                            <circle r="2.5" fill="#FFCC00"/>
+                        </g>
+                    </g>
+                    <!-- Rad 4 (Zugmaschine vorne) -->
+                    <g transform="translate(284, 99)">
+                        <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
+                        <g class="wheel-rim">
+                            <circle r="7.5" fill="#71717A"/>
+                            <line x1="-6" y1="0" x2="6" y2="0" stroke="#18181B" stroke-width="2"/>
+                            <line x1="0" y1="-6" x2="0" y2="6" stroke="#18181B" stroke-width="2"/>
+                            <circle r="2.5" fill="#FFCC00"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="road-container">
+                <div class="road-dashes"></div>
+            </div>
+        </div>
+
+        <div class="intro-caption">
+            <div class="intro-caption-main">Perspektivenwechsel <span>// Richtung Kriminalpolizei Uri</span></div>
+            <div class="intro-progress-bar">
+                <div class="intro-progress-fill"></div>
+            </div>
+        </div>
+
+        <button class="intro-skip-btn" onclick="skipIntro()">Überspringen &rarr;</button>
     </div>
 
-    <!-- STICKY NAVIGATION -->
+    <!-- =========================================================
+         STICKY NAVIGATION
+         ========================================================= -->
     <nav>
         <div class="nav-inner">
-            <a href="#" class="nav-brand">
+            <div class="nav-brand" onclick="navigateTo('home')">
                 <div class="brand-shield">UR</div>
                 <div class="brand-text">REMO TRESCH <span>// KRIPO 2027</span></div>
-            </a>
+            </div>
             <div class="nav-links">
-                <a href="#route">Route</a>
-                <a href="#kompetenzen">Kompetenzen</a>
-                <a href="#zertifikate">Zertifikate</a>
-                <a href="#lebenslauf">Lebenslauf</a>
-                <a href="#motivation">Motivation</a>
+                <button class="nav-link-btn active" data-page="home" onclick="navigateTo('home')">Home</button>
+                <button class="nav-link-btn" data-page="route" onclick="navigateTo('route')">Route</button>
+                <button class="nav-link-btn" data-page="kompetenzen" onclick="navigateTo('kompetenzen')">Kompetenzen</button>
+                <button class="nav-link-btn" data-page="zertifikate" onclick="navigateTo('zertifikate')">Zertifikate</button>
+                <button class="nav-link-btn" data-page="lebenslauf" onclick="navigateTo('lebenslauf')">Lebenslauf</button>
+                <button class="nav-link-btn" data-page="motivation" onclick="navigateTo('motivation')">Motivation</button>
                 <button class="nav-cta" onclick="openModal('law-modal')">§ StGB / StPO</button>
             </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header class="hero">
-        <div class="hero-inner">
-            <div>
-                <div class="hero-kicker">Interne Bewerbung | Ermittler Kriminalpolizei Uri (ab 01.01.2027)</div>
-                <h1>Viele Wege führen <span>nach Rom.</span></h1>
-                <div class="hero-dialect">Führungserfahrung im Gepäck. Ermittlungsgeist im Fokus. – Miär fir Üri.</div>
-
-                <div class="quote-box">
-                    «Viele Wege führen nach Rom. Auch wenn das Ziel manchmal unerreichbar scheint – wenn man immer dran bleibt, führt der Traum einen eines Tages ans Ziel. Mit Resilienz und einem eisernen Willen.»
-                </div>
-
-                <div class="hero-actions">
-                    <button class="btn-primary" onclick="openModal('truck-modal')">
-                        <span>🚛</span> Vom Schichtchef SVZ zum Ermittler
-                    </button>
-                    <button class="btn-secondary" onclick="openModal('law-modal')">
-                        <span>⚖️</span> § Wichtige StGB &amp; StPO Artikel
-                    </button>
-                </div>
-            </div>
-
-            <!-- Profilkarte rechts -->
-            <div class="hero-profile-card">
-                <div class="profile-photo-wrap">
-                    <img src="profil.jpg" alt="Remo Tresch" onerror="this.style.display='none'; document.getElementById('fallback-initials').style.display='block';">
-                    <span id="fallback-initials" class="profile-initials" style="display:none;">RT</span>
-                </div>
-                <h3>Remo Tresch</h3>
-                <div class="profile-rank">Wachtmeister | Schichtchef SVZ Erstfeld</div>
-                <div class="profile-meta">
-                    <div><strong>Dienstjahre:</strong> 12+ Jahre Kantonspolizei Uri</div>
-                    <div><strong>Wohnort:</strong> 6460 Altdorf UR (Silenen UR)</div>
-                    <div><strong>Nebenamt:</strong> PSI &amp; DSG Instruktor, Content SVZ</div>
-                    <div><strong>Ehemalig:</strong> Sondergruppe Verhandlung (VG)</div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- 2. INTERAKTIVE KARTE -->
-    <section id="route" class="section section-white">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Stationen &amp; Werdegang</span>
-                <h2>Meine Route ans Ziel</h2>
-                <p style="color: var(--text-muted-dark); max-width: 700px;">Jede Station bei der Kantonspolizei Uri hat mein Fundament für die Ermittlungsarbeit geschärft. Starte die Animation oder klicke direkt auf eine Station.</p>
-                <div class="yellow-bar"></div>
-            </div>
-
-            <div class="map-wrapper">
-                <div class="map-controls">
-                    <span style="color: var(--text-muted-light); font-size: 0.95rem;">Interaktive Karte: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Rom (Kriminalpolizei Uri)</span>
-                    <button class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;" onclick="animateRoute()">▶ Route abfahren</button>
-                </div>
-
-                <div class="map-svg-container">
-                    <svg class="route-map" viewBox="0 0 800 340">
-                        <path id="path-1" d="M 80 260 Q 170 200 260 220" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-dasharray="7,7"/>
-                        <path id="path-2" d="M 260 220 Q 450 220 700 80" stroke="#FFCC00" stroke-width="4" fill="none" stroke-dasharray="7,7"/>
-
-                        <path d="M 260 220 L 380 90" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
-                        <path d="M 260 220 L 470 150" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
-                        <path d="M 260 220 L 420 285" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
-
-                        <g class="map-node" onclick="showStation('flueelen')">
-                            <circle cx="80" cy="260" r="11" fill="#FFFFFF" stroke="#FFCC00" stroke-width="3"/>
-                            <text x="80" y="290" text-anchor="middle" class="node-label">Werkhof Flüelen</text>
-                            <text x="80" y="306" text-anchor="middle" class="node-sub">BVP / Frontpolizei</text>
-                        </g>
-
-                        <g class="map-node" onclick="showStation('erstfeld')">
-                            <circle cx="260" cy="220" r="12" fill="#FFCC00" stroke="#FFFFFF" stroke-width="3"/>
-                            <text x="260" y="252" text-anchor="middle" class="node-label">SVZ Erstfeld</text>
-                            <text x="260" y="268" text-anchor="middle" class="node-sub">Schichtchef (Wm)</text>
-                        </g>
-
-                        <g class="map-node" onclick="showStation('verhandler')">
-                            <circle cx="380" cy="90" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
-                            <text x="380" y="70" text-anchor="middle" class="node-label">Verhandler (VG)</text>
-                            <text x="380" y="54" text-anchor="middle" class="node-sub">Schwyz / ZPK Kurs 1 &amp; 2</text>
-                        </g>
-
-                        <g class="map-node" onclick="showStation('psi')">
-                            <circle cx="470" cy="150" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
-                            <text x="530" y="154" text-anchor="start" class="node-label">PSI &amp; DSG Instruktor</text>
-                            <text x="530" y="168" text-anchor="start" class="node-sub">Persönliche Sicherheit / Taser</text>
-                        </g>
-
-                        <g class="map-node" onclick="showStation('content')">
-                            <circle cx="420" cy="285" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
-                            <text x="420" y="312" text-anchor="middle" class="node-label">Content Creating SVZ</text>
-                            <text x="420" y="328" text-anchor="middle" class="node-sub">Digital &amp; Kommunikation</text>
-                        </g>
-
-                        <g class="map-node" onclick="showStation('rom')">
-                            <circle cx="700" cy="80" r="16" fill="#FFCC00" stroke="#FFFFFF" stroke-width="3"/>
-                            <text x="700" y="48" text-anchor="middle" class="node-label" style="fill:#FFCC00; font-size:15px;">🏛️ ROM (KRIPO URI)</text>
-                            <text x="700" y="114" text-anchor="middle" class="node-sub">Ziel: Ermittler ab 01.01.2027</text>
-                        </g>
-
-                        <text id="map-car" x="80" y="255" font-size="22" style="opacity:0;">🚓</text>
-                        <text id="map-truck" x="260" y="215" font-size="24" style="opacity:0;">🚛</text>
-                    </svg>
-                </div>
-
-                <div class="station-info-box" id="station-info">
-                    <h3>🏛️ Ziel: Ermittler Kriminalpolizei Uri</h3>
-                    <p>Klicke auf eine beliebige Station auf der Karte, um zu sehen, welche konkreten Kompetenzen ich von dort mitbringe.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. TAB-SEKTION -->
-    <section id="kompetenzen" class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Einsatzbereit ab Tag 1</span>
-                <h2>Warum ich für die Kripo bereit bin</h2>
-                <div class="yellow-bar"></div>
-            </div>
-
-            <div class="tabs-nav">
-                <button class="tab-btn active" onclick="switchTab('tab-ajour', this)">myABI &amp; Recht à jour</button>
-                <button class="tab-btn" onclick="switchTab('tab-svz', this)">Einvernahme-Praxis SVZ</button>
-                <button class="tab-btn" onclick="switchTab('tab-kripo', this)">Kripo-Profil &amp; Stärken</button>
-            </div>
-
-            <div id="tab-ajour" class="tab-panel active">
-                <div class="info-card">
-                    <h4>📂 Nie von myABI abgekoppelt</h4>
-                    <p>Obwohl im SVZ-Alltag hauptsächlich mit dem Journal gearbeitet wird, habe ich mich bewusst nie von <strong>myABI</strong> abgekoppelt. Ich weiss genau, wie die Programme funktionieren und bin ohne lange Anlaufzeit arbeitsfähig.</p>
-                </div>
-                <div class="info-card">
-                    <h4>⚖️ StPO &amp; StGB laufend frisch gehalten</h4>
-                    <p>Ich halte mein Fachwissen in der <strong>Strafprozessordnung (StPO)</strong> und im <strong>Strafgesetzbuch (StGB)</strong> kontinuierlich aktuell – von Belehrungspflichten über Beweismittelsicherung bis zu Zwangsmassnahmen.</p>
-                </div>
-                <div class="info-card">
-                    <h4>💻 Hohe digitale Affinität</h4>
-                    <p>Ausgeprägte IT- und Web-Kompetenzen (HTML, CSS, JavaScript, KI-Tools, moderne Datenanalyse) helfen mir, mich rasch in komplexe digitale Sachverhalte und neue Ermittlungstools einzuarbeiten.</p>
-                </div>
-            </div>
-
-            <div id="tab-svz" class="tab-panel">
-                <div class="info-card">
-                    <h4>🗣️ Qualifizierte FIAZ-Einvernahmen</h4>
-                    <p>Als Schichtchef führe ich anspruchsvolle Einvernahmen bei schweren, qualifizierten FIAZ-Fällen durch – unter sauberer Beachtung der StPO, präziser Protokollierung und klarer Struktur.</p>
-                </div>
-                <div class="info-card">
-                    <h4>🚛 Manipulierte Schwerfahrzeuge</h4>
-                    <p>Bei aufgedeckten Fahrzeug- oder Tachograph-Manipulationen übernehme ich die Beschuldigten-Einvernahmen, konfrontiere gezielt mit Beweismitteln und arbeite den subjektiven Tatbestand heraus.</p>
-                </div>
-                <div class="info-card">
-                    <h4>🧠 Analytisches Denken &amp; Compliance</h4>
-                    <p>Tägliche Arbeit mit hochkomplexen gesetzlichen Vorschriften (ARV, SDR/ADR, SVG) schult das Auge fürs Detail, lückenlose Dokumentation und enge Schnittstellenarbeit mit der Staatsanwaltschaft.</p>
-                </div>
-            </div>
-
-            <div id="tab-kripo" class="tab-panel">
-                <div class="info-card">
-                    <h4>🎯 Langjährige Verhandler-Erfahrung</h4>
-                    <p>Sechs Jahre in der Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) haben mein Gespür für Menschen, strategischen Gesprächsaufbau, aktives Zuhören und Belastbarkeit in Hochstress-Situationen geprägt.</p>
-                </div>
-                <div class="info-card">
-                    <h4>💊 BTM-Ausbildung &amp; Kriminalistik</h4>
-                    <p>Absolvierter SPI-Grundkurs Betäubungsmittelkriminalität (Niveau I, 2023) sowie starke Grundlagen aus der IPH (Kriminaltechnik 5.50, Strafrecht AT &amp; BT 5.50, Häusliche Gewalt 5.5).</p>
-                </div>
-                <div class="info-card">
-                    <h4>🔥 Bewusste Entscheidung für die Fallarbeit</h4>
-                    <p>Meine Führungserfahrung als Schichtchef und mein FLG-I-Diplom bleiben mein Fundament. Gleichzeitig brenne ich dafür, mich in der Mannschaft wieder tief in spannende Fälle reinzubeissen.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. ZERTIFIKATE, DIPLOME & ZEUGNISSE -->
-    <section id="zertifikate" class="section section-dark">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Belegte Qualifikationen</span>
-                <h2>Diplome, Zertifikate &amp; Zeugnis-Highlights</h2>
-                <p style="color: var(--text-muted-light); max-width: 720px;">Auszug aus meinen absolvierten SPI-Ausbildungen, Prüfungen und Fachzeugnissen – alle Dokumente liegen vollständig vor.</p>
-                <div class="yellow-bar"></div>
-            </div>
-
-            <div class="cert-grid">
-                <div class="cert-card">
+    <main>
+        <!-- =========================================================
+             SEITE 0: HOME (AUFGERÄUMTE STARTSEITE & DOSSIER-HUB)
+             ========================================================= -->
+        <div id="page-home" class="page-view active">
+            <header class="hero">
+                <div class="hero-inner">
                     <div>
-                        <span class="cert-badge">SPI Zertifikat | Mai 2023</span>
-                        <h3>Betäubungsmittelkriminalität (Niveau I)</h3>
-                        <p>Grundwissen über illegale Drogen &amp; Vorläuferstoffe sowie rechtliche, taktische und technische Mittel (Verstecke, Vorgehensweisen, Praxisfälle).</p>
-                    </div>
-                    <div class="cert-footer">Schweizerisches Polizei-Institut, Neuchâtel</div>
-                </div>
+                        <div class="hero-kicker">Interne Bewerbung | Ermittler Kriminalpolizei Uri (ab 01.01.2027)</div>
+                        <h1>Viele Wege führen <span>nach Rom.</span></h1>
+                        <div class="hero-dialect">Führungserfahrung im Gepäck. Ermittlungsgeist im Fokus. – Miär fir Üri.</div>
 
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">SPI Diplom | Jan. 2025</span>
-                        <h3>Führungslehrgang I (FLG I)</h3>
-                        <p>Erste Führungsebene: Einsatz-, Betriebs- und Personalführung, Kommunikation, Selbstmanagement und Umgang mit Stress (2 Lernzielüberprüfungen bestanden).</p>
-                    </div>
-                    <div class="cert-footer">16.12.2024 – 31.01.2025 | SPI</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">IPH Hitzkirch | Aug. 2014</span>
-                        <h3>Schlusszeugnis Note 5.00</h3>
-                        <p><strong>0 Absenztage.</strong> Highlights: Kriminaltechnik <strong>5.50</strong>, Strafrecht AT &amp; BT <strong>5.50</strong>, Kriminaltaktik <strong>5.00</strong>, Sicherheit <strong>5.50</strong>, Schusswaffengebrauch <strong>6.00</strong>.</p>
-                    </div>
-                    <div class="cert-footer">Lehrgang Polizist 2013-2 | IPH</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">Eidg. Fachausweis | Feb. 2015</span>
-                        <h3>Berufsprüfung Polizist (Note 4.7)</h3>
-                        <p>Bestandener Eidg. Fachausweis. Besonders stark in Häuslicher Gewalt (<strong>5.5</strong>), Berufsethik Fallbeispielen (<strong>5.5</strong>) und Verkehrsunfall (<strong>5.0</strong>).</p>
-                    </div>
-                    <div class="cert-footer">Session 21-15 | Hitzkirch</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">SPI Zertifikat | April 2026</span>
-                        <h3>DSG (Taser) Ausbilder</h3>
-                        <p>Schriftlicher &amp; praktisch-pädagogischer Test bestanden. Berechtigt zur Durchführung von Grundkursen und Prüfungen für Anwender/-innen.</p>
-                    </div>
-                    <div class="cert-footer">14. – 15.04.2026 | SPI</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">SPI Zertifikat | 2019 &amp; 2024</span>
-                        <h3>Persönliche Sicherheit (PSI) Ausbilder</h3>
-                        <p>Module 1 &amp; 2 (2019) sowie erfolgreiche Rezertifizierung / Weiterbildung (Januar 2024) für taktische Ausbildung und Eigensicherung.</p>
-                    </div>
-                    <div class="cert-footer">Schweizerisches Polizei-Institut</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">SPI Zertifikat | Nov. 2025</span>
-                        <h3>Schwerverkehrskurs</h3>
-                        <p>Vertieftes Fachwissen im Strassenverkehrsrecht und bei Kontrollen schwerer Nutzfahrzeuge – zertifiziert als polizeilicher Schwerverkehrsspezialist.</p>
-                    </div>
-                    <div class="cert-footer">24. – 28.11.2025 | SPI</div>
-                </div>
-
-                <div class="cert-card">
-                    <div>
-                        <span class="cert-badge">Nebenamt | 2020 – 2025</span>
-                        <h3>Verhandler ZPK (Kurs 1 &amp; 2)</h3>
-                        <p>Spezialist für Deeskalation, strategischen Gesprächsaufbau, Gefährdungsbeurteilung und Gefährderansprachen in kritischen Stresssituationen.</p>
-                    </div>
-                    <div class="cert-footer">6 Jahre Sondergruppe Verhandlung</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. LEBENSLAUF -->
-    <section id="lebenslauf" class="section section-white">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Curriculum Vitae</span>
-                <h2>Lebenslauf</h2>
-                <div class="yellow-bar"></div>
-            </div>
-
-            <div class="cv-layout">
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <span class="timeline-date">November 2024 – heute</span>
-                        <div class="timeline-role">Wachtmeister / Schichtchef SVZ – Kantonspolizei Uri</div>
-                        <ul class="timeline-list">
-                            <li>Operative Schichtleitung und Personalführung im Schwerverkehrszentrum Erstfeld.</li>
-                            <li>Durchführung anspruchsvoller Einvernahmen (u. a. qualifizierte FIAZ und manipulierte Nutzfahrzeuge).</li>
-                            <li>Tägliche Verantwortung für die lückenlose Einhaltung komplexer gesetzlicher Vorschriften (Prozess-Compliance &amp; Rechtssicherheit).</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Januar 2026 – heute</span>
-                        <div class="timeline-role">Social Media Verantwortlicher &amp; Content Creator SVZ</div>
-                        <ul class="timeline-list">
-                            <li>Verantwortung für den modernen, transparenten digitalen Auftritt der Abteilung SVZ.</li>
-                            <li>Eigenständige Konzeption, Dreh und Schnitt von Kampagnen zur Sensibilisierung und Öffentlichkeitsarbeit.</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">September 2019 – heute</span>
-                        <div class="timeline-role">PSI Instruktor (Nebenamt)</div>
-                        <ul class="timeline-list">
-                            <li>Planung und Durchführung der jährlichen Aus- und Weiterbildung in operativen Sicherheitsmodulen (inkl. DSG/Taser-Ausbildung ab 2026).</li>
-                            <li>Klare Vermittlung von Sicherheitsvorschriften, Prozessabläufen und Interventionstaktiken.</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Januar 2020 – Dezember 2025</span>
-                        <div class="timeline-role">Verhandler – Sondergruppe Verhandlung (Nebenamt, ZPK Kurs 1 &amp; 2)</div>
-                        <ul class="timeline-list">
-                            <li>Krisen- und Incident-Management: Spezialist für Deeskalation und lösungsorientierte Kommunikation in kritischen Stresssituationen.</li>
-                            <li>Gefährdungsbeurteilung und direkte psychologische Kompetenz bei heiklen Interventionen und Gefährderansprachen.</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Mai 2014 – November 2024</span>
-                        <div class="timeline-role">Polizist – Bereitschafts- und Verkehrspolizei (BVP), Kantonspolizei Uri</div>
-                        <ul class="timeline-list">
-                            <li>Über 10 Jahre operative Front- und Einsatzerfahrung ab Werkhof Flüelen.</li>
-                            <li>Leitung erster Einsatzkräfte bei unvorhergesehenen Vorfällen, Tatbestandsaufnahmen, Erstermittlungen und enge Zusammenarbeit mit Behörden.</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Oktober 2013 – August 2014</span>
-                        <div class="timeline-role">Polizeiausbildung – Interkantonale Polizeischule Hitzkirch (IPH)</div>
-                        <ul class="timeline-list">
-                            <li>Abschluss mit Gesamtnote 5.00 (0 Absenztage), anschliessend Eidg. Fachausweis Polizist (Februar 2015, Note 4.7).</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Oktober 2012 – September 2013</span>
-                        <div class="timeline-role">Infanterist Durchdiener (Schweizer Armee)</div>
-                        <ul class="timeline-list">
-                            <li>Funktion: Panzerfaust-Spezialist (300 Diensttage am Stück absolviert).</li>
-                        </ul>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">2009 – 2012</span>
-                        <div class="timeline-role">Berufslehre Bäcker-Konditor EFZ &amp; Gerüstbauer</div>
-                        <ul class="timeline-list">
-                            <li>Mai 2012 – Okt. 2012: Gerüstbauer bei Schuler Gerüstbau.</li>
-                            <li>Aug. 2009 – Mai 2012: Berufslehre als Bäcker-Konditor bei Bäckerei Herger GmbH, Attinghausen (EFZ Gesamtnote 4.9).</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="cv-sidebar-box">
-                        <h3>Kurzprofil Kripo</h3>
-                        <p style="font-size: 0.93rem; color: #D4D4D8;">
-                            Polizeiliche Führungspersönlichkeit mit über 12 Jahren operativer Erfahrung an der Front und aktueller Verantwortung als Schichtchef. Vereint Krisenkommunikation (Verhandler ZPK), taktische Sicherheit (PSI/DSG), solide Rechts- und BTM-Grundlagen sowie ausgeprägte digitale Kompetenz mit dem klaren Ziel, komplexe Fälle in der Kriminalpolizei Uri akribisch aufzuklären.
-                        </p>
-                    </div>
-
-                    <div class="cv-sidebar-box">
-                        <h3>Digitale Kompetenzen &amp; Sprachen</h3>
-                        <div class="skill-item">
-                            <strong>Polizeiprogramme</strong>
-                            myABI (stets à jour), Journal, MS-Office (Word, Excel, PowerPoint, Outlook)
+                        <div class="quote-box">
+                            «Viele Wege führen nach Rom. Auch wenn das Ziel manchmal unerreichbar scheint – wenn man immer dran bleibt, führt der Traum einen eines Tages ans Ziel. Mit Resilienz und einem eisernen Willen.»
                         </div>
-                        <div class="skill-item">
-                            <strong>Web &amp; Technik</strong>
-                            HTML, CSS, JavaScript, GitHub &amp; Vercel (mit KI-Unterstützung), moderne KI-Tools
-                        </div>
-                        <div class="skill-item">
-                            <strong>Medien &amp; Drohne</strong>
-                            Videoproduktion, digitaler Schnitt, Kamera- und Drohnentechnik (DJI)
-                        </div>
-                        <div class="skill-item">
-                            <strong>Sprachen</strong>
-                            Deutsch (Muttersprache), Englisch (gut), Italienisch (Kenntnisse vorhanden)
+
+                        <div class="hero-actions">
+                            <button class="btn-primary" onclick="navigateTo('route')">
+                                <span>🗺️</span> Bewerbungs-Route starten
+                            </button>
+                            <button class="btn-secondary" onclick="openModal('truck-modal')">
+                                <span>🚛</span> SVZ vs. Kripo Vergleich
+                            </button>
                         </div>
                     </div>
 
-                    <div class="cv-sidebar-box">
-                        <h3>Belastbarkeit &amp; Ausgleich</h3>
-                        <div class="skill-item">
-                            <strong>Kraft &amp; Ausdauer (4–5x/Woche)</strong>
-                            Konsequentes Krafttraining sowie strukturierte Laufvorbereitung auf den Halbmarathon.
+                    <div class="hero-profile-card">
+                        <div class="profile-photo-wrap">
+                            <img src="profil.jpg" alt="Remo Tresch" onerror="this.style.display='none'; document.getElementById('fallback-initials').style.display='block';">
+                            <span id="fallback-initials" class="profile-initials" style="display:none;">RT</span>
                         </div>
-                        <div class="skill-item">
-                            <strong>Kampfsport (seit 2011)</strong>
-                            MMA, Kickboxen &amp; Grappling inkl. Turniererfahrung – höchste mentale und physische Stressresistenz.
+                        <h3>Remo Tresch</h3>
+                        <div class="profile-rank">Wachtmeister | Schichtchef SVZ Erstfeld</div>
+                        <div class="profile-meta">
+                            <div><strong>Dienstjahre:</strong> 12+ Jahre Kantonspolizei Uri</div>
+                            <div><strong>Wohnort:</strong> 6460 Altdorf UR (Silenen UR)</div>
+                            <div><strong>Nebenamt:</strong> PSI &amp; DSG Instruktor, Content SVZ</div>
+                            <div><strong>Ehemalig:</strong> Sondergruppe Verhandlung (VG)</div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </header>
 
-    <!-- 6. MOTIVATIONSSCHREIBEN -->
-    <section id="motivation" class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow">Persönliche Motivation</span>
-                <h2>Motivationsschreiben</h2>
-                <div class="yellow-bar"></div>
-            </div>
+            <!-- Dossier-Hub auf der Home-Seite -->
+            <section class="hub-section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-eyebrow">Interaktives Bewerbungsdossier</span>
+                        <h2>Wähle deinen Einstieg</h2>
+                        <p style="color: var(--text-muted-dark); max-width: 680px;">Alles kompakt strukturiert: Klicke auf einen Bereich, um die jeweilige Seite direkt zu öffnen.</p>
+                        <div class="yellow-bar"></div>
+                    </div>
 
-            <div class="letter-paper">
-                <div class="letter-meta">
-                    <div><strong>Von:</strong> Wm Remo Tresch, Attinghauserstrasse 32, 6460 Altdorf UR</div>
-                    <div><strong>Stelle:</strong> Ermittler Kriminalpolizei Uri (Stellenantritt 01.01.2027)</div>
+                    <div class="hub-grid">
+                        <button class="hub-card" onclick="navigateTo('route')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">🗺️</span>
+                                    <span class="hub-num">01</span>
+                                </div>
+                                <h3>Meine Route ans Ziel</h3>
+                                <p>Interaktive Karte vom Werkhof Flüelen über das SVZ Erstfeld, Verhandler &amp; PSI bis nach Rom (Kriminalpolizei Uri).</p>
+                            </div>
+                            <span class="hub-link">Karte öffnen &rarr;</span>
+                        </button>
+
+                        <button class="hub-card" onclick="navigateTo('kompetenzen')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">💻</span>
+                                    <span class="hub-num">02</span>
+                                </div>
+                                <h3>Kompetenzen &amp; myABI</h3>
+                                <p>Warum ich trotz SVZ bei myABI, StPO &amp; StGB stets à jour blieb und regelmässig anspruchsvolle Einvernahmen führe.</p>
+                            </div>
+                            <span class="hub-link">Kompetenzen ansehen &rarr;</span>
+                        </button>
+
+                        <button class="hub-card" onclick="navigateTo('zertifikate')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">🏅</span>
+                                    <span class="hub-num">03</span>
+                                </div>
+                                <h3>Zertifikate &amp; Zeugnisse</h3>
+                                <p>BTM-Grundkurs, FLG I Diplom, DSG/Taser- &amp; PSI-Ausbilder sowie IPH-Schlusszeugnis (Note 5.00, 0 Absenztage).</p>
+                            </div>
+                            <span class="hub-link">Qualifikationen öffnen &rarr;</span>
+                        </button>
+
+                        <button class="hub-card" onclick="navigateTo('lebenslauf')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">📄</span>
+                                    <span class="hub-num">04</span>
+                                </div>
+                                <h3>Lebenslauf</h3>
+                                <p>Kompletter beruflicher Werdegang, Nebenämter, digitale IT-Stärken, Sprachen sowie sportliche Belastbarkeit.</p>
+                            </div>
+                            <span class="hub-link">Lebenslauf lesen &rarr;</span>
+                        </button>
+
+                        <button class="hub-card" onclick="navigateTo('motivation')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">✉️</span>
+                                    <span class="hub-num">05</span>
+                                </div>
+                                <h3>Motivationsschreiben</h3>
+                                <p>Persönlich und auf den Punkt: Mein Wunsch nach echter Erfüllung, Freude am Ermitteln und Rätsellösen.</p>
+                            </div>
+                            <span class="hub-link">Schreiben lesen &rarr;</span>
+                        </button>
+
+                        <button class="hub-card highlight-dark" onclick="openModal('law-modal')">
+                            <div>
+                                <div class="hub-card-top">
+                                    <span class="hub-icon">⚖️</span>
+                                    <span class="hub-num">§</span>
+                                </div>
+                                <h3>StGB &amp; StPO Quick-Check</h3>
+                                <p>Direktzugriff auf praxisrelevante Artikel der Strafprozessordnung &amp; des Strafgesetzbuchs für den Ermittlungsalltag.</p>
+                            </div>
+                            <span class="hub-link">Artikel öffnen &rarr;</span>
+                        </button>
+                    </div>
                 </div>
-
-                <p><strong>Sehr geehrter Abteilungschef, sehr geehrte Damen und Herren</strong></p>
-
-                <p>Der Gedanke an eine Aufgabe bei der Kriminalpolizei begleitet mich nicht erst seit dieser Ausschreibung – er ist über Jahre in mir gewachsen. Je länger ich im Polizeidienst stehe, desto deutlicher spüre ich das Bedürfnis nach einer Tätigkeit, die mich inhaltlich wirklich fordert und erfüllt. Die ausgeschriebene Stelle als Ermittler per 1. Januar 2027 ist für mich die Gelegenheit, genau diesen Weg einzuschlagen und mich mit vollem Einsatz tief in die kriminalpolizeiliche Arbeit einzuarbeiten.</p>
-
-                <p>Was mich an der Ermittlungsarbeit besonders antreibt, liegt in meiner Natur: Ich liebe es, Rätsel zu lösen, Probleme und Ungereimtheiten frühzeitig zu erkennen und den Dingen konsequent auf den Grund zu gehen. Genau dort, wo man genauer hinschauen muss, fängt für mich der spannendste Teil an – sei es beim akribischen Recherchieren, beim Verknüpfen einzelner Puzzleteile oder beim geduldigen Aufarbeiten komplexer und wichtiger Fälle. Ich möchte mich wieder richtig in Sachverhalte reinbeissen, statt im Alltag bloss Abläufe zu verwalten.</p>
-
-                <p>In meiner aktuellen Funktion als Wachtmeister und Schichtchef im Schwerverkehrszentrum Erstfeld durfte ich wertvolle Führungserfahrung sammeln und den Führungslehrgang I erfolgreich abschliessen. Diese Erfahrung bleibt mir als stabiles Fundament erhalten. Gleichzeitig treffe ich eine ganz bewusste Entscheidung: Für echte inhaltliche Erfüllung wechsle ich mit voller Überzeugung zurück in die Mannschaft und bringe meine Verlässlichkeit sowie mein Verantwortungsbewusstsein gezielt in die Fallarbeit ein. Im SVZ war es mir zudem stets wichtig, den Anschluss an die Ermittlungspraxis nicht zu verlieren. Obwohl im SVZ primär mit dem Journal gearbeitet wird, bin ich bei <strong>myABI</strong> konsequent à jour geblieben und halte mein Wissen in der <strong>StPO</strong> sowie im <strong>StGB</strong> laufend frisch. Auch die praktische Einvernahmetätigkeit – etwa bei schweren qualifizierten FIAZ-Fällen oder bei Beschuldigten-Einvernahmen rund um manipulierte Nutzfahrzeuge – gehört nach wie vor fest zu meinem Alltag.</p>
-
-                <p>Ich bin überzeugt, dass ich nach über zwölf Dienstjahren bei der Kantonspolizei Uri das nötige Rüstzeug mitbringe, um für die Kriminalpolizei einen echten Mehrwert zu liefern. Aus über zehn Jahren Frontdienst in der BVP kenne ich den Kanton, die Menschen und die polizeiliche Realität auf der Strasse. Sechs Jahre in der Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) haben mein Gespür für Menschen, strategisches Zuhören und saubere Gesprächsführung unter Druck nachhaltig geschärft – Fähigkeiten, die bei jeder anspruchsvollen Einvernahme entscheidend sind. Hinzu kommen der absolvierte SPI-Grundkurs Betäubungsmittelkriminalität (Niveau I), meine Nebenfunktion als PSI- und DSG-Instruktor sowie meine ausgeprägte digitale Affinität. Ich arbeite mich rasch in neue Systeme ein, nutze moderne Recherche- und IT-Werkzeuge souverän und denke lösungsorientiert – wie auch diese eigens programmierte Bewerbungsseite zeigt.</p>
-
-                <p>Wer mich kennt, weiss, dass ich mit Disziplin, Ausdauer und einem eisernen Willen an meine Ziele herangehe. Ich bringe die nötige Reife, Lernbereitschaft und Motivation mit, um das Team der Kriminalpolizei Uri ab dem 1. Januar 2027 tatkräftig zu verstärken. Über die Gelegenheit, Sie in einem persönlichen Gespräch von meinem Einsatzwillen zu überzeugen, freue ich mich sehr.</p>
-
-                <div class="letter-signature">
-                    <p style="margin-bottom: 6px;">Freundliche Grüsse</p>
-                    <strong>Wm Remo Tresch</strong>
-                </div>
-            </div>
+            </section>
         </div>
-    </section>
 
-    <!-- FOOTER -->
+        <!-- =========================================================
+             SEITE 1: ROUTE (INTERAKTIVE KARTE)
+             ========================================================= -->
+        <div id="page-route" class="page-view">
+            <section class="section section-white">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                        <button class="btn-primary" style="padding: 9px 18px; font-size: 0.82rem;" onclick="openModal('truck-modal')">🚛 SVZ vs. Kripo Vergleich</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">01 // Stationen &amp; Werdegang</span>
+                        <h2>Meine Route ans Ziel</h2>
+                        <p style="color: var(--text-muted-dark); max-width: 700px;">Jede Station bei der Kantonspolizei Uri hat mein Fundament für die Ermittlungsarbeit geschärft. Starte die Animation oder klicke direkt auf eine Station.</p>
+                        <div class="yellow-bar"></div>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <div class="map-controls">
+                            <span style="color: var(--text-muted-light); font-size: 0.95rem;">Interaktive Karte: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Rom (Kriminalpolizei Uri)</span>
+                            <button class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;" onclick="animateRoute()">▶ Route abfahren</button>
+                        </div>
+
+                        <div class="map-svg-container">
+                            <svg class="route-map" viewBox="0 0 800 340">
+                                <path id="path-1" d="M 80 260 Q 170 200 260 220" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-dasharray="7,7"/>
+                                <path id="path-2" d="M 260 220 Q 450 220 700 80" stroke="#FFCC00" stroke-width="4" fill="none" stroke-dasharray="7,7"/>
+
+                                <path d="M 260 220 L 380 90" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                                <path d="M 260 220 L 470 150" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                                <path d="M 260 220 L 420 285" stroke="#52525B" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+
+                                <g class="map-node" onclick="showStation('flueelen')">
+                                    <circle cx="80" cy="260" r="11" fill="#FFFFFF" stroke="#FFCC00" stroke-width="3"/>
+                                    <text x="80" y="290" text-anchor="middle" class="node-label">Werkhof Flüelen</text>
+                                    <text x="80" y="306" text-anchor="middle" class="node-sub">BVP / Frontpolizei</text>
+                                </g>
+
+                                <g class="map-node" onclick="showStation('erstfeld')">
+                                    <circle cx="260" cy="220" r="12" fill="#FFCC00" stroke="#FFFFFF" stroke-width="3"/>
+                                    <text x="260" y="252" text-anchor="middle" class="node-label">SVZ Erstfeld</text>
+                                    <text x="260" y="268" text-anchor="middle" class="node-sub">Schichtchef (Wm)</text>
+                                </g>
+
+                                <g class="map-node" onclick="showStation('verhandler')">
+                                    <circle cx="380" cy="90" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
+                                    <text x="380" y="70" text-anchor="middle" class="node-label">Verhandler (VG)</text>
+                                    <text x="380" y="54" text-anchor="middle" class="node-sub">Schwyz / ZPK Kurs 1 &amp; 2</text>
+                                </g>
+
+                                <g class="map-node" onclick="showStation('psi')">
+                                    <circle cx="470" cy="150" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
+                                    <text x="530" y="154" text-anchor="start" class="node-label">PSI &amp; DSG Instruktor</text>
+                                    <text x="530" y="168" text-anchor="start" class="node-sub">Persönliche Sicherheit / Taser</text>
+                                </g>
+
+                                <g class="map-node" onclick="showStation('content')">
+                                    <circle cx="420" cy="285" r="9" fill="#18181D" stroke="#FFCC00" stroke-width="2.5"/>
+                                    <text x="420" y="312" text-anchor="middle" class="node-label">Content Creating SVZ</text>
+                                    <text x="420" y="328" text-anchor="middle" class="node-sub">Digital &amp; Kommunikation</text>
+                                </g>
+
+                                <g class="map-node" onclick="showStation('rom')">
+                                    <circle cx="700" cy="80" r="16" fill="#FFCC00" stroke="#FFFFFF" stroke-width="3"/>
+                                    <text x="700" y="48" text-anchor="middle" class="node-label" style="fill:#FFCC00; font-size:15px;">🏛️ ROM (KRIPO URI)</text>
+                                    <text x="700" y="114" text-anchor="middle" class="node-sub">Ziel: Ermittler ab 01.01.2027</text>
+                                </g>
+
+                                <text id="map-car" x="80" y="255" font-size="22" style="opacity:0;">🚓</text>
+                                <text id="map-truck" x="260" y="215" font-size="24" style="opacity:0;">🚛</text>
+                            </svg>
+                        </div>
+
+                        <div class="station-info-box" id="station-info">
+                            <h3>🏛️ Ziel: Ermittler Kriminalpolizei Uri</h3>
+                            <p>Klicke auf eine beliebige Station auf der Karte, um zu sehen, welche konkreten Kompetenzen ich von dort mitbringe.</p>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Home</button>
+                        <button class="btn-primary" onclick="navigateTo('kompetenzen')">Weiter: Kompetenzen &amp; myABI &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             SEITE 2: KOMPETENZEN & MYABI
+             ========================================================= -->
+        <div id="page-kompetenzen" class="page-view">
+            <section class="section section-light">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                        <button class="btn-primary" style="padding: 9px 18px; font-size: 0.82rem;" onclick="openModal('law-modal')">⚖️ § Wichtige StGB &amp; StPO Artikel</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">02 // Einsatzbereit ab Tag 1</span>
+                        <h2>Warum ich für die Kripo bereit bin</h2>
+                        <div class="yellow-bar"></div>
+                    </div>
+
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" onclick="switchTab('tab-ajour', this)">myABI &amp; Recht à jour</button>
+                        <button class="tab-btn" onclick="switchTab('tab-svz', this)">Einvernahme-Praxis SVZ</button>
+                        <button class="tab-btn" onclick="switchTab('tab-kripo', this)">Kripo-Profil &amp; Stärken</button>
+                    </div>
+
+                    <div id="tab-ajour" class="tab-panel active">
+                        <div class="info-card">
+                            <h4>📂 Nie von myABI abgekoppelt</h4>
+                            <p>Obwohl im SVZ-Alltag hauptsächlich mit dem Journal gearbeitet wird, habe ich mich bewusst nie von <strong>myABI</strong> abgekoppelt. Ich weiss genau, wie die Programme funktionieren und bin ohne lange Anlaufzeit arbeitsfähig.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>⚖️ StPO &amp; StGB laufend frisch gehalten</h4>
+                            <p>Ich halte mein Fachwissen in der <strong>Strafprozessordnung (StPO)</strong> und im <strong>Strafgesetzbuch (StGB)</strong> kontinuierlich aktuell – von Belehrungspflichten über Beweismittelsicherung bis zu Zwangsmassnahmen.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>💻 Hohe digitale Affinität</h4>
+                            <p>Ausgeprägte IT- und Web-Kompetenzen (HTML, CSS, JavaScript, KI-Tools, moderne Datenanalyse) helfen mir, mich rasch in komplexe digitale Sachverhalte und neue Ermittlungstools einzuarbeiten.</p>
+                        </div>
+                    </div>
+
+                    <div id="tab-svz" class="tab-panel">
+                        <div class="info-card">
+                            <h4>🗣️ Qualifizierte FIAZ-Einvernahmen</h4>
+                            <p>Als Schichtchef führe ich anspruchsvolle Einvernahmen bei schweren, qualifizierten FIAZ-Fällen durch – unter sauberer Beachtung der StPO, präziser Protokollierung und klarer Struktur.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🚛 Manipulierte Schwerfahrzeuge</h4>
+                            <p>Bei aufgedeckten Fahrzeug- oder Tachograph-Manipulationen übernehme ich die Beschuldigten-Einvernahmen, konfrontiere gezielt mit Beweismitteln und arbeite den subjektiven Tatbestand heraus.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🧠 Analytisches Denken &amp; Compliance</h4>
+                            <p>Tägliche Arbeit mit hochkomplexen gesetzlichen Vorschriften (ARV, SDR/ADR, SVG) schult das Auge fürs Detail, lückenlose Dokumentation und enge Schnittstellenarbeit mit der Staatsanwaltschaft.</p>
+                        </div>
+                    </div>
+
+                    <div id="tab-kripo" class="tab-panel">
+                        <div class="info-card">
+                            <h4>🎯 Langjährige Verhandler-Erfahrung</h4>
+                            <p>Sechs Jahre in der Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) haben mein Gespür für Menschen, strategischen Gesprächsaufbau, aktives Zuhören und Belastbarkeit in Hochstress-Situationen geprägt.</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>💊 BTM-Ausbildung &amp; Kriminalistik</h4>
+                            <p>Absolvierter SPI-Grundkurs Betäubungsmittelkriminalität (Niveau I, 2023) sowie starke Grundlagen aus der IPH (Kriminaltechnik 5.50, Strafrecht AT &amp; BT 5.50, Häusliche Gewalt 5.5).</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>🔥 Bewusste Entscheidung für die Fallarbeit</h4>
+                            <p>Meine Führungserfahrung als Schichtchef und mein FLG-I-Diplom bleiben mein Fundament. Gleichzeitig brenne ich dafür, mich in der Mannschaft wieder tief in spannende Fälle reinzubeissen.</p>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('route')">&larr; Zurück: Route</button>
+                        <button class="btn-primary" onclick="navigateTo('zertifikate')">Weiter: Zertifikate &amp; Zeugnisse &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             SEITE 3: ZERTIFIKATE, DIPLOME & ZEUGNISSE
+             ========================================================= -->
+        <div id="page-zertifikate" class="page-view">
+            <section class="section section-dark">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">03 // Belegte Qualifikationen</span>
+                        <h2>Diplome, Zertifikate &amp; Zeugnis-Highlights</h2>
+                        <p style="color: var(--text-muted-light); max-width: 720px;">Auszug aus meinen absolvierten SPI-Ausbildungen, Prüfungen und Fachzeugnissen – alle Dokumente liegen vollständig vor.</p>
+                        <div class="yellow-bar"></div>
+                    </div>
+
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat | Mai 2023</span>
+                                <h3>Betäubungsmittelkriminalität (Niveau I)</h3>
+                                <p>Grundwissen über illegale Drogen &amp; Vorläuferstoffe sowie rechtliche, taktische und technische Mittel (Verstecke, Vorgehensweisen, Praxisfälle).</p>
+                            </div>
+                            <div class="cert-footer">Schweizerisches Polizei-Institut, Neuchâtel</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Diplom | Jan. 2025</span>
+                                <h3>Führungslehrgang I (FLG I)</h3>
+                                <p>Erste Führungsebene: Einsatz-, Betriebs- und Personalführung, Kommunikation, Selbstmanagement und Umgang mit Stress (2 Lernzielüberprüfungen bestanden).</p>
+                            </div>
+                            <div class="cert-footer">16.12.2024 – 31.01.2025 | SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">IPH Hitzkirch | Aug. 2014</span>
+                                <h3>Schlusszeugnis Note 5.00</h3>
+                                <p><strong>0 Absenztage.</strong> Highlights: Kriminaltechnik <strong>5.50</strong>, Strafrecht AT &amp; BT <strong>5.50</strong>, Kriminaltaktik <strong>5.00</strong>, Sicherheit <strong>5.50</strong>, Schusswaffengebrauch <strong>6.00</strong>.</p>
+                            </div>
+                            <div class="cert-footer">Lehrgang Polizist 2013-2 | IPH</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">Eidg. Fachausweis | Feb. 2015</span>
+                                <h3>Berufsprüfung Polizist (Note 4.7)</h3>
+                                <p>Bestandener Eidg. Fachausweis. Besonders stark in Häuslicher Gewalt (<strong>5.5</strong>), Berufsethik Fallbeispielen (<strong>5.5</strong>) und Verkehrsunfall (<strong>5.0</strong>).</p>
+                            </div>
+                            <div class="cert-footer">Session 21-15 | Hitzkirch</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat | April 2026</span>
+                                <h3>DSG (Taser) Ausbilder</h3>
+                                <p>Schriftlicher &amp; praktisch-pädagogischer Test bestanden. Berechtigt zur Durchführung von Grundkursen und Prüfungen für Anwender/-innen.</p>
+                            </div>
+                            <div class="cert-footer">14. – 15.04.2026 | SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat | 2019 &amp; 2024</span>
+                                <h3>Persönliche Sicherheit (PSI) Ausbilder</h3>
+                                <p>Module 1 &amp; 2 (2019) sowie erfolgreiche Rezertifizierung / Weiterbildung (Januar 2024) für taktische Ausbildung und Eigensicherung.</p>
+                            </div>
+                            <div class="cert-footer">Schweizerisches Polizei-Institut</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat | Nov. 2025</span>
+                                <h3>Schwerverkehrskurs</h3>
+                                <p>Vertieftes Fachwissen im Strassenverkehrsrecht und bei Kontrollen schwerer Nutzfahrzeuge – zertifiziert als polizeilicher Schwerverkehrsspezialist.</p>
+                            </div>
+                            <div class="cert-footer">24. – 28.11.2025 | SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">Nebenamt | 2020 – 2025</span>
+                                <h3>Verhandler ZPK (Kurs 1 &amp; 2)</h3>
+                                <p>Spezialist für Deeskalation, strategischen Gesprächsaufbau, Gefährdungsbeurteilung und Gefährderansprachen in kritischen Stresssituationen.</p>
+                            </div>
+                            <div class="cert-footer">6 Jahre Sondergruppe Verhandlung</div>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('kompetenzen')">&larr; Zurück: Kompetenzen</button>
+                        <button class="btn-primary" onclick="navigateTo('lebenslauf')">Weiter: Lebenslauf &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             SEITE 4: LEBENSLAUF
+             ========================================================= -->
+        <div id="page-lebenslauf" class="page-view">
+            <section class="section section-white">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">04 // Curriculum Vitae</span>
+                        <h2>Lebenslauf</h2>
+                        <div class="yellow-bar"></div>
+                    </div>
+
+                    <div class="cv-layout">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <span class="timeline-date">November 2024 – heute</span>
+                                <div class="timeline-role">Wachtmeister / Schichtchef SVZ – Kantonspolizei Uri</div>
+                                <ul class="timeline-list">
+                                    <li>Operative Schichtleitung und Personalführung im Schwerverkehrszentrum Erstfeld.</li>
+                                    <li>Durchführung anspruchsvoller Einvernahmen (u. a. qualifizierte FIAZ und manipulierte Nutzfahrzeuge).</li>
+                                    <li>Tägliche Verantwortung für die lückenlose Einhaltung komplexer gesetzlicher Vorschriften (Prozess-Compliance &amp; Rechtssicherheit).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">Januar 2026 – heute</span>
+                                <div class="timeline-role">Social Media Verantwortlicher &amp; Content Creator SVZ</div>
+                                <ul class="timeline-list">
+                                    <li>Verantwortung für den modernen, transparenten digitalen Auftritt der Abteilung SVZ.</li>
+                                    <li>Eigenständige Konzeption, Dreh und Schnitt von Kampagnen zur Sensibilisierung und Öffentlichkeitsarbeit.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">September 2019 – heute</span>
+                                <div class="timeline-role">PSI Instruktor (Nebenamt)</div>
+                                <ul class="timeline-list">
+                                    <li>Planung und Durchführung der jährlichen Aus- und Weiterbildung in operativen Sicherheitsmodulen (inkl. DSG/Taser-Ausbildung ab 2026).</li>
+                                    <li>Klare Vermittlung von Sicherheitsvorschriften, Prozessabläufen und Interventionstaktiken.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">Januar 2020 – Dezember 2025</span>
+                                <div class="timeline-role">Verhandler – Sondergruppe Verhandlung (Nebenamt, ZPK Kurs 1 &amp; 2)</div>
+                                <ul class="timeline-list">
+                                    <li>Krisen- und Incident-Management: Spezialist für Deeskalation und lösungsorientierte Kommunikation in kritischen Stresssituationen.</li>
+                                    <li>Gefährdungsbeurteilung und direkte psychologische Kompetenz bei heiklen Interventionen und Gefährderansprachen.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">Mai 2014 – November 2024</span>
+                                <div class="timeline-role">Polizist – Bereitschafts- und Verkehrspolizei (BVP), Kantonspolizei Uri</div>
+                                <ul class="timeline-list">
+                                    <li>Über 10 Jahre operative Front- und Einsatzerfahrung ab Werkhof Flüelen.</li>
+                                    <li>Leitung erster Einsatzkräfte bei unvorhergesehenen Vorfällen, Tatbestandsaufnahmen, Erstermittlungen und enge Zusammenarbeit mit Behörden.</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">Oktober 2013 – August 2014</span>
+                                <div class="timeline-role">Polizeiausbildung – Interkantonale Polizeischule Hitzkirch (IPH)</div>
+                                <ul class="timeline-list">
+                                    <li>Abschluss mit Gesamtnote 5.00 (0 Absenztage), anschliessend Eidg. Fachausweis Polizist (Februar 2015, Note 4.7).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">Oktober 2012 – September 2013</span>
+                                <div class="timeline-role">Infanterist Durchdiener (Schweizer Armee)</div>
+                                <ul class="timeline-list">
+                                    <li>Funktion: Panzerfaust-Spezialist (300 Diensttage am Stück absolviert).</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-date">2009 – 2012</span>
+                                <div class="timeline-role">Berufslehre Bäcker-Konditor EFZ &amp; Gerüstbauer</div>
+                                <ul class="timeline-list">
+                                    <li>Mai 2012 – Okt. 2012: Gerüstbauer bei Schuler Gerüstbau.</li>
+                                    <li>Aug. 2009 – Mai 2012: Berufslehre als Bäcker-Konditor bei Bäckerei Herger GmbH, Attinghausen (EFZ Gesamtnote 4.9).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="cv-sidebar-box">
+                                <h3>Kurzprofil Kripo</h3>
+                                <p style="font-size: 0.93rem; color: #D4D4D8;">
+                                    Polizeiliche Führungspersönlichkeit mit über 12 Jahren operativer Erfahrung an der Front und aktueller Verantwortung als Schichtchef. Vereint Krisenkommunikation (Verhandler ZPK), taktische Sicherheit (PSI/DSG), solide Rechts- und BTM-Grundlagen sowie ausgeprägte digitale Kompetenz mit dem klaren Ziel, komplexe Fälle in der Kriminalpolizei Uri akribisch aufzuklären.
+                                </p>
+                            </div>
+
+                            <div class="cv-sidebar-box">
+                                <h3>Digitale Kompetenzen &amp; Sprachen</h3>
+                                <div class="skill-item">
+                                    <strong>Polizeiprogramme</strong>
+                                    myABI (stets à jour), Journal, MS-Office (Word, Excel, PowerPoint, Outlook)
+                                </div>
+                                <div class="skill-item">
+                                    <strong>Web &amp; Technik</strong>
+                                    HTML, CSS, JavaScript, GitHub &amp; Vercel (mit KI-Unterstützung), moderne KI-Tools
+                                </div>
+                                <div class="skill-item">
+                                    <strong>Medien &amp; Drohne</strong>
+                                    Videoproduktion, digitaler Schnitt, Kamera- und Drohnentechnik (DJI)
+                                </div>
+                                <div class="skill-item">
+                                    <strong>Sprachen</strong>
+                                    Deutsch (Muttersprache), Englisch (gut), Italienisch (Kenntnisse vorhanden)
+                                </div>
+                            </div>
+
+                            <div class="cv-sidebar-box">
+                                <h3>Belastbarkeit &amp; Ausgleich</h3>
+                                <div class="skill-item">
+                                    <strong>Kraft &amp; Ausdauer (4–5x/Woche)</strong>
+                                    Konsequentes Krafttraining sowie strukturierte Laufvorbereitung auf den Halbmarathon.
+                                </div>
+                                <div class="skill-item">
+                                    <strong>Kampfsport (seit 2011)</strong>
+                                    MMA, Kickboxen &amp; Grappling inkl. Turniererfahrung – höchste mentale und physische Stressresistenz.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('zertifikate')">&larr; Zurück: Zertifikate</button>
+                        <button class="btn-primary" onclick="navigateTo('motivation')">Weiter: Motivationsschreiben &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             SEITE 5: MOTIVATIONSSCHREIBEN
+             ========================================================= -->
+        <div id="page-motivation" class="page-view">
+            <section class="section section-light">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">05 // Persönliche Motivation</span>
+                        <h2>Motivationsschreiben</h2>
+                        <div class="yellow-bar"></div>
+                    </div>
+
+                    <div class="letter-paper">
+                        <div class="letter-meta">
+                            <div><strong>Von:</strong> Wm Remo Tresch, Attinghauserstrasse 32, 6460 Altdorf UR</div>
+                            <div><strong>Stelle:</strong> Ermittler Kriminalpolizei Uri (Stellenantritt 01.01.2027)</div>
+                        </div>
+
+                        <p><strong>Sehr geehrter Abteilungschef, sehr geehrte Damen und Herren</strong></p>
+
+                        <p>Der Gedanke an eine Aufgabe bei der Kriminalpolizei begleitet mich nicht erst seit dieser Ausschreibung – er ist über Jahre in mir gewachsen. Je länger ich im Polizeidienst stehe, desto deutlicher spüre ich das Bedürfnis nach einer Tätigkeit, die mich inhaltlich wirklich fordert und erfüllt. Die ausgeschriebene Stelle als Ermittler per 1. Januar 2027 ist für mich die Gelegenheit, genau diesen Weg einzuschlagen und mich mit vollem Einsatz tief in die kriminalpolizeiliche Arbeit einzuarbeiten.</p>
+
+                        <p>Was mich an der Ermittlungsarbeit besonders antreibt, liegt in meiner Natur: Ich liebe es, Rätsel zu lösen, Probleme und Ungereimtheiten frühzeitig zu erkennen und den Dingen konsequent auf den Grund zu gehen. Genau dort, wo man genauer hinschauen muss, fängt für mich der spannendste Teil an – sei es beim akribischen Recherchieren, beim Verknüpfen einzelner Puzzleteile oder beim geduldigen Aufarbeiten komplexer und wichtiger Fälle. Ich möchte mich wieder richtig in Sachverhalte reinbeissen, statt im Alltag bloss Abläufe zu verwalten.</p>
+
+                        <p>In meiner aktuellen Funktion als Wachtmeister und Schichtchef im Schwerverkehrszentrum Erstfeld durfte ich wertvolle Führungserfahrung sammeln und den Führungslehrgang I erfolgreich abschliessen. Diese Erfahrung bleibt mir als stabiles Fundament erhalten. Gleichzeitig treffe ich eine ganz bewusste Entscheidung: Für echte inhaltliche Erfüllung wechsle ich mit voller Überzeugung zurück in die Mannschaft und bringe meine Verlässlichkeit sowie mein Verantwortungsbewusstsein gezielt in die Fallarbeit ein. Im SVZ war es mir zudem stets wichtig, den Anschluss an die Ermittlungspraxis nicht zu verlieren. Obwohl im SVZ primär mit dem Journal gearbeitet wird, bin ich bei <strong>myABI</strong> konsequent à jour geblieben und halte mein Wissen in der <strong>StPO</strong> sowie im <strong>StGB</strong> laufend frisch. Auch die praktische Einvernahmetätigkeit – etwa bei schweren qualifizierten FIAZ-Fällen oder bei Beschuldigten-Einvernahmen rund um manipulierte Nutzfahrzeuge – gehört nach wie vor fest zu meinem Alltag.</p>
+
+                        <p>Ich bin überzeugt, dass ich nach über zwölf Dienstjahren bei der Kantonspolizei Uri das nötige Rüstzeug mitbringe, um für die Kriminalpolizei einen echten Mehrwert zu liefern. Aus über zehn Jahren Frontdienst in der BVP kenne ich den Kanton, die Menschen und die polizeiliche Realität auf der Strasse. Sechs Jahre in der Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) haben mein Gespür für Menschen, strategisches Zuhören und saubere Gesprächsführung unter Druck nachhaltig geschärft – Fähigkeiten, die bei jeder anspruchsvollen Einvernahme entscheidend sind. Hinzu kommen der absolvierte SPI-Grundkurs Betäubungsmittelkriminalität (Niveau I), meine Nebenfunktion als PSI- und DSG-Instruktor sowie meine ausgeprägte digitale Affinität. Ich arbeite mich rasch in neue Systeme ein, nutze moderne Recherche- und IT-Werkzeuge souverän und denke lösungsorientiert – wie auch diese eigens programmierte Bewerbungsseite zeigt.</p>
+
+                        <p>Wer mich kennt, weiss, dass ich mit Disziplin, Ausdauer und einem eisernen Willen an meine Ziele herangehe. Ich bringe die nötige Reife, Lernbereitschaft und Motivation mit, um das Team der Kriminalpolizei Uri ab dem 1. Januar 2027 tatkräftig zu verstärken. Über die Gelegenheit, Sie in einem persönlichen Gespräch von meinem Einsatzwillen zu überzeugen, freue ich mich sehr.</p>
+
+                        <div class="letter-signature">
+                            <p style="margin-bottom: 6px;">Freundliche Grüsse</p>
+                            <strong>Wm Remo Tresch</strong>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('lebenslauf')">&larr; Zurück: Lebenslauf</button>
+                        <button class="btn-primary" onclick="navigateTo('home')">Zurück zur Startseite &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
     <footer>
         <div class="footer-inner">
             <div class="footer-col">
@@ -1540,12 +2144,11 @@
                 </p>
             </div>
             <div class="footer-col">
-                <h4>Schnellzugriff</h4>
-                <p>
-                    <a href="#route" style="color: var(--uri-yellow); text-decoration:none;">&rarr; Interaktive Route</a><br>
-                    <a href="#zertifikate" style="color: var(--uri-yellow); text-decoration:none;">&rarr; Zertifikate &amp; Zeugnisse</a><br>
-                    <a href="#motivation" style="color: var(--uri-yellow); text-decoration:none;">&rarr; Motivationsschreiben</a>
-                </p>
+                <h4>Direktzugriff</h4>
+                <button class="footer-link-btn" onclick="navigateTo('home')">&rarr; Startseite</button>
+                <button class="footer-link-btn" onclick="navigateTo('route')">&rarr; Interaktive Route</button>
+                <button class="footer-link-btn" onclick="navigateTo('zertifikate')">&rarr; Zertifikate &amp; Zeugnisse</button>
+                <button class="footer-link-btn" onclick="navigateTo('motivation')">&rarr; Motivationsschreiben</button>
             </div>
         </div>
     </footer>
@@ -1682,14 +2285,50 @@
     </div>
 
     <script>
-        // --- 1. INTRO ANIMATION AUSBLENDEN ---
+        // --- 1. INTRO ANIMATION ---
+        let introTimeout;
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('intro-overlay').classList.add('hidden');
-            }, 2400);
+            introTimeout = setTimeout(() => {
+                skipIntro();
+            }, 3150);
+
+            // Falls Seite direkt mit Hash (z.B. #lebenslauf) geöffnet wird
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && document.getElementById('page-' + initialHash)) {
+                navigateTo(initialHash, false);
+            }
         });
 
-        // --- 2. INTERAKTIVE KARTE ---
+        function skipIntro() {
+            clearTimeout(introTimeout);
+            document.getElementById('intro-overlay').classList.add('hidden');
+        }
+
+        // --- 2. MULTI-PAGE SPA NAVIGATION ---
+        function navigateTo(pageId, pushHash = true) {
+            const target = document.getElementById('page-' + pageId);
+            if (!target) return;
+
+            document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+            target.classList.add('active');
+
+            document.querySelectorAll('.nav-link-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageId);
+            });
+
+            if (pushHash) {
+                history.pushState(null, '', '#' + pageId);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            navigateTo(hash, false);
+        });
+
+        // --- 3. INTERAKTIVE KARTE ---
         const stations = {
             flueelen: {
                 title: "🚓 Werkhof Flüelen – Bereitschafts- und Verkehrspolizei (2014–2024)",
@@ -1767,7 +2406,7 @@
             routeTimers.push(step1);
         }
 
-        // --- 3. TABS ---
+        // --- 4. TABS ---
         function switchTab(tabId, btnEl) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1775,7 +2414,7 @@
             btnEl.classList.add('active');
         }
 
-        // --- 4. MODALS ---
+        // --- 5. MODALS ---
         function openModal(id) {
             document.getElementById(id).classList.add('active');
         }
@@ -1790,7 +2429,7 @@
             });
         });
 
-        // --- 5. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
+        // --- 6. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
         let matrixInterval;
 
         function openMatrix() {
