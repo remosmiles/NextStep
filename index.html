@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bewerbung Ermittler Kripo | Kantonspolizei Uri</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #151e32;
+            --accent-blue: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --accent-gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --matrix-green: #00ff41;
+            --border-color: #26334d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. INTRO ANIMATION (LASTWAGEN) --- */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: #060913;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .road {
+            width: 100%;
+            max-width: 800px;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, var(--accent-blue) 0, var(--accent-blue) 30px, transparent 30px, transparent 60px);
+            position: relative;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .intro-truck {
+            font-size: 5rem;
+            position: relative;
+            animation: driveAcross 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+            filter: drop-shadow(0 0 15px var(--accent-blue));
+        }
+
+        .intro-text {
+            margin-top: 25px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            animation: pulseText 1.2s infinite alternate;
+        }
+
+        @keyframes driveAcross {
+            0% { transform: translateX(-60vw) scaleX(-1); opacity: 0; }
+            20% { opacity: 1; }
+            75% { transform: translateX(0) scaleX(-1); opacity: 1; }
+            100% { transform: translateX(60vw) scaleX(-1); opacity: 0; }
+        }
+
+        @keyframes pulseText {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        /* --- HEADER & QUOTE --- */
+        header {
+            text-align: center;
+            padding: 70px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quote-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-gold);
+            padding: 25px 30px;
+            border-radius: 0 12px 12px 0;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        /* --- ACTION TOOLBAR (PARAGRAPH & LASTWAGEN & VERSTECKTER MATRIX BUTTON) --- */
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .action-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .action-btn.gold:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Versteckter Matrix-Button (unauffällig in der Ecke) */
+        #secret-matrix-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            color: rgba(0, 255, 65, 0.45);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        #secret-matrix-btn:hover {
+            color: var(--matrix-green);
+            border-color: var(--matrix-green);
+            background: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        /* --- 2. INTERAKTIVE KARTE (VIELE WEGE FÜHREN NACH ROM) --- */
+        .map-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .map-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .play-route-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .play-route-btn:hover {
+            background: #2563eb;
+        }
+
+        .map-svg-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        svg.route-map {
+            width: 100%;
+            min-width: 700px;
+            height: 360px;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .map-node {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .map-node:hover circle {
+            r: 14;
+            filter: drop-shadow(0 0 8px var(--accent-gold));
+        }
+
+        .node-label {
+            fill: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .node-sub {
+            fill: #94a3b8;
+            font-size: 11px;
+        }
+
+        .station-info-box {
+            margin-top: 20px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--accent-blue);
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 95px;
+        }
+
+        .station-info-box h3 {
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        /* --- 3. MYABI & FACHKOMPETENZ BANNER --- */
+        .ajour-banner {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--accent-blue);
+            border-radius: 14px;
+            padding: 25px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .ajour-item h4 {
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .ajour-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- 4. LEBENSLAUF & MOTIVATIONSSCHREIBEN --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        .cv-timeline {
+            border-left: 2px solid var(--accent-blue);
+            padding-left: 25px;
+            margin-left: 10px;
+        }
+
+        .cv-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .cv-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: 2px solid var(--bg-dark);
+        }
+
+        .cv-date {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .cv-role {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 2px 0 6px;
+        }
+
+        .cv-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .letter-content p {
+            margin-bottom: 16px;
+            color: #cbd5e1;
+        }
+
+        .placeholder-hint {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            border: 1px dashed var(--accent-gold);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- MODALS (PARAGRAPHEN & LASTWAGEN) --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--accent-blue);
+            border-radius: 16px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: white;
+        }
+
+        .law-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .law-grid { grid-template-columns: 1fr; }
+        }
+
+        .law-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .law-card h4 {
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .law-item {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .law-item strong {
+            color: var(--accent-blue);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        .comparison-table th {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+        }
+
+        /* --- 5. MATRIX EASTER EGG & TIEFE ORDNERSTRUKTUR --- */
+        #matrix-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 5000;
+            display: none;
+            flex-direction: column;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--matrix-green);
+        }
+
+        #matrix-overlay.active {
+            display: flex;
+        }
+
+        #matrix-canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: 0.35;
+        }
+
+        .matrix-ui {
+            position: relative;
+            z-index: 2;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+            margin: auto;
+            background: rgba(0, 15, 0, 0.88);
+            border: 1px solid var(--matrix-green);
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.25);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .matrix-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--matrix-green);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .matrix-close {
+            background: transparent;
+            color: var(--matrix-green);
+            border: 1px solid var(--matrix-green);
+            padding: 5px 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .matrix-close:hover {
+            background: var(--matrix-green);
+            color: #000;
+        }
+
+        .decrypt-box {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px dashed var(--matrix-green);
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .folder-tree {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .folder-item {
+            padding: 10px 14px;
+            margin: 6px 0;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .folder-item:hover {
+            background: rgba(0, 255, 65, 0.15);
+        }
+
+        .sub-folder {
+            margin-left: 25px;
+            display: none;
+            border-left: 1px dashed var(--matrix-green);
+            padding-left: 15px;
+        }
+
+        .sub-folder.open {
+            display: block;
+        }
+
+        .case-file {
+            background: rgba(0, 255, 65, 0.1);
+            border-left: 3px solid var(--matrix-green);
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #ccffda;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. INTRO ANIMATION -->
+    <div id="intro-overlay">
+        <div class="intro-truck">🚛</div>
+        <div class="road"></div>
+        <div class="intro-text">Wechsel der Perspektive wird geladen...</div>
+    </div>
+
+    <!-- HEADER & MOTTO -->
+    <header>
+        <div class="badge-top">Interne Bewerbung | Ermittler Kriminalpolizei Uri (ab 01.01.2027)</div>
+        <h1>Viele Wege führen nach Rom</h1>
+        <div class="quote-box">
+            «Viele Wege führen nach Rom. Auch wenn das Ziel manchmal unerreichbar scheint – wenn man immer dran bleibt, führt der Traum einen eines Tages ans Ziel. Mit Resilienz und einem eisernen Willen.»
+        </div>
+    </header>
+
+    <!-- ACTION BUTTONS -->
+    <div class="toolbar">
+        <button class="action-btn" onclick="openModal('law-modal')">
+            <span>⚖️</span> § Wichtige StGB &amp; StPO Artikel
+        </button>
+        <button class="action-btn gold" onclick="openModal('truck-modal')">
+            <span>🚛</span> Vom SVZ-Schichtchef zum Ermittler
+        </button>
+    </div>
+
+    <div class="container">
+
+        <!-- 2. INTERAKTIVE KARTE -->
+        <section id="map-section">
+            <h2 class="section-title">🗺️ Meine Route ans Ziel</h2>
+            <div class="map-wrapper">
+                <div class="map-controls">
+                    <span style="color: var(--text-muted); font-size: 0.95rem;">Klicke auf die Stationen oder starte die Animation:</span>
+                    <button class="play-route-btn" onclick="animateRoute()">▶ Route abfahren</button>
+                </div>
+
+                <div class="map-svg-container">
+                    <svg class="route-map" viewBox="0 0 800 340">
+                        <!-- Verbindungslinien (Hauptroute) -->
+                        <path id="path-1" d="M 80 260 Q 170 200 260 220" stroke="#3b82f6" stroke-width="4" fill="none" stroke-dasharray="6,6"/>
+                        <path id="path-2" d="M 260 220 Q 450 220 700 80" stroke="#f59e0b" stroke-width="4" fill="none" stroke-dasharray="6,6"/>
+                        
+                        <!-- Nebenstationen Verbindungen -->
+                        <path d="M 260 220 L 380 90" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                        <path d="M 260 220 L 470 150" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                        <path d="M 260 220 L 420 285" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+
+                        <!-- Station 1: Werkhof Flüelen -->
+                        <g class="map-node" onclick="showStation('flueelen')">
+                            <circle cx="80" cy="260" r="11" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+                            <text x="80" y="290" text-anchor="middle" class="node-label">Werkhof Flüelen</text>
+                            <text x="80" y="306" text-anchor="middle" class="node-sub">BVP / Frontpolizei</text>
+                        </g>
+
+                        <!-- Station 2: SVZ Erstfeld -->
+                        <g class="map-node" onclick="showStation('erstfeld')">
+                            <circle cx="260" cy="220" r="12" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+                            <text x="260" y="252" text-anchor="middle" class="node-label">SVZ Erstfeld</text>
+                            <text x="260" y="268" text-anchor="middle" class="node-sub">Schichtchef (Wm)</text>
+                        </g>
+
+                        <!-- Station 3: Verhandler Schwyz -->
+                        <g class="map-node" onclick="showStation('verhandler')">
+                            <circle cx="380" cy="90" r="9" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                            <text x="380" y="70" text-anchor="middle" class="node-label">Verhandler (VG)</text>
+                            <text x="380" y="54" text-anchor="middle" class="node-sub">Schwyz / Sondergruppe</text>
+                        </g>
+
+                        <!-- Station 4: PSI -->
+                        <g class="map-node" onclick="showStation('psi')">
+                            <circle cx="470" cy="150" r="9" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                            <text x="530" y="154" text-anchor="start" class="node-label">PSI Instruktor</text>
+                            <text x="530" y="168" text-anchor="start" class="node-sub">Persönliche Sicherheit</text>
+                        </g>
+
+                        <!-- Station 5: Content Creating -->
+                        <g class="map-node" onclick="showStation('content')">
+                            <circle cx="420" cy="285" r="9" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+                            <text x="420" y="312" text-anchor="middle" class="node-label">Content Creating SVZ</text>
+                            <text x="420" y="328" text-anchor="middle" class="node-sub">Digital &amp; Kommunikation</text>
+                        </g>
+
+                        <!-- Ziel: ROM (Kripo) -->
+                        <g class="map-node" onclick="showStation('rom')">
+                            <circle cx="700" cy="80" r="16" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+                            <text x="700" y="50" text-anchor="middle" class="node-label" style="fill:#f59e0b; font-size:16px;">🏛️ ROM (Kripo Uri)</text>
+                            <text x="700" y="114" text-anchor="middle" class="node-sub">Ziel: Ermittler ab 01.01.2027</text>
+                        </g>
+
+                        <!-- Animierte Fahrzeuge -->
+                        <text id="map-car" x="80" y="255" font-size="22" style="opacity:0;">🚓</text>
+                        <text id="map-truck" x="260" y="215" font-size="24" style="opacity:0;">🚛</text>
+                    </svg>
+                </div>
+
+                <div class="station-info-box" id="station-info">
+                    <h3>🏛️ Ziel: Ermittler Kriminalpolizei Uri</h3>
+                    <p>Klicke auf eine beliebige Station auf der Karte, um zu sehen, welche Kompetenzen ich von dort mitbringe.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MYABI & STPO/STGB A JOUR -->
+        <section>
+            <h2 class="section-title">💻 Stets à jour – Keine Abkopplung im SVZ</h2>
+            <div class="ajour-banner">
+                <div class="ajour-item">
+                    <h4>📂 myABI Kompetenz</h4>
+                    <p>Obwohl im SVZ-Alltag primär mit Journalen gearbeitet wird, habe ich mich bewusst nie von <strong>myABI</strong> abgekoppelt. Ich beherrsche die Programme und bin sofort einsatzbereit.</p>
+                </div>
+                <div class="ajour-item">
+                    <h4>⚖️ StPO &amp; StGB im Griff</h4>
+                    <p>Ich halte mich in der <strong>Strafprozessordnung (StPO)</strong> und im <strong>Strafgesetzbuch (StGB)</strong> kontinuierlich frisch – von Einvernahmetechniken bis zu Zwangsmassnahmen.</p>
+                </div>
+                <div class="ajour-item">
+                    <h4>🔥 Resilienz &amp; Wille</h4>
+                    <p>Die Führungserfahrung als Schichtchef bleibt mein Fundament. Jetzt will ich mich inhaltlich wieder voll in komplexe Fälle reinbeissen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LEBENSLAUF -->
+        <section id="cv-section">
+            <h2 class="section-title">📄 Lebenslauf</h2>
+            <div class="card">
+                <div class="placeholder-hint">ℹ️ Platzhalter – Wird mit deinen exakten Büro-Dokumenten aktualisiert</div>
+                <div class="cv-timeline">
+                    <div class="cv-item">
+                        <div class="cv-date">Seit Ende 2024 – Heute</div>
+                        <div class="cv-role">Schichtchef (Wachtmeister) &amp; Social Media Verantwortlicher – SVZ Erstfeld</div>
+                        <div class="cv-desc">Führung der Schicht C, Durchführung von Einvernahmen (u.a. qualifizierte FIAZ, manipulierte Schwerfahrzeuge), Koordination von Carkontrollen, Content Creation für die Kantonspolizei Uri.</div>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-date">Nebenfunktion (Aktiv)</div>
+                        <div class="cv-role">Instruktor Persönliche Sicherheit (PSI) &amp; DSG</div>
+                        <div class="cv-desc">Ausbildung und Training von Einsatzkräften in Taktik, Eigensicherung und Stressresistenz.</div>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-date">Langjährige Nebenfunktion (bis Ende 2025)</div>
+                        <div class="cv-role">Mitglied Sondergruppe Verhandlung (VG)</div>
+                        <div class="cv-desc">Kommunikation in extremen Ausnahmesituationen, Deeskalation, taktisches Zuhören und Menschenkenntnis.</div>
+                    </div>
+                    <div class="cv-item">
+                        <div class="cv-date">2013 – Ende 2024</div>
+                        <div class="cv-role">Frontpolizist – Bereitschafts- und Verkehrspolizei (BVP), Werkhof Flüelen</div>
+                        <div class="cv-desc">Umfassende Erfahrung im täglichen Polizeidienst, Erstintervention, Tatbestandsaufnahmen und Ermittlungsgrundlagen.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MOTIVATIONSSCHREIBEN -->
+        <section id="letter-section">
+            <h2 class="section-title">✉️ Motivationsschreiben</h2>
+            <div class="card letter-content">
+                <div class="placeholder-hint">ℹ️ Entwurf – Feinschliff folgt mit deinen Dokumenten</div>
+                <p><strong>Sehr geehrter Abteilungschef, sehr geehrte Damen und Herren</strong></p>
+                <p>Die ausgeschriebene Stelle als Ermittler per 1. Januar 2027 ist für mich weit mehr als ein interner Stellenwechsel – sie ist ein langjähriger Traum, den ich mit Ausdauer und klarer Zielstrebigkeit verfolge.</p>
+                <p>In meiner aktuellen Funktion als Schichtchef im Schwerverkehrszentrum Erstfeld durfte ich wertvolle Führungserfahrung sammeln. Gleichzeitig habe ich gemerkt, dass meine grösste Leidenschaft in der tiefgründigen Fallarbeit liegt. Ich möchte mich wieder voll in komplexe Sachverhalte reinbeissen, Spuren verfolgen und analytisch arbeiten. Meine Führungserfahrung und meine Jahre in der Sondergruppe Verhandlung sowie als PSI-Instruktor nehme ich dabei als starkes Fundament mit in die Mannschaft.</p>
+                <p>Besonders wichtig war mir, dass ich im SVZ nie den Anschluss an die kriminalpolizeiliche Praxis verliere: Ich bin bei <strong>myABI</strong> stets à jour geblieben und halte mein Wissen in der <strong>StPO</strong> sowie im <strong>StGB</strong> laufend aktuell. Auch im SVZ führe ich regelmässig anspruchsvolle Einvernahmen durch – sei es bei schweren qualifizierten FIAZ-Fällen oder bei manipulierten Schwerfahrzeugen.</p>
+                <p>Ich bin bereit, diesen Schritt zu gehen, Verantwortung in den Ermittlungen zu übernehmen und das Team der Kriminalpolizei Uri mit vollem Einsatz zu verstärken.</p>
+                <p>Freundliche Grüsse<br><strong>Wm Remo Tresch</strong></p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- VERSTECKTER MATRIX BUTTON -->
+    <button id="secret-matrix-btn" onclick="openMatrix()" title="Systemzugriff / Ermittlungsmodus">
+        [ &gt;_ SYS.DECRYPT ]
+    </button>
+
+    <!-- MODAL 1: PARAGRAPHEN (StGB & StPO) -->
+    <div class="modal-backdrop" id="law-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('law-modal')">&times;</button>
+            <h2 style="color: var(--accent-blue);">⚖️ Praxisrelevante Artikel (Ermittlung Uri)</h2>
+            <p style="color: var(--text-muted); margin-top: 6px;">Auszug aus den zentralen Rechtsgrundlagen, die im Ermittlungsalltag täglich zum Tragen kommen:</p>
+            
+            <div class="law-grid">
+                <div class="law-card">
+                    <h4>Strafprozessordnung (StPO)</h4>
+                    <div class="law-item"><strong>Art. 158 StPO:</strong> Hinweise bei der ersten Einvernahme (Belehrungspflicht, Aussageverweigerungsrecht, Verteidigung).</div>
+                    <div class="law-item"><strong>Art. 217 StPO:</strong> Polizeiliche Festnahme (Voraussetzungen bei Verbrechen/Vergehen).</div>
+                    <div class="law-item"><strong>Art. 244 StPO:</strong> Hausdurchsuchung (Grundsätze, Gefahr im Verzug).</div>
+                    <div class="law-item"><strong>Art. 263 StPO:</strong> Beschlagnahme von Gegenständen und Vermögenswerten als Beweismittel.</div>
+                    <div class="law-item"><strong>Art. 306 StPO:</strong> Polizeiliches Ermittlungsverfahren (Spurensicherung, Befragungen, Rapportierung an StA).</div>
+                </div>
+                <div class="law-card">
+                    <h4>Strafgesetzbuch (StGB)</h4>
+                    <div class="law-item"><strong>Art. 122 / 123 StGB:</strong> Schwere und einfache Körperverletzung.</div>
+                    <div class="law-item"><strong>Art. 139 StGB:</strong> Diebstahl (inkl. gewerbsmässiger/bandenmässiger Diebstahl).</div>
+                    <div class="law-item"><strong>Art. 146 StGB:</strong> Betrug (Arglist, Vermögensschaden, Bereicherungsabsicht).</div>
+                    <div class="law-item"><strong>Art. 144 StGB:</strong> Sachbeschädigung.</div>
+                    <div class="law-item"><strong>Art. 180 / 181 StGB:</strong> Drohung und Nötigung.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: LASTWAGEN (SVZ VS. KRIPO) -->
+    <div class="modal-backdrop" id="truck-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('truck-modal')">&times;</button>
+            <h2 style="color: var(--accent-gold);">🚛 Parallelen: Schichtchef SVZ &amp; Ermittler Kripo</h2>
+            <p style="color: var(--text-muted); margin-top: 6px;">Warum meine Arbeit im Schwerverkehrszentrum Erstfeld direkt auf die Kripo einzahlt:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aufgabe im SVZ (Schichtchef)</th>
+                        <th>Direkte Parallele zur Kripo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Einvernahmen bei qualifiziertem FIAZ</strong><br>Strukturierte Befragung von Beschuldigten unter Zeitdruck und rechtlicher Präzision.</td>
+                        <td><strong>Beschuldigten-Einvernahmen</strong><br>Sicherer Umgang mit Art. 158 StPO, Widersprüche erkennen, sauber protokollieren.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Einvernahmen bei manipulierten Lastwagen</strong><br>Konfrontation mit technischen Beweisen (z.B. Tachograph-/AdBlue-Manipulationen), Vorsatz klären.</td>
+                        <td><strong>Beweiskonfrontation &amp; Vorsatzprüfung</strong><br>Komplexe Sachverhalte verständlich vorhalten und subjektiven Tatbestand herausarbeiten.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analytisches Denken &amp; Schichtführung</strong><br>Überblick behalten, Prioritäten setzen, Schnittstelle zur Staatsanwaltschaft.</td>
+                        <td><strong>Fallführung &amp; Ermittlungstaktik</strong><br>Ermittlungsstränge koordinieren, Hypothesen prüfen, lückenlose Rapportierung.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 5. MATRIX OVERLAY & TIEFE ORDNERSTRUKTUR -->
+    <div id="matrix-overlay">
+        <canvas id="matrix-canvas"></canvas>
+        <div class="matrix-ui">
+            <div class="matrix-header">
+                <div><strong>&gt;_ KRIPO_URI // ENTSCHLÜSSELUNGS-MODUL</strong></div>
+                <button class="matrix-close" onclick="closeMatrix()">[X] SCHLIESSEN</button>
+            </div>
+
+            <div id="decrypt-stage">
+                <p>&gt; Eingehender verschlüsselter Datensatz erkannt...</p>
+                <div class="decrypt-box" id="cipher-text">X9#kL2!pQ8@mZ4$vR7*nW1%yT5^bJ0&amp;</div>
+                <p id="decrypt-status">&gt; Starte automatische Entschlüsselung...</p>
+            </div>
+
+            <div class="folder-tree" id="folder-tree">
+                <p style="margin-bottom: 15px;">&gt; ZUGRIFF GEWÄHRT. Durchsuche die Ordnerstruktur nach verdeckten Delikten:</p>
+
+                <!-- Ordner 1 -->
+                <div class="folder-item" onclick="toggleFolder('f1')">
+                    <span>📁 /ROOT/URI_SEKTOR_01/VERDACHTSMOMENTE</span>
+                    <span>[ÖFFNEN]</span>
+                </div>
+                <div class="sub-folder" id="f1">
+                    <div class="folder-item" onclick="toggleFolder('f1-1')">
+                        <span>📂 /UNTERORDNER_A/FINANZSTRÖME</span>
+                        <span>[ANALYSIEREN]</span>
+                    </div>
+                    <div class="sub-folder" id="f1-1">
+                        <div class="case-file">
+                            <strong>🚨 DELIKT GEFUNDEN: Art. 146 StGB (Betrug)</strong><br>
+                            Muster erkannt: Mehrfache Scheinrechnungen über Scheinfirmen. Beweismittel gesichert für Rapport an Staatsanwaltschaft Uri.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ordner 2 -->
+                <div class="folder-item" onclick="toggleFolder('f2')">
+                    <span>📁 /ROOT/URI_SEKTOR_02/TRANSIT_ROUTE_A2</span>
+                    <span>[ÖFFNEN]</span>
+                </div>
+                <div class="sub-folder" id="f2">
+                    <div class="folder-item" onclick="toggleFolder('f2-1')">
+                        <span>📂 /SPURENSICHERUNG/EINVERNAHME_LOG</span>
+                        <span>[ANALYSIEREN]</span>
+                    </div>
+                    <div class="sub-folder" id="f2-1">
+                        <div class="case-file">
+                            <strong>🚨 DELIKT GEFUNDEN: Gewerbsmässiger Diebstahl (Art. 139 StGB)</strong><br>
+                            Verbindung zwischen Einbruchserie und Transitfahrzeug hergestellt. Durchsuchung &amp; Sicherstellung gemäss StPO eingeleitet.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ordner 3 (Abschluss) -->
+                <div class="folder-item" onclick="toggleFolder('f3')">
+                    <span>📁 /ROOT/GEHEIM/FAZIT_ERMITTLER</span>
+                    <span>[ÖFFNEN]</span>
+                </div>
+                <div class="sub-folder" id="f3">
+                    <div class="case-file" style="border-color: #f59e0b; color: #fde68a;">
+                        <strong>✅ AKTE ABGESCHLOSSEN:</strong><br>
+                        Genau diese Neugier, Hartnäckigkeit und Freude am tiefen Graben bringe ich ab dem 01.01.2027 mit in die Kriminalpolizei Uri.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. INTRO ANIMATION AUSBLENDEN ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('intro-overlay').classList.add('hidden');
+            }, 2500);
+        });
+
+        // --- 2. INTERAKTIVE KARTE ---
+        const stations = {
+            flueelen: {
+                title: "🚓 Werkhof Flüelen – Bereitschafts- und Verkehrspolizei (BVP)",
+                text: "Über ein Jahrzehnt Frontdienst: Hier habe ich das polizeiliche Handwerk von der Pike auf gelernt – Erstintervention, Spurensicherung, schwierige Situationen meistern und Menschen lesen."
+            },
+            erstfeld: {
+                title: "🚛 Schwerverkehrszentrum (SVZ) Erstfeld – Schichtchef (Wm)",
+                text: "Führungsverantwortung für die Schicht C, Koordination von Grosskontrollen und anspruchsvolle Einvernahmen (qualifizierte FIAZ, Manipulationen). Die Führungserfahrung bleibt mein starkes Fundament."
+            },
+            verhandler: {
+                title: "🗣️ Sondergruppe Verhandlung (VG) – Schwyz",
+                text: "Jahrelange Erfahrung in der Krisenkommunikation: Aktiv zuhören, Vertrauen aufbauen, deeskalieren und in Hochstress-Situationen einen kühlen Kopf bewahren – Gold wert für jede Einvernahme."
+            },
+            psi: {
+                title: "🛡️ Instruktor Persönliche Sicherheit (PSI)",
+                text: "Taktisches Denken, Eigensicherung und strukturiertes Vorgehen unter Druck. Wissen klar vermitteln und im Team zuverlässig funktionieren."
+            },
+            content: {
+                title: "🎥 Content Creating – SVZ Erstfeld / Kapo Uri",
+                text: "Kreativität, digitales Verständnis und moderne Kommunikation. Ich denke über den Tellerrand hinaus und packe neue Tools proaktiv an."
+            },
+            rom: {
+                title: "🏛️ ROM – Ermittler Kriminalpolizei Uri (ab 01.01.2027)",
+                text: "Mein langjähriger Traum: Alle bisherigen Stationen führen genau hierhin. Bereit, mich mit voller Energie in komplexe Fälle reinzubeissen."
+            }
+        };
+
+        function showStation(key) {
+            const box = document.getElementById('station-info');
+            box.innerHTML = `<h3>${stations[key].title}</h3><p>${stations[key].text}</p>`;
+        }
+
+        function animateRoute() {
+            const car = document.getElementById('map-car');
+            const truck = document.getElementById('map-truck');
+            
+            // Reset
+            car.style.opacity = '1';
+            truck.style.opacity = '0';
+            showStation('flueelen');
+
+            // Phase 1: Auto von Flüelen (80,260) nach Erstfeld (260,220)
+            let progress = 0;
+            const step1 = setInterval(() => {
+                progress += 0.03;
+                const x = 80 + (260 - 80) * progress;
+                const y = 255 + (215 - 255) * progress;
+                car.setAttribute('x', x);
+                car.setAttribute('y', y);
+
+                if (progress >= 1) {
+                    clearInterval(step1);
+                    car.style.opacity = '0';
+                    truck.style.opacity = '1';
+                    showStation('erstfeld');
+
+                    // Phase 2: Lastwagen von Erstfeld (260,220) nach Rom (700,80)
+                    let progress2 = 0;
+                    const step2 = setInterval(() => {
+                        progress2 += 0.02;
+                        const x2 = 260 + (700 - 260) * progress2;
+                        const y2 = 215 + (75 - 215) * progress2;
+                        truck.setAttribute('x', x2);
+                        truck.setAttribute('y', y2);
+
+                        if (progress2 >= 1) {
+                            clearInterval(step2);
+                            showStation('rom');
+                        }
+                    }, 30);
+                }
+            }, 30);
+        }
+
+        // --- 3. MODALS ---
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Schliessen bei Klick ausserhalb
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) backdrop.classList.remove('active');
+            });
+        });
+
+        // --- 4. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
+        let matrixInterval;
+
+        function openMatrix() {
+            const overlay = document.getElementById('matrix-overlay');
+            overlay.classList.add('active');
+            startMatrixRain();
+            runDecryption();
+        }
+
+        function closeMatrix() {
+            document.getElementById('matrix-overlay').classList.remove('active');
+            clearInterval(matrixInterval);
+        }
+
+        function startMatrixRain() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ§$%&';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            clearInterval(matrixInterval);
+            matrixInterval = setInterval(() => {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#00ff41';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 40);
+        }
+
+        function runDecryption() {
+            const targetText = "CODE ENTSCHLÜSSELT: KRIPO_URI_2027_FREIGABE";
+            const cipherEl = document.getElementById('cipher-text');
+            const statusEl = document.getElementById('decrypt-status');
+            const folderTree = document.getElementById('folder-tree');
+
+            folderTree.style.display = 'none';
+            statusEl.innerText = "> Entschlüssele Datenpaket...";
+
+            let iteration = 0;
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!$%";
+
+            const decryptInterval = setInterval(() => {
+                cipherEl.innerText = targetText
+                    .split("")
+                    .map((letter, index) => {
+                        if (index < iteration) return targetText[index];
+                        return chars[Math.floor(Math.random() * chars.length)];
+                    })
+                    .join("");
+
+                if (iteration >= targetText.length) {
+                    clearInterval(decryptInterval);
+                    statusEl.innerText = "> ERFOLGREICH ENTSCHLÜSSELT. Lade Verzeichnisstruktur...";
+                    setTimeout(() => {
+                        folderTree.style.display = 'block';
+                    }, 500);
+                }
+                iteration += 1 / 2;
+            }, 35);
+        }
+
+        function toggleFolder(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
