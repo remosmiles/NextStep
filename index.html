@@ -569,7 +569,7 @@
             font-weight: 600;
         }
 
-        /* Home Dashboard Hub Cards (Modernes Bento-Gefühl) */
+        /* Home Dashboard Hub Cards */
         .hub-section {
             padding: 68px 24px 88px;
             background: var(--surface-bg);
@@ -1270,9 +1270,9 @@
             color: #FFFFFF;
             border: 1px solid rgba(56, 189, 248, 0.28);
             border-radius: var(--radius-lg);
-            max-width: 840px;
+            max-width: 980px;
             width: 100%;
-            max-height: 86vh;
+            max-height: 88vh;
             overflow-y: auto;
             padding: 36px;
             position: relative;
@@ -1305,12 +1305,22 @@
         .law-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 22px;
             margin-top: 24px;
         }
 
-        @media (max-width: 650px) {
-            .law-grid { grid-template-columns: 1fr; }
+        .law-card-full {
+            grid-column: 1 / -1;
+        }
+
+        .polg-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 24px;
+        }
+
+        @media (max-width: 760px) {
+            .law-grid, .polg-subgrid { grid-template-columns: 1fr; }
         }
 
         .law-card {
@@ -1318,6 +1328,8 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: var(--radius-md);
             padding: 22px;
+            display: flex;
+            flex-direction: column;
         }
 
         .law-card h4 {
@@ -1329,12 +1341,52 @@
         }
 
         .law-item {
-            margin-bottom: 12px;
-            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-size: 0.89rem;
             color: #CBD5E1;
         }
 
+        .law-item:last-child {
+            margin-bottom: 0;
+        }
+
         .law-item strong {
+            color: #FFFFFF;
+        }
+
+        .law-example {
+            margin-top: 6px;
+            padding: 8px 12px;
+            background: rgba(56, 189, 248, 0.08);
+            border-left: 2.5px solid var(--kapo-sky);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: #E0F2FE;
+        }
+
+        .law-example-label {
+            color: var(--kapo-sky);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .stpo-case-box {
+            margin-top: 18px;
+            padding: 15px 16px;
+            background: rgba(29, 111, 214, 0.22);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #E0F2FE;
+        }
+
+        .stpo-case-box strong {
             color: #FFFFFF;
         }
 
@@ -1518,50 +1570,33 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Scheinwerfer-Lichtkegel -->
                     <polygon points="304,80 380,62 380,114 304,92" fill="url(#headlightBeam)"/>
 
                     <g class="truck-chassis-bounce">
-                        <!-- Auflieger (Trailer) -->
                         <rect x="12" y="18" width="206" height="72" rx="5" fill="url(#trailerGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8"/>
-                        <!-- Moderner Kapo-Akzentstreifen -->
                         <rect x="12" y="68" width="206" height="8" fill="#38BDF8"/>
                         <rect x="12" y="76" width="206" height="3" fill="#FFFFFF" fill-opacity="0.85"/>
-                        <!-- Konturlinien / Rippen auf Auflieger -->
                         <line x1="55" y1="22" x2="55" y2="66" stroke="#1E4E8C" stroke-width="1.5"/>
                         <line x1="100" y1="22" x2="100" y2="66" stroke="#1E4E8C" stroke-width="1.5"/>
                         <line x1="145" y1="22" x2="145" y2="66" stroke="#1E4E8C" stroke-width="1.5"/>
                         <line x1="190" y1="22" x2="190" y2="66" stroke="#1E4E8C" stroke-width="1.5"/>
-                        <!-- Beschriftung auf Auflieger -->
                         <text x="115" y="51" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="2.5">SVZ ERSTFELD</text>
-                        <!-- Rotes Rücklicht -->
                         <rect x="10" y="76" width="5" height="10" rx="1" fill="#F87171"/>
 
-                        <!-- Unterbau / Chassis -->
                         <rect x="20" y="90" width="265" height="9" rx="2" fill="#040D1A"/>
-                        <!-- Kupplung -->
                         <rect x="218" y="76" width="12" height="16" fill="#0F294E"/>
 
-                        <!-- Zugmaschine (Kabine) -->
                         <path d="M 226 32 L 284 32 C 294 32 300 40 304 54 L 308 74 C 310 80 308 94 302 94 L 226 94 Z" fill="url(#cabGrad)" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.8"/>
-                        <!-- Windabweiser oben -->
                         <path d="M 228 32 L 254 18 L 280 32 Z" fill="#0E3469" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.4"/>
-                        <!-- Windschutzscheibe -->
                         <path d="M 262 39 L 287 39 C 292 39 296 46 299 58 L 262 58 Z" fill="url(#windshieldGrad)"/>
-                        <!-- Seitenfenster -->
                         <rect x="234" y="40" width="22" height="18" rx="3" fill="#0C2444" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-                        <!-- Akzentstreifen Kabine -->
                         <rect x="226" y="68" width="80" height="7" fill="#38BDF8"/>
-                        <!-- Kühlergrill -->
                         <rect x="296" y="78" width="10" height="3" fill="#94A3B8"/>
                         <rect x="296" y="83" width="10" height="3" fill="#94A3B8"/>
-                        <!-- LED-Scheinwerfer vorne -->
                         <rect x="301" y="79" width="7" height="8" rx="2" fill="#E0F2FE"/>
-                        <!-- Blaulicht / Dachbalken -->
                         <rect x="256" y="13" width="14" height="5" rx="2" fill="#38BDF8"/>
                     </g>
 
-                    <!-- 4 Animierte Räder -->
                     <g transform="translate(48, 99)">
                         <circle r="15" fill="#040D1A" stroke="#334155" stroke-width="3"/>
                         <g class="wheel-rim">
@@ -1632,7 +1667,7 @@
                 <button class="nav-link-btn" data-page="zertifikate" onclick="navigateTo('zertifikate')">Zertifikate</button>
                 <button class="nav-link-btn" data-page="lebenslauf" onclick="navigateTo('lebenslauf')">Lebenslauf</button>
                 <button class="nav-link-btn" data-page="motivation" onclick="navigateTo('motivation')">Motivation</button>
-                <button class="nav-cta" onclick="openModal('law-modal')">§ StGB / StPO</button>
+                <button class="nav-cta" onclick="openModal('law-modal')">§ StGB / StPO / PolG</button>
             </div>
         </div>
     </nav>
@@ -1761,8 +1796,8 @@
                                     <div class="hub-icon-pill">⚖️</div>
                                     <span class="hub-num">§</span>
                                 </div>
-                                <h3>StGB &amp; StPO Quick-Check</h3>
-                                <p>Direktzugriff auf praxisrelevante Artikel der Strafprozessordnung &amp; des Strafgesetzbuchs für den Ermittlungsalltag.</p>
+                                <h3>StGB, StPO &amp; PolG UR</h3>
+                                <p>Direktzugriff auf praxisrelevante Artikel aus StPO, StGB und dem Polizeigesetz Uri inkl. Urner Fallbeispielen.</p>
                             </div>
                             <span class="hub-link">Artikel öffnen <span>&rarr;</span></span>
                         </button>
@@ -1866,7 +1901,7 @@
                 <div class="container">
                     <div class="back-bar">
                         <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Wichtige StGB &amp; StPO Artikel</button>
+                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Wichtige StGB, StPO &amp; PolG Artikel</button>
                     </div>
 
                     <div class="section-header">
@@ -2229,7 +2264,7 @@
                     Attinghauserstrasse 32<br>
                     6460 Altdorf UR<br>
                     Tel. 079 842 03 04<br>
-                    remotresch@gmail.com
+                    remo.tresch@ur.ch
                 </p>
             </div>
             <div class="footer-col">
@@ -2255,14 +2290,15 @@
         [ &gt;_ SYS.DECRYPT ]
     </button>
 
-    <!-- MODAL 1: PARAGRAPHEN (StGB & StPO) -->
+    <!-- MODAL 1: PARAGRAPHEN (StGB, StPO & POLG URI INKL. URNER SACHVERHALTEN) -->
     <div class="modal-backdrop" id="law-modal">
         <div class="modal">
             <button class="modal-close" onclick="closeModal('law-modal')">&times;</button>
             <h2 style="color: #FFFFFF; font-size: 1.65rem;">⚖️ Praxisrelevante Artikel (Ermittlung Uri)</h2>
-            <p style="color: #94A3B8; margin-top: 6px; font-size: 0.94rem;">Auszug aus den zentralen Rechtsgrundlagen, mit denen ich mich aktiv frisch halte:</p>
+            <p style="color: #94A3B8; margin-top: 6px; font-size: 0.94rem;">Zentrale Rechtsgrundlagen aus StPO, StGB und dem Polizeigesetz Kanton Uri (PolG UR) mit realistischen Fallbeispielen:</p>
 
             <div class="law-grid">
+                <!-- Karte 1: StPO -->
                 <div class="law-card">
                     <h4>Strafprozessordnung (StPO)</h4>
                     <div class="law-item"><strong>Art. 158 StPO:</strong> Hinweise bei der ersten Einvernahme (Belehrungspflicht, Aussageverweigerungsrecht, Verteidigung).</div>
@@ -2270,14 +2306,98 @@
                     <div class="law-item"><strong>Art. 244 StPO:</strong> Hausdurchsuchung (Grundsätze, Einwilligung, Gefahr im Verzug).</div>
                     <div class="law-item"><strong>Art. 263 StPO:</strong> Beschlagnahme von Gegenständen und Vermögenswerten als Beweismittel.</div>
                     <div class="law-item"><strong>Art. 306 StPO:</strong> Polizeiliches Ermittlungsverfahren (Spurensicherung, Befragungen, Rapportierung an StA Uri).</div>
+
+                    <div class="stpo-case-box">
+                        <span class="law-example-label">Praxisbeispiel StPO · Kanton Uri</span>
+                        Nach einem nächtlichen Einbruch in ein Geschäft in <strong>Altdorf</strong> wird ein Tatverdächtiger kurze Zeit später im Rahmen einer Fahndungskontrolle Richtung Gotthard angehalten. Die Polizei nimmt ihn vorläufig fest (<strong>Art. 217 StPO</strong>) und stellt im Fahrzeug mutmassliches Deliktsgut sowie Einbruchswerkzeug sicher (<strong>Art. 263 StPO</strong>). Nach Rücksprache mit der Staatsanwaltschaft Uri erfolgt bei Gefahr im Verzug eine Hausdurchsuchung in seiner Unterkunft (<strong>Art. 244 StPO</strong>). Vor der ersten Befragung wird die beschuldigte Person zwingend und protokolliert über ihre Rechte belehrt (<strong>Art. 158 StPO</strong>), bevor sämtliche Ermittlungsergebnisse und Spuren sauber im Rapport zusammengefasst werden (<strong>Art. 306 StPO</strong>).
+                    </div>
                 </div>
+
+                <!-- Karte 2: StGB -->
                 <div class="law-card">
-                    <h4>Strafgesetzbuch (StGB)</h4>
-                    <div class="law-item"><strong>Art. 122 / 123 StGB:</strong> Schwere und einfache Körperverletzung.</div>
-                    <div class="law-item"><strong>Art. 139 StGB:</strong> Diebstahl (inkl. gewerbsmässiger / bandenmässiger Diebstahl).</div>
-                    <div class="law-item"><strong>Art. 146 StGB:</strong> Betrug (Arglist, Vermögensschaden, Bereicherungsabsicht).</div>
-                    <div class="law-item"><strong>Art. 144 StGB:</strong> Sachbeschädigung.</div>
-                    <div class="law-item"><strong>Art. 180 / 181 StGB:</strong> Drohung und Nötigung (u. a. im Kontext häuslicher Gewalt).</div>
+                    <h4>Strafgesetzbuch (StGB) · Beispiele Uri</h4>
+
+                    <div class="law-item">
+                        <strong>Art. 122 / 123 StGB:</strong> Schwere und einfache Körperverletzung.
+                        <div class="law-example">
+                            <span class="law-example-label">Sachverhalt Uri</span>
+                            Nach einem Ausgang in <strong>Altdorf</strong> eskaliert eine verbale Auseinandersetzung vor einem Lokal. Eine Person schlägt dem Geschädigten unvermittelt ins Gesicht – je nach Verletzungsbild liegt eine einfache Körperverletzung (z. B. Rissquetschwunde, Art. 123) oder bei einem Kieferbruch bzw. bleibenden Schäden eine schwere Körperverletzung (Art. 122) vor.
+                        </div>
+                    </div>
+
+                    <div class="law-item">
+                        <strong>Art. 139 StGB:</strong> Diebstahl (inkl. gewerbs- / bandenmässiger Diebstahl).
+                        <div class="law-example">
+                            <span class="law-example-label">Sachverhalt Uri</span>
+                            Eine überregional organisierte Täterschaft bricht in der Dämmerung in mehrere Einfamilienhäuser in <strong>Schattdorf und Bürglen</strong> ein und entwendet Bargeld sowie Schmuck im Wert von mehreren zehntausend Franken, bevor sie über die A2 flüchtet.
+                        </div>
+                    </div>
+
+                    <div class="law-item">
+                        <strong>Art. 146 StGB:</strong> Betrug (Arglist, Vermögensschaden, Bereicherungsabsicht).
+                        <div class="law-example">
+                            <span class="law-example-label">Sachverhalt Uri</span>
+                            Eine ältere Person im <strong>Urner Unterland</strong> wird durch vermeintliche Bank- oder Polizeimitarbeitende telefonisch massiv unter Druck gesetzt oder über eine professionell gefälschte Online-Anlageplattform arglistig zu hohen Überweisungen bzw. zur Übergabe von Wertsachen verleitet.
+                        </div>
+                    </div>
+
+                    <div class="law-item">
+                        <strong>Art. 144 StGB:</strong> Sachbeschädigung.
+                        <div class="law-example">
+                            <span class="law-example-label">Sachverhalt Uri</span>
+                            Unbekannte besprayen nachts am <strong>Bahnhof Flüelen</strong> und in einer Unterführung in <strong>Erstfeld</strong> mehrere Gebäudefassaden mit Graffiti und schlagen mutwillig die Seitenscheiben von parkierten Fahrzeugen ein.
+                        </div>
+                    </div>
+
+                    <div class="law-item">
+                        <strong>Art. 180 / 181 StGB:</strong> Drohung und Nötigung.
+                        <div class="law-example">
+                            <span class="law-example-label">Sachverhalt Uri</span>
+                            Im Zuge einer eskalierenden Trennung im <strong>Kanton Uri</strong> sendet eine Person der ehemaligen Partnerin massive Gewaltdrohungen per Kurznachricht (Art. 180) und versucht sie dadurch einzuschüchtern, damit sie eine erstattete Anzeige zurückzieht (Art. 181).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karte 3: Polizeigesetz Kanton Uri (PolG UR) -->
+                <div class="law-card law-card-full">
+                    <h4>Polizeigesetz Kanton Uri (PolG UR) · Kripo-relevante Artikel</h4>
+
+                    <div class="polg-subgrid">
+                        <div>
+                            <div class="law-item">
+                                <strong>Art. 3a PolG UR – Vorermittlung &amp; Vorverfahren:</strong> Tätigung polizeilicher Vorermittlungen anhand von Hinweisen oder eigenen Wahrnehmungen nach PolG; Mitwirkung bei der Strafaufklärung im Vorverfahren gemäss Art. 299 ff. StPO.
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 17 &amp; 18 PolG UR – Erkennungsdienstliche Massnahmen:</strong> Personenidentifizierung mittels Finger-, Hand-, Ohren-, Fuss- und Gebissabdrücken, Fotos/Videos, Schriftproben, DNA-Abstrichen sowie Spurensicherung.
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 19 Abs. 5 &amp; 6 PolG UR – Vorladung &amp; Befragung:</strong> Formlose Befragungen zur Erfüllung gesetzlicher Aufgaben; sobald ein Verdacht auf ein strafbares Verhalten besteht, gelten zwingend die Bestimmungen der StPO.
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 21a PolG UR – Automatisierte Fahrzeugfahndung (AFV):</strong> Automatische Erfassung von Kontrollschildern und Abgleich mit Personen-/Sachfahndungsregistern, Fahndungsaufträgen sowie Ausweisentzugslisten.
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="law-item">
+                                <strong>Art. 23 &amp; 23a PolG UR – Observation &amp; technische Mittel:</strong> Offene oder verdeckte Beobachtung ausserhalb des Geheim-/Privatbereichs – ausdrücklich inkl. öffentlich zugänglicher virtueller Räume im Internet (max. 1 Monat, Verlängerung ZMG) sowie Bild-, Ton- und Ortungsmittel.
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 23d &amp; Art. 24 PolG UR – Verdeckte Fahndung &amp; Vorermittlung:</strong> Kontaktaufnahme ohne Offenlegung der wahren Identität inkl. Scheingeschäften/Testkäufen (Art. 23d) sowie Einsatz abgesicherter Legenden bei schweren Straftaten (Art. 24).
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 38a–38d &amp; Art. 39c PolG UR – Bedrohungsmanagement &amp; Stalking:</strong> Früherkennung erhöhter Gewaltbereitschaft, Fallmonitoring, Gefährderansprachen (Art. 38c), Information Dritter sowie Meldepflichten bei häuslicher Gewalt/Stalking (u. a. KESB, Staatsanwaltschaft).
+                            </div>
+                            <div class="law-item">
+                                <strong>Art. 44 Abs. 1 lit. c PolG UR – Datenbearbeitung &amp; Steuerdaten:</strong> Erhebung von Personendaten bei Dritten, Profiling sowie subsidiäre Einsicht in kantonale Steuerdaten zur Erkennung und Verhinderung von Verbrechen und schweren Vergehen.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stpo-case-box">
+                        <span class="law-example-label">Praxisbeispiel PolG UR · Schnittstelle zur StPO</span>
+                        Aufgrund von Hinweisen aus dem Umfeld geht bei der Kantonspolizei Uri die Meldung über eine gewaltbereite Person ein, die online Drohungen gegen einen ehemaligen Arbeitgeber andeutet. Im Rahmen der <strong>Vorermittlung (Art. 3a PolG)</strong> und des <strong>Bedrohungsmanagements (Art. 38a PolG)</strong> prüft die Polizei öffentlich zugängliche Online-Plattformen (<strong>Art. 23 Abs. 2 PolG</strong>), führt eine <strong>Gefährderansprache (Art. 38c PolG)</strong> durch und informiert bei konkreter Gefährdung den betroffenen Betrieb (<strong>Art. 38d PolG</strong>). Ergeben sich dabei konkrete Hinweise auf ein bereits begangenes Delikt, wechselt das Verfahren ab diesem Moment zwingend in die <strong>StPO (Art. 19 Abs. 6 PolG)</strong>.
+                    </div>
                 </div>
             </div>
         </div>
