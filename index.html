@@ -478,7 +478,7 @@
             border-radius: 50%;
             border: 4px solid var(--uri-yellow);
             overflow: hidden;
-            background: #27272A;
+            background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -488,6 +488,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 15%;
         }
 
         .profile-initials {
@@ -1460,7 +1461,6 @@
                     </g>
 
                     <!-- 4 Animierte Räder -->
-                    <!-- Rad 1 (Trailer hinten) -->
                     <g transform="translate(48, 99)">
                         <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
                         <g class="wheel-rim">
@@ -1470,7 +1470,6 @@
                             <circle r="2.5" fill="#FFCC00"/>
                         </g>
                     </g>
-                    <!-- Rad 2 (Trailer) -->
                     <g transform="translate(86, 99)">
                         <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
                         <g class="wheel-rim">
@@ -1480,7 +1479,6 @@
                             <circle r="2.5" fill="#FFCC00"/>
                         </g>
                     </g>
-                    <!-- Rad 3 (Zugmaschine hinten) -->
                     <g transform="translate(236, 99)">
                         <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
                         <g class="wheel-rim">
@@ -1490,7 +1488,6 @@
                             <circle r="2.5" fill="#FFCC00"/>
                         </g>
                     </g>
-                    <!-- Rad 4 (Zugmaschine vorne) -->
                     <g transform="translate(284, 99)">
                         <circle r="15" fill="#09090B" stroke="#3F3F46" stroke-width="3"/>
                         <g class="wheel-rim">
@@ -1567,7 +1564,7 @@
 
                     <div class="hero-profile-card">
                         <div class="profile-photo-wrap">
-                            <img src="profil.jpg" alt="Remo Tresch" onerror="this.style.display='none'; document.getElementById('fallback-initials').style.display='block';">
+                            <img src="Tr9.jpg" alt="Remo Tresch" onerror="this.style.display='none'; this.parentElement.style.background='#27272A'; document.getElementById('fallback-initials').style.display='block';">
                             <span id="fallback-initials" class="profile-initials" style="display:none;">RT</span>
                         </div>
                         <h3>Remo Tresch</h3>
@@ -2292,7 +2289,6 @@
                 skipIntro();
             }, 3150);
 
-            // Falls Seite direkt mit Hash (z.B. #lebenslauf) geöffnet wird
             const initialHash = window.location.hash.replace('#', '');
             if (initialHash && document.getElementById('page-' + initialHash)) {
                 navigateTo(initialHash, false);
