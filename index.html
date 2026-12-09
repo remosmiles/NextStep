@@ -237,7 +237,7 @@
             position: sticky;
             top: 0;
             z-index: 500;
-            background: rgba(6, 21, 43, 0.9);
+            background: rgba(6, 21, 43, 0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(56, 189, 248, 0.18);
@@ -297,11 +297,14 @@
             background: transparent;
             border: none;
             color: #CBD5E1;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 999px;
-            font-size: 0.87rem;
+            font-size: 0.86rem;
             font-weight: 500;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             transition: all 0.2s ease;
         }
 
@@ -317,6 +320,20 @@
             font-weight: 600;
         }
 
+        .nav-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--kapo-sky);
+            box-shadow: 0 0 8px var(--kapo-sky);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
         .nav-cta {
             background: linear-gradient(135deg, var(--kapo-bright), var(--kapo-blue));
             color: #FFFFFF;
@@ -326,7 +343,7 @@
             border: 1px solid rgba(56, 189, 248, 0.4);
             cursor: pointer;
             font-size: 0.84rem;
-            margin-left: 8px;
+            margin-left: 6px;
             transition: all 0.2s ease;
         }
 
@@ -365,7 +382,7 @@
                 radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
                 linear-gradient(145deg, #051124 0%, #0A2242 58%, #0E2F5C 100%);
             color: #FFFFFF;
-            padding: 76px 24px 86px;
+            padding: 72px 24px 82px;
             position: relative;
             overflow: hidden;
         }
@@ -374,8 +391,8 @@
             max-width: 1180px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 52px;
+            grid-template-columns: 1.32fr 0.68fr;
+            gap: 50px;
             align-items: center;
         }
 
@@ -436,28 +453,28 @@
             font-size: 1rem;
             font-style: italic;
             color: #E2E8F0;
-            margin-bottom: 32px;
+            margin-bottom: 30px;
             line-height: 1.7;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #1D6FD6, #004A99);
             color: #FFFFFF;
             border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 14px 26px;
+            padding: 13px 22px;
             border-radius: 12px;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             box-shadow: 0 10px 24px rgba(0, 74, 153, 0.35);
             transition: all 0.25s ease;
         }
@@ -468,18 +485,39 @@
             background: linear-gradient(135deg, #257CE8, #0056B3);
         }
 
+        .btn-eyecatcher {
+            background: linear-gradient(135deg, #0284C7, #1D4ED8);
+            color: #FFFFFF;
+            border: 1px solid rgba(125, 211, 252, 0.65);
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-eyecatcher:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 34px rgba(56, 189, 248, 0.55);
+        }
+
         .btn-secondary {
             background: rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 14px 26px;
+            padding: 13px 22px;
             border-radius: 12px;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             backdrop-filter: blur(8px);
             transition: all 0.25s ease;
         }
@@ -569,9 +607,79 @@
             font-weight: 600;
         }
 
+        /* Eyecatcher Spotlight Banner auf der Home-Seite */
+        .eyecatcher-spotlight {
+            background: linear-gradient(135deg, #071A36 0%, #0D3266 55%, #12458A 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 32px 36px;
+            margin-bottom: 44px;
+            display: grid;
+            grid-template-columns: 1.45fr 0.55fr;
+            gap: 28px;
+            align-items: center;
+            color: #FFFFFF;
+            box-shadow: 0 20px 45px rgba(6, 21, 43, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eyecatcher-spotlight::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        @media (max-width: 820px) {
+            .eyecatcher-spotlight { grid-template-columns: 1fr; padding: 26px 24px; }
+        }
+
+        .spotlight-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #BAE6FD;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .eyecatcher-spotlight h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .eyecatcher-spotlight p {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            max-width: 650px;
+        }
+
+        .spotlight-action {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 820px) {
+            .spotlight-action { justify-content: flex-start; }
+        }
+
         /* Home Dashboard Hub Cards */
         .hub-section {
-            padding: 68px 24px 88px;
+            padding: 56px 24px 88px;
             background: var(--surface-bg);
         }
 
@@ -797,6 +905,254 @@
             line-height: 1.15;
             font-weight: 800;
             margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           EYECATCHER PAGE: INTERAKTIVES ERMITTLUNGS-BOARD & RADAR
+           ========================================================= */
+        .board-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-md);
+            padding: 16px 22px;
+            margin-bottom: 24px;
+        }
+
+        .case-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .case-progress-track {
+            width: 190px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .case-progress-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, var(--kapo-bright), var(--kapo-sky));
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 920px) {
+            .board-grid { grid-template-columns: 1fr; }
+        }
+
+        .evidence-canvas-card {
+            background: rgba(5, 17, 36, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .evidence-svg-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        svg.evidence-board-svg {
+            width: 100%;
+            min-width: 580px;
+            height: 360px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(29, 111, 214, 0.18) 0%, transparent 65%),
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .clue-node {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .clue-node:hover rect {
+            stroke: #38BDF8;
+            stroke-width: 2.5;
+        }
+
+        .clue-node.active rect {
+            fill: #133E7C;
+            stroke: #38BDF8;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
+        }
+
+        .clue-line {
+            stroke: rgba(148, 163, 184, 0.28);
+            stroke-width: 2;
+            stroke-dasharray: 5, 5;
+            transition: all 0.35s ease;
+        }
+
+        .clue-line.lit {
+            stroke: #38BDF8;
+            stroke-width: 3;
+            stroke-dasharray: none;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+        }
+
+        .clue-detail-panel {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .clue-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--kapo-sky);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .clue-detail-panel h3 {
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .clue-detail-panel p {
+            color: #CBD5E1;
+            font-size: 0.94rem;
+            margin-bottom: 16px;
+        }
+
+        .clue-proof-box {
+            background: rgba(5, 17, 36, 0.65);
+            border-left: 3px solid var(--kapo-sky);
+            padding: 13px 15px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+            color: #E0F2FE;
+        }
+
+        /* Untere Reihe: Einvernahme-Simulator & 360° Stärken-Radar */
+        .eyecatcher-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .eyecatcher-bottom-grid { grid-template-columns: 1fr; }
+        }
+
+        .sim-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .sim-card h3 {
+            font-size: 1.3rem;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .sim-scenario {
+            background: rgba(5, 17, 36, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            margin: 14px 0 18px;
+        }
+
+        .sim-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .sim-opt-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #F8FAFC;
+            text-align: left;
+            font-size: 0.89rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sim-opt-btn:hover {
+            border-color: var(--kapo-sky);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        .sim-opt-btn.selected-best {
+            border-color: #34D399;
+            background: rgba(16, 185, 129, 0.18);
+        }
+
+        .sim-opt-btn.selected-warn {
+            border-color: #FBBF24;
+            background: rgba(245, 158, 11, 0.16);
+        }
+
+        .sim-feedback {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.58;
+            display: none;
+        }
+
+        .sim-feedback.show {
+            display: block;
+            animation: pageFadeIn 0.25s ease;
+        }
+
+        .radar-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .radar-note {
+            margin-top: 12px;
+            width: 100%;
+            background: rgba(5, 17, 36, 0.65);
+            border-left: 3px solid var(--kapo-sky);
+            padding: 12px 15px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.86rem;
+            color: #E0F2FE;
         }
 
         /* =========================================================
@@ -1662,6 +2018,9 @@
             </div>
             <div class="nav-links">
                 <button class="nav-link-btn active" data-page="home" onclick="navigateTo('home')">Home</button>
+                <button class="nav-link-btn" data-page="fallanalyse" onclick="navigateTo('fallanalyse')">
+                    <span class="nav-live-dot"></span> Fallanalyse
+                </button>
                 <button class="nav-link-btn" data-page="route" onclick="navigateTo('route')">Route</button>
                 <button class="nav-link-btn" data-page="kompetenzen" onclick="navigateTo('kompetenzen')">Kompetenzen</button>
                 <button class="nav-link-btn" data-page="zertifikate" onclick="navigateTo('zertifikate')">Zertifikate</button>
@@ -1674,7 +2033,7 @@
 
     <main>
         <!-- =========================================================
-             SEITE 0: HOME (AUFGERÄUMTE STARTSEITE & DOSSIER-HUB)
+             SEITE 0: HOME (STARTSEITE + EYECATCHER SPOTLIGHT + HUB)
              ========================================================= -->
         <div id="page-home" class="page-view active">
             <header class="hero">
@@ -1692,11 +2051,14 @@
                         </div>
 
                         <div class="hero-actions">
+                            <button class="btn-eyecatcher" onclick="navigateTo('fallanalyse')">
+                                <span>🔍</span> Live-Fallanalyse: So ermittle ich
+                            </button>
                             <button class="btn-primary" onclick="navigateTo('route')">
-                                <span>🗺️</span> Bewerbungs-Route starten
+                                <span>🗺️</span> Bewerbungs-Route
                             </button>
                             <button class="btn-secondary" onclick="openModal('truck-modal')">
-                                <span>🚛</span> SVZ vs. Kripo Vergleich
+                                <span>🚛</span> SVZ vs. Kripo
                             </button>
                         </div>
                     </div>
@@ -1723,6 +2085,23 @@
             <!-- Dossier-Hub auf der Home-Seite -->
             <section class="hub-section">
                 <div class="container">
+
+                    <!-- Eyecatcher Spotlight Banner -->
+                    <div class="eyecatcher-spotlight">
+                        <div>
+                            <div class="spotlight-badge">
+                                <span class="kicker-dot"></span> Interaktives Highlight · Nicht 0815
+                            </div>
+                            <h3>Kripo-Leitstand: Fallakte UR-2027 &amp; Einvernahme-Simulator</h3>
+                            <p>Statt nur über Stärken zu schreiben, zeige ich sie hier live in Aktion: Verbinde Spuren auf dem digitalen Ermittlungs-Board, teste eine taktische Beschuldigten-Einvernahme und entdecke mein 360°-Ermittler-Profil.</p>
+                        </div>
+                        <div class="spotlight-action">
+                            <button class="btn-eyecatcher" style="padding: 15px 26px; font-size: 0.96rem;" onclick="navigateTo('fallanalyse')">
+                                🔍 Ermittlungs-Board öffnen &rarr;
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="section-header">
                         <span class="section-eyebrow">Interaktives Bewerbungsdossier</span>
                         <h2>Wähle deinen Einstieg</h2>
@@ -1801,6 +2180,189 @@
                             </div>
                             <span class="hub-link">Artikel öffnen <span>&rarr;</span></span>
                         </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             EYECATCHER SEITE: LIVE-FALLANALYSE & ERMITTLUNGS-BOARD
+             ========================================================= -->
+        <div id="page-fallanalyse" class="page-view">
+            <section class="section section-dark">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Rechtsgrundlagen öffnen</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">Interaktiver Kripo-Leitstand · Aktenzeichen UR-2027</span>
+                        <h2>So arbeite ich als Ermittler</h2>
+                        <p style="color: var(--text-muted-dark); max-width: 750px;">Klicke auf die fünf Ermittlungsschritte auf dem Board, um zu sehen, wie ich Front-Erfahrung, digitale Analyse, Verhandlungspsychologie und Strafprozessrecht zu einer lückenlosen Beweiskette verbinde.</p>
+                    </div>
+
+                    <!-- Status-Leiste -->
+                    <div class="board-top-bar">
+                        <div class="case-progress-wrap">
+                            <span style="font-size: 0.86rem; font-weight: 600; color: #BAE6FD;">Beweiskette analysiert:</span>
+                            <div class="case-progress-track">
+                                <div class="case-progress-bar" id="case-progress-bar"></div>
+                            </div>
+                            <span id="case-progress-label" style="font-size: 0.86rem; font-weight: 700; color: var(--kapo-sky);">1 / 5 Spuren</span>
+                        </div>
+                        <button class="btn-eyecatcher" style="padding: 9px 18px; font-size: 0.84rem;" onclick="connectAllClues()">⚡ Gesamte Beweiskette verknüpfen</button>
+                    </div>
+
+                    <!-- Haupt-Grid: Links SVG Board, Rechts Detail-Dossier -->
+                    <div class="board-grid">
+                        <div class="evidence-canvas-card">
+                            <div class="evidence-svg-wrap">
+                                <svg class="evidence-board-svg" viewBox="0 0 640 350">
+                                    <!-- Verbindungslinien (Beweisfäden) -->
+                                    <line id="line-1-2" class="clue-line" x1="125" y1="85" x2="320" y2="75"/>
+                                    <line id="line-2-3" class="clue-line" x1="320" y1="75" x2="515" y2="95"/>
+                                    <line id="line-1-4" class="clue-line" x1="125" y1="85" x2="195" y2="255"/>
+                                    <line id="line-3-4" class="clue-line" x1="515" y1="95" x2="195" y2="255"/>
+                                    <line id="line-3-5" class="clue-line" x1="515" y1="95" x2="455" y2="265"/>
+                                    <line id="line-4-5" class="clue-line" x1="195" y1="255" x2="455" y2="265"/>
+
+                                    <!-- Node 1: Tatort & Erstintervention -->
+                                    <g id="node-clue1" class="clue-node active" onclick="selectClue(1)">
+                                        <rect x="30" y="42" width="190" height="84" rx="14" fill="#0D2952" stroke="#38BDF8" stroke-width="2"/>
+                                        <text x="46" y="68" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 01 · BVP BASIS</text>
+                                        <text x="46" y="89" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tatort &amp; Spurenbild</text>
+                                        <text x="46" y="109" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Erstintervention &amp; Sicherung</text>
+                                    </g>
+
+                                    <!-- Node 2: Digitale Forensik & OSINT -->
+                                    <g id="node-clue2" class="clue-node" onclick="selectClue(2)">
+                                        <rect x="225" y="28" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
+                                        <text x="241" y="54" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 02 · DIGITAL &amp; POLG</text>
+                                        <text x="241" y="75" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">OSINT, AFV &amp; Metadaten</text>
+                                        <text x="241" y="95" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 21a &amp; Art. 23 PolG UR</text>
+                                    </g>
+
+                                    <!-- Node 3: SVZ-Analytik -->
+                                    <g id="node-clue3" class="clue-node" onclick="selectClue(3)">
+                                        <rect x="420" y="52" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
+                                        <text x="436" y="78" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 03 · SVZ ANALYTIK</text>
+                                        <text x="436" y="99" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Daten &amp; Widersprüche</text>
+                                        <text x="436" y="119" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Tacho-, GPS- &amp; Zeitabgleich</text>
+                                    </g>
+
+                                    <!-- Node 4: Verhandler-Einvernahme -->
+                                    <g id="node-clue4" class="clue-node" onclick="selectClue(4)">
+                                        <rect x="95" y="212" width="200" height="86" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
+                                        <text x="111" y="238" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 04 · VERHANDLER ZPK</text>
+                                        <text x="111" y="259" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Taktische Einvernahme</text>
+                                        <text x="111" y="279" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 158 StPO &amp; Konfrontation</text>
+                                    </g>
+
+                                    <!-- Node 5: Rapport & Staatsanwaltschaft -->
+                                    <g id="node-clue5" class="clue-node" onclick="selectClue(5)">
+                                        <rect x="355" y="220" width="205" height="86" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
+                                        <text x="371" y="246" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 05 · ABSCHLUSS</text>
+                                        <text x="371" y="267" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">myABI &amp; StA-Rapport</text>
+                                        <text x="371" y="287" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 263 / 306 StPO gerichtsfest</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="clue-detail-panel" id="clue-detail-panel">
+                            <div>
+                                <span class="clue-tag" id="clue-tag">Spur 01 · Tatort &amp; Erstintervention</span>
+                                <h3 id="clue-title">Saubere Basis ab der ersten Minute</h3>
+                                <p id="clue-desc">Über zehn Jahre Frontdienst in der BVP haben meinen Blick für unscheinbare Details am Ereignisort geschärft. Ob Einbruchdiebstahl oder Delikt auf der Gotthardachse: Nur was zu Beginn sauber gesichert wird, trägt später vor Gericht.</p>
+                            </div>
+                            <div class="clue-proof-box" id="clue-proof">
+                                <strong>Mein Rüstzeug:</strong> IPH-Schlussnote 5.50 in Kriminaltechnik, über 10 Jahre BVP-Einsatzerfahrung im Kanton Uri und routinierte Spurensicherung.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Untere Reihe: Interaktiver Einvernahme-Simulator & 360° Stärken-Radar -->
+                    <div class="eyecatcher-bottom-grid">
+                        <!-- Mini-Simulator -->
+                        <div class="sim-card">
+                            <span class="clue-tag">Interaktiver Taktik-Check</span>
+                            <h3>Beschuldigten-Einvernahme in der Praxis</h3>
+                            <div class="sim-scenario">
+                                <strong>Ausgangslage:</strong> Ein Tatverdächtiger behauptet in der Einvernahme, zur Tatzeit in Altdorf zu Hause geschlafen zu haben. Dir liegen jedoch Treffer aus der Fahrzeugfahndung und digitale Standortdaten vor, die das Gegenteil belegen. Als du nachhakst, wird er nervös und droht abzublocken. <strong>Wie gehe ich vor?</strong>
+                            </div>
+                            <div class="sim-options">
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('a', this)">
+                                    <strong>A)</strong> Sofort alle Beweise auf den Tisch legen und ihn direkt mit der Lüge konfrontieren.
+                                </button>
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('b', this)">
+                                    <strong>B)</strong> Den Widerspruch unkommentiert stehen lassen und direkt zum nächsten Thema springen.
+                                </button>
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('c', this)">
+                                    <strong>C)</strong> Ruhe bewahren, Gesprächsebene halten, seine Version erst lückenlos festnageln – und dann sachlich mit den objektiven Daten konfrontieren.
+                                </button>
+                            </div>
+                            <div class="sim-feedback" id="sim-feedback"></div>
+                        </div>
+
+                        <!-- 360° Stärken-Radar -->
+                        <div class="sim-card radar-wrap">
+                            <div style="width: 100%;">
+                                <span class="clue-tag">360° Kompetenz-Radar</span>
+                                <h3>Mein Profil für die Kriminalpolizei</h3>
+                            </div>
+                            <svg viewBox="0 0 360 270" width="100%" style="max-width: 360px; margin-top: 6px;">
+                                <!-- Hintergrund-Netze (Hexagon) -->
+                                <polygon points="180,35 266,85 266,185 180,235 94,185 94,85" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                                <polygon points="180,68 237,101 237,169 180,202 123,169 123,101" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                                <polygon points="180,101 208,118 208,152 180,169 152,152 152,118" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+
+                                <!-- Achsen -->
+                                <line x1="180" y1="135" x2="180" y2="35" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="266" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="266" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="180" y2="235" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="94" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="94" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+
+                                <!-- Kompetenz-Fläche -->
+                                <polygon points="180,42 258,90 254,178 180,224 102,180 100,89" fill="rgba(56, 189, 248, 0.24)" stroke="#38BDF8" stroke-width="2.5"/>
+
+                                <!-- Klickbare Eckpunkte -->
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('einvernahme')">
+                                    <circle cx="180" cy="42" r="6" fill="#38BDF8"/>
+                                    <text x="180" y="22" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Einvernahme &amp; VG</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('digital')">
+                                    <circle cx="258" cy="90" r="6" fill="#38BDF8"/>
+                                    <text x="275" y="86" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Digital &amp; IT</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('recht')">
+                                    <circle cx="254" cy="178" r="6" fill="#38BDF8"/>
+                                    <text x="274" y="186" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">StPO / PolG</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('front')">
+                                    <circle cx="180" cy="224" r="6" fill="#38BDF8"/>
+                                    <text x="180" y="254" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">12+ J. Frontpraxis</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('analytik')">
+                                    <circle cx="102" cy="180" r="6" fill="#38BDF8"/>
+                                    <text x="86" y="186" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Analytik</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('resilienz')">
+                                    <circle cx="100" cy="89" r="6" fill="#38BDF8"/>
+                                    <text x="86" y="86" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Resilienz</text>
+                                </g>
+                            </svg>
+                            <div class="radar-note" id="radar-note">
+                                <strong>Klicke auf einen Eckpunkt im Radar:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) sowie laufende SVZ-Einvernahmen sorgen für ruhige, präzise Befragungen.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                        <button class="btn-primary" onclick="navigateTo('route')">Weiter: Meine Route ans Ziel &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -1886,7 +2448,7 @@
                     </div>
 
                     <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Home</button>
+                        <button class="back-btn" onclick="navigateTo('fallanalyse')">&larr; Zurück: Live-Fallanalyse</button>
                         <button class="btn-primary" onclick="navigateTo('kompetenzen')">Weiter: Kompetenzen &amp; myABI &rarr;</button>
                     </div>
                 </div>
@@ -2278,6 +2840,7 @@
             <div class="footer-col">
                 <h4>Direktzugriff</h4>
                 <button class="footer-link-btn" onclick="navigateTo('home')">&rarr; Startseite</button>
+                <button class="footer-link-btn" onclick="navigateTo('fallanalyse')">&rarr; Live-Fallanalyse (Eyecatcher)</button>
                 <button class="footer-link-btn" onclick="navigateTo('route')">&rarr; Interaktive Route</button>
                 <button class="footer-link-btn" onclick="navigateTo('zertifikate')">&rarr; Zertifikate &amp; Zeugnisse</button>
                 <button class="footer-link-btn" onclick="navigateTo('motivation')">&rarr; Motivationsschreiben</button>
@@ -2544,7 +3107,126 @@
             navigateTo(hash, false);
         });
 
-        // --- 3. INTERAKTIVE KARTE ---
+        // --- 3. EYECATCHER: INTERAKTIVES ERMITTLUNGS-BOARD ---
+        const clueData = {
+            1: {
+                tag: "Spur 01 · Tatort & Erstintervention",
+                title: "Saubere Basis ab der ersten Minute",
+                desc: "Über zehn Jahre Frontdienst in der BVP haben meinen Blick für unscheinbare Details am Ereignisort geschärft. Ob Einbruchdiebstahl oder Delikt auf der Gotthardachse: Nur was zu Beginn sauber gesichert wird, trägt später vor Gericht.",
+                proof: "<strong>Mein Rüstzeug:</strong> IPH-Schlussnote 5.50 in Kriminaltechnik, über 10 Jahre BVP-Einsatzerfahrung im Kanton Uri und routinierte Spurensicherung.",
+                lines: []
+            },
+            2: {
+                tag: "Spur 02 · Digitale Forensik & OSINT",
+                title: "Digitale Spuren & Online-Recherchen",
+                desc: "Moderne Täter hinterlassen digitale Fussabdrücke. Durch meine ausgeprägte IT- und Medienaffinität nutze ich Auswertungsprogramme, AFV-Treffer (Art. 21a PolG) und offene Internetquellen (Art. 23 Abs. 2 PolG) schnell und zielgerichtet.",
+                proof: "<strong>Mein Rüstzeug:</strong> Selbst erlernte Web- & IT-Kompetenzen, souveräner Umgang mit KI- und Analysetools sowie fundiertes Wissen zu PolG UR.",
+                lines: ["line-1-2"]
+            },
+            3: {
+                tag: "Spur 03 · SVZ-Analytik & Datenabgleich",
+                title: "Widersprüche in Daten & Zeitachsen erkennen",
+                desc: "Im Schwerverkehrszentrum prüfe ich täglich komplexe technische Daten, Fahrerkarten und Vorschriften. Wer Manipulationen an Nutzfahrzeugen aufdeckt, erkennt auch in umfangreichen Ermittlungsakten sofort die entscheidenden Lücken.",
+                proof: "<strong>Mein Rüstzeug:</strong> Tägliche Praxis als Schichtchef im SVZ Erstfeld, SPI-Schwerverkehrskurs (2025) und akribische Arbeitsweise.",
+                lines: ["line-1-2", "line-2-3"]
+            },
+            4: {
+                tag: "Spur 04 · Verhandler & Einvernahmetaktik",
+                title: "Menschen lesen & strukturiert befragen",
+                desc: "Beweise sind nur so stark wie ihre Verwertung in der Einvernahme. Ich höre aktiv zu, halte auch unter Stress eine ruhige Gesprächsebene und konfrontiere Beschuldigte zum richtigen Zeitpunkt sachlich mit den Fakten.",
+                proof: "<strong>Mein Rüstzeug:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 & 2) sowie regelmässige Beschuldigten-Einvernahmen im SVZ (Art. 158 StPO).",
+                lines: ["line-1-4", "line-3-4"]
+            },
+            5: {
+                tag: "Spur 05 · Beweiskette & Staatsanwaltschaft",
+                title: "Gerichtsfeste Rapportierung in myABI",
+                desc: "Am Ende zählt ein schlüssiger, lückenloser Rapport für die Staatsanwaltschaft Uri. Obwohl im SVZ primär mit dem Journal gearbeitet wird, bin ich bei myABI, StPO und StGB konsequent à jour geblieben und sofort einsatzbereit.",
+                proof: "<strong>Mein Rüstzeug:</strong> Laufend frisch gehaltenes Wissen in myABI, StPO (Art. 263 / 306) und StGB (IPH-Note 5.50).",
+                lines: ["line-1-2", "line-2-3", "line-1-4", "line-3-4", "line-3-5", "line-4-5"]
+            }
+        };
+
+        let visitedClues = new Set([1]);
+
+        function selectClue(num) {
+            visitedClues.add(num);
+
+            document.querySelectorAll('.clue-node').forEach(n => n.classList.remove('active'));
+            const activeNode = document.getElementById('node-clue' + num);
+            if (activeNode) activeNode.classList.add('active');
+
+            document.querySelectorAll('.clue-line').forEach(l => l.classList.remove('lit'));
+            clueData[num].lines.forEach(lineId => {
+                const el = document.getElementById(lineId);
+                if (el) el.classList.add('lit');
+            });
+
+            document.getElementById('clue-tag').innerText = clueData[num].tag;
+            document.getElementById('clue-title').innerText = clueData[num].title;
+            document.getElementById('clue-desc').innerText = clueData[num].desc;
+            document.getElementById('clue-proof').innerHTML = clueData[num].proof;
+
+            updateBoardProgress();
+        }
+
+        function connectAllClues() {
+            visitedClues = new Set([1, 2, 3, 4, 5]);
+            selectClue(5);
+            document.querySelectorAll('.clue-node').forEach(n => n.classList.add('active'));
+        }
+
+        function updateBoardProgress() {
+            const count = visitedClues.size;
+            const pct = (count / 5) * 100;
+            document.getElementById('case-progress-bar').style.width = pct + '%';
+            document.getElementById('case-progress-label').innerText = count + ' / 5 Spuren' + (count === 5 ? ' · Vollständig' : '');
+        }
+
+        // Mini-Simulator: Einvernahme
+        function chooseInterrogation(choice, btnEl) {
+            document.querySelectorAll('.sim-opt-btn').forEach(b => {
+                b.classList.remove('selected-best', 'selected-warn');
+            });
+
+            const fb = document.getElementById('sim-feedback');
+            fb.classList.add('show');
+
+            if (choice === 'c') {
+                btnEl.classList.add('selected-best');
+                fb.style.background = 'rgba(16, 185, 129, 0.16)';
+                fb.style.border = '1px solid rgba(52, 211, 153, 0.45)';
+                fb.style.color = '#D1FAE5';
+                fb.innerHTML = '<strong>✅ Genau meine Vorgehensweise (Verhandler ZPK &amp; SVZ-Praxis):</strong> Zuerst lasse ich die Aussage ruhig und detailliert protokollieren, damit keine Ausflüchte mehr offenbleiben. Erst danach konfrontiere ich sachlich und ohne Eskalation mit den objektiven Daten. So bleibt das Gespräch offen und der Widerspruch ist gerichtsfest dokumentiert.';
+            } else if (choice === 'a') {
+                btnEl.classList.add('selected-warn');
+                fb.style.background = 'rgba(245, 158, 11, 0.14)';
+                fb.style.border = '1px solid rgba(251, 191, 36, 0.4)';
+                fb.style.color = '#FEF3C7';
+                fb.innerHTML = '<strong>⚠️ Taktisch riskant:</strong> Wer seine Karten zu früh auf den Tisch legt, ermöglicht dem Beschuldigten, seine Geschichte sofort an die Beweise anzupassen – oder provoziert eine komplette Aussageverweigerung (Art. 158 StPO).';
+            } else {
+                btnEl.classList.add('selected-warn');
+                fb.style.background = 'rgba(245, 158, 11, 0.14)';
+                fb.style.border = '1px solid rgba(251, 191, 36, 0.4)';
+                fb.style.color = '#FEF3C7';
+                fb.innerHTML = '<strong>⚠️ Chance vergeben:</strong> Ein erkannter Widerspruch sollte im richtigen Moment sauber vorgehalten und protokolliert werden, damit der Staatsanwaltschaft ein schlüssiges Gesamtbild vorliegt.';
+            }
+        }
+
+        // 360° Radar Details
+        const radarDetails = {
+            einvernahme: "<strong>Einvernahme &amp; Psychologie:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) sowie laufende Beschuldigten-Einvernahmen im SVZ (FIAZ &amp; Manipulationen) sorgen für ruhige, zielgerichtete Befragungen.",
+            digital: "<strong>Digital &amp; IT-Affinität:</strong> Selbst programmierte Web-Apps, souveräner Umgang mit KI- und Recherchetools sowie tiefes Verständnis für digitale Spuren und Online-Plattformen.",
+            recht: "<strong>StPO, StGB &amp; PolG UR:</strong> Kontinuierlich frisch gehaltenes Rechtswissen – von Belehrungspflichten (Art. 158 StPO) bis zu Vorermittlungen und Observationen nach Urner Polizeigesetz.",
+            front: "<strong>12+ Jahre Front- &amp; Einsatzerfahrung:</strong> Über ein Jahrzehnt BVP ab Werkhof Flüelen – ich kenne den Kanton Uri, die Bevölkerung und die polizeiliche Realität auf der Strasse.",
+            analytik: "<strong>Analytik &amp; Akribie:</strong> Tägliche Prüfung komplexer Vorschriften und technischer Manipulationsfälle im SVZ Erstfeld schärft das Auge für Details und Zusammenhänge.",
+            resilienz: "<strong>Resilienz &amp; Belastbarkeit:</strong> Schichtchef (FLG I Diplom), PSI- &amp; DSG-Instruktor sowie 4–5x wöchentlich Kraft-, Lauf- und Kampfsporttraining garantieren Ruhe in jeder Lage."
+        };
+
+        function selectRadarAxis(key) {
+            document.getElementById('radar-note').innerHTML = radarDetails[key];
+        }
+
+        // --- 4. INTERAKTIVE KARTE ---
         const stations = {
             flueelen: {
                 title: "🚓 Werkhof Flüelen – Bereitschafts- und Verkehrspolizei (2014–2024)",
@@ -2622,7 +3304,7 @@
             routeTimers.push(step1);
         }
 
-        // --- 4. TABS ---
+        // --- 5. TABS ---
         function switchTab(tabId, btnEl) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -2630,7 +3312,7 @@
             btnEl.classList.add('active');
         }
 
-        // --- 5. MODALS ---
+        // --- 6. MODALS ---
         function openModal(id) {
             document.getElementById(id).classList.add('active');
         }
@@ -2645,7 +3327,7 @@
             });
         });
 
-        // --- 6. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
+        // --- 7. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
         let matrixInterval;
 
         function openMatrix() {
