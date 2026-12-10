@@ -60,6 +60,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Auf der Startseite: obere Reiter und Fusszeile komplett ausblenden */
+        body.is-home nav,
+        body.is-home footer {
+            display: none;
+        }
+
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             letter-spacing: -0.025em;
@@ -232,7 +238,7 @@
         }
 
         /* =========================================================
-           SERIÖSE, SCHLICHTE GLASS-NAVIGATION
+           SERIÖSE, SCHLICHTE GLASS-NAVIGATION (NUR AUF UNTERSEITEN)
            ========================================================= */
         nav {
             position: sticky;
@@ -243,6 +249,7 @@
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(148, 163, 184, 0.14);
             padding: 13px 24px;
+            animation: pageFadeIn 0.35s ease;
         }
 
         .nav-inner {
@@ -386,20 +393,31 @@
         }
 
         /* =========================================================
-           HOME PAGE: SCHLICHT, MYSTISCH & SERIÖS
+           HOME PAGE: PURISTISCH, MYSTISCH & SERIÖS (VOLLBILD)
            ========================================================= */
         .hero-minimal {
             flex: 1;
+            min-height: 100vh;
             background:
                 radial-gradient(circle at 18% 22%, rgba(0, 74, 153, 0.28) 0%, transparent 48%),
                 radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.09) 0%, transparent 46%),
                 linear-gradient(155deg, #040C18 0%, #081A33 55%, #0B2547 100%);
             color: #FFFFFF;
-            padding: 84px 24px 72px;
+            padding: 64px 24px 64px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             position: relative;
+            overflow: hidden;
+        }
+
+        #home-ambient-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .hero-inner {
@@ -410,11 +428,13 @@
             grid-template-columns: 1.32fr 0.68fr;
             gap: 56px;
             align-items: center;
+            position: relative;
+            z-index: 2;
         }
 
         @media (max-width: 880px) {
-            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-            .hero-minimal { padding: 56px 24px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 38px; }
+            .hero-minimal { padding: 48px 24px 56px; }
         }
 
         .hero-kicker {
@@ -463,6 +483,7 @@
 
         .quote-box {
             background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-left: 3px solid var(--kapo-sky);
             border-radius: var(--radius-md);
@@ -622,20 +643,23 @@
         .dossier-trail {
             max-width: 1120px;
             width: 100%;
-            margin: 64px auto 0;
+            margin: 56px auto 0;
             padding-top: 28px;
             border-top: 1px solid rgba(148, 163, 184, 0.14);
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
+            position: relative;
+            z-index: 2;
         }
 
         @media (max-width: 760px) {
-            .dossier-trail { grid-template-columns: 1fr; margin-top: 44px; }
+            .dossier-trail { grid-template-columns: 1fr; margin-top: 40px; }
         }
 
         .trail-step {
             background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(8px);
             border: 1px solid rgba(148, 163, 184, 0.12);
             border-radius: var(--radius-md);
             padding: 18px 20px;
@@ -645,7 +669,7 @@
         }
 
         .trail-step:hover {
-            background: rgba(255, 255, 255, 0.055);
+            background: rgba(255, 255, 255, 0.06);
             border-color: rgba(125, 211, 252, 0.35);
             transform: translateY(-2px);
         }
@@ -858,13 +882,6 @@
         .station-info-box p {
             color: #E2E8F0;
             font-size: 0.95rem;
-        }
-
-        .discreet-links-row {
-            margin-top: 24px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
         }
 
         .subtle-chip-btn {
@@ -1431,7 +1448,7 @@
         }
 
         /* =========================================================
-           FOOTER
+           FOOTER (NUR AUF DEN WEITERFÜHRENDEN SEITEN SICHTBAR)
            ========================================================= */
         footer {
             background: var(--kapo-abyss);
@@ -1439,6 +1456,7 @@
             border-top: 1px solid rgba(148, 163, 184, 0.14);
             padding: 42px 24px 50px;
             margin-top: auto;
+            animation: pageFadeIn 0.35s ease;
         }
 
         .footer-inner {
@@ -1487,14 +1505,14 @@
             position: fixed;
             bottom: 18px;
             right: 18px;
-            background: rgba(4, 12, 24, 0.55);
+            background: rgba(4, 12, 24, 0.45);
             backdrop-filter: blur(8px);
-            color: rgba(148, 163, 184, 0.5);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: rgba(148, 163, 184, 0.38);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             border-radius: 8px;
             padding: 7px 12px;
             font-family: 'Courier New', monospace;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             z-index: 400;
@@ -1516,8 +1534,8 @@
             height: 22px;
             border-radius: 50%;
             background: rgba(4, 12, 24, 0.16);
-            color: rgba(148, 163, 184, 0.3);
-            border: 1px solid rgba(148, 163, 184, 0.15);
+            color: rgba(148, 163, 184, 0.28);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             font-size: 0.6rem;
             cursor: pointer;
             z-index: 400;
@@ -2069,7 +2087,7 @@
         }
     </style>
 </head>
-<body>
+<body class="is-home">
 
     <!-- =========================================================
          1. DEZENTES SVG-LASTWAGEN INTRO (KAPO NACHTBLAU)
@@ -2179,7 +2197,7 @@
     </div>
 
     <!-- =========================================================
-         SCHLICHTE, SERIÖSE NAVIGATION
+         OBERE NAVIGATION (ERSCHEINT ERST AUF DEN FOLGESEITEN)
          ========================================================= -->
     <nav>
         <div class="nav-inner">
@@ -2202,10 +2220,13 @@
 
     <main>
         <!-- =========================================================
-             SEITE 0: STARTSEITE (SCHLICHT, SERIÖS & MYSTISCH)
+             SEITE 0: STARTSEITE (PURISTISCH, MYSTISCH & SERIÖS)
              ========================================================= -->
         <div id="page-home" class="page-view active">
             <section class="hero-minimal">
+                <!-- Sanft fallende ästhetische Lichtpartikel im Hintergrund -->
+                <canvas id="home-ambient-canvas"></canvas>
+
                 <div class="hero-inner">
                     <div>
                         <div class="hero-kicker">
@@ -2880,7 +2901,7 @@
     </main>
 
     <!-- =========================================================
-         FOOTER (DEZENT & ÜBERSICHTLICH)
+         FOOTER (ERSCHEINT ERST AUF DEN FOLGESEITEN)
          ========================================================= -->
     <footer>
         <div class="footer-inner">
@@ -3290,8 +3311,11 @@
             }, 3150);
 
             const initialHash = window.location.hash.replace('#', '');
-            if (initialHash && document.getElementById('page-' + initialHash)) {
+            if (initialHash && initialHash !== 'home' && document.getElementById('page-' + initialHash)) {
                 navigateTo(initialHash, false);
+            } else {
+                document.body.classList.add('is-home');
+                startHomeAmbient();
             }
 
             initCyberLab();
@@ -3302,6 +3326,95 @@
             document.getElementById('intro-overlay').classList.add('hidden');
         }
 
+        // --- ÄSTHETISCHE FALLENDE LICHTPARTIKEL AUF DER STARTSEITE ---
+        let homeAmbientAnimId = null;
+
+        function startHomeAmbient() {
+            const canvas = document.getElementById('home-ambient-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = canvas.offsetWidth || window.innerWidth;
+                canvas.height = canvas.offsetHeight || window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const motes = Array.from({ length: 46 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.6 + 0.5,
+                speedY: Math.random() * 0.45 + 0.18,
+                driftX: (Math.random() - 0.5) * 0.18,
+                alpha: Math.random() * 0.45 + 0.12,
+                phase: Math.random() * Math.PI * 2
+            }));
+
+            const threads = Array.from({ length: 14 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                len: Math.random() * 65 + 35,
+                speedY: Math.random() * 0.9 + 0.45,
+                alpha: Math.random() * 0.14 + 0.04
+            }));
+
+            cancelAnimationFrame(homeAmbientAnimId);
+
+            function render() {
+                if (!document.body.classList.contains('is-home')) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Zarte, langsam fallende vertikale Lichtfäden
+                for (const t of threads) {
+                    t.y += t.speedY;
+                    if (t.y - t.len > canvas.height) {
+                        t.y = -20;
+                        t.x = Math.random() * canvas.width;
+                    }
+                    const grad = ctx.createLinearGradient(t.x, t.y - t.len, t.x, t.y);
+                    grad.addColorStop(0, 'rgba(125, 211, 252, 0)');
+                    grad.addColorStop(1, `rgba(125, 211, 252, ${t.alpha})`);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(t.x, t.y - t.len);
+                    ctx.lineTo(t.x, t.y);
+                    ctx.stroke();
+                }
+
+                // Schwebende, sanft sinkende Lichtpartikel
+                for (const m of motes) {
+                    m.y += m.speedY;
+                    m.phase += 0.015;
+                    m.x += m.driftX + Math.sin(m.phase) * 0.12;
+
+                    if (m.y > canvas.height + 10) {
+                        m.y = -10;
+                        m.x = Math.random() * canvas.width;
+                    }
+                    if (m.x < -10) m.x = canvas.width + 10;
+                    if (m.x > canvas.width + 10) m.x = -10;
+
+                    ctx.fillStyle = `rgba(186, 230, 253, ${m.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                homeAmbientAnimId = requestAnimationFrame(render);
+            }
+
+            render();
+        }
+
+        function stopHomeAmbient() {
+            if (homeAmbientAnimId) {
+                cancelAnimationFrame(homeAmbientAnimId);
+                homeAmbientAnimId = null;
+            }
+        }
+
         // --- 2. MULTI-PAGE SPA NAVIGATION ---
         function navigateTo(pageId, pushHash = true) {
             const target = document.getElementById('page-' + pageId);
@@ -3309,6 +3422,14 @@
 
             document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
             target.classList.add('active');
+
+            if (pageId === 'home') {
+                document.body.classList.add('is-home');
+                startHomeAmbient();
+            } else {
+                document.body.classList.remove('is-home');
+                stopHomeAmbient();
+            }
 
             document.querySelectorAll('.nav-link-btn, .nav-link-subtle').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.page === pageId);
