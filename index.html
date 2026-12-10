@@ -615,7 +615,7 @@
             padding: 32px 36px;
             margin-bottom: 44px;
             display: grid;
-            grid-template-columns: 1.45fr 0.55fr;
+            grid-template-columns: 1.4fr 0.6fr;
             gap: 28px;
             align-items: center;
             color: #FFFFFF;
@@ -670,11 +670,13 @@
 
         .spotlight-action {
             display: flex;
-            justify-content: flex-end;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
         }
 
         @media (max-width: 820px) {
-            .spotlight-action { justify-content: flex-start; }
+            .spotlight-action { align-items: flex-start; }
         }
 
         /* Home Dashboard Hub Cards */
@@ -1579,20 +1581,21 @@
         }
 
         /* =========================================================
-           VERSTECKTER MATRIX BUTTON, GEHEIMER BESUCHER-KNOPF & MODALS
+           VERSTECKTER CYBER-LABOR BUTTON, GEHEIMER BESUCHER-KNOPF & MODALS
            ========================================================= */
         #secret-matrix-btn {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: rgba(6, 21, 43, 0.85);
+            background: rgba(6, 21, 43, 0.88);
             backdrop-filter: blur(8px);
-            color: rgba(0, 255, 65, 0.65);
-            border: 1px solid rgba(0, 255, 65, 0.3);
-            border-radius: 8px;
-            padding: 8px 13px;
+            color: rgba(0, 255, 65, 0.72);
+            border: 1px solid rgba(0, 255, 65, 0.35);
+            border-radius: 10px;
+            padding: 9px 14px;
             font-family: 'Courier New', monospace;
             font-size: 0.78rem;
+            font-weight: 700;
             cursor: pointer;
             z-index: 400;
             transition: all 0.25s ease;
@@ -1602,7 +1605,7 @@
             color: var(--matrix-green);
             border-color: var(--matrix-green);
             background: #000;
-            box-shadow: 0 0 18px rgba(0, 255, 65, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
         }
 
         /* Unscheinbarer geheimer Knopf unten links für Besucher-Log */
@@ -1856,17 +1859,16 @@
         }
 
         /* =========================================================
-           MATRIX OVERLAY & TIEFE ORDNERSTRUKTUR
+           CYBER-FORENSIK-LABOR (MATRIX OVERLAY + 3 SPEZIAL-TOOLS)
            ========================================================= */
         #matrix-overlay {
             position: fixed;
             inset: 0;
-            background: #000;
+            background: rgba(2, 8, 18, 0.96);
             z-index: 5000;
             display: none;
             flex-direction: column;
-            font-family: 'Courier New', Courier, monospace;
-            color: var(--matrix-green);
+            color: #E2E8F0;
         }
 
         #matrix-overlay.active {
@@ -1877,21 +1879,22 @@
             position: absolute;
             inset: 0;
             z-index: 1;
-            opacity: 0.35;
+            opacity: 0.22;
+            pointer-events: none;
         }
 
         .matrix-ui {
             position: relative;
             z-index: 2;
-            padding: 30px;
-            max-width: 900px;
-            width: 94%;
+            padding: 28px 32px;
+            max-width: 1060px;
+            width: 95%;
             margin: auto;
-            background: rgba(0, 12, 0, 0.92);
-            border: 1px solid var(--matrix-green);
-            border-radius: 10px;
-            box-shadow: 0 0 35px rgba(0, 255, 65, 0.25);
-            max-height: 90vh;
+            background: linear-gradient(160deg, rgba(6, 21, 43, 0.96) 0%, rgba(10, 32, 64, 0.97) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+            max-height: 92vh;
             overflow-y: auto;
         }
 
@@ -1899,52 +1902,251 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--matrix-green);
-            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            padding-bottom: 16px;
             margin-bottom: 20px;
         }
 
-        .matrix-close {
-            background: transparent;
+        .lab-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lab-pill {
+            background: rgba(0, 255, 65, 0.14);
             color: var(--matrix-green);
-            border: 1px solid var(--matrix-green);
-            padding: 6px 14px;
+            border: 1px solid rgba(0, 255, 65, 0.35);
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .matrix-close {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
             cursor: pointer;
-            font-family: inherit;
+            transition: all 0.2s;
         }
 
         .matrix-close:hover {
-            background: var(--matrix-green);
-            color: #000;
+            background: rgba(56, 189, 248, 0.22);
+            border-color: var(--kapo-sky);
         }
 
+        .lab-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+            background: rgba(5, 17, 36, 0.65);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        .lab-tab-btn {
+            background: transparent;
+            border: none;
+            color: #94A3B8;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lab-tab-btn:hover {
+            color: #FFFFFF;
+        }
+
+        .lab-tab-btn.active {
+            background: linear-gradient(135deg, var(--kapo-bright), var(--kapo-blue));
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 74, 153, 0.4);
+        }
+
+        .lab-panel {
+            display: none;
+            animation: pageFadeIn 0.28s ease;
+        }
+
+        .lab-panel.active {
+            display: block;
+        }
+
+        .lab-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 780px) {
+            .lab-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .lab-box {
+            background: rgba(5, 17, 36, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .lab-box h4 {
+            color: var(--kapo-sky);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .lab-box p.lab-hint {
+            color: #94A3B8;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .lab-textarea, .lab-input {
+            width: 100%;
+            background: rgba(2, 10, 22, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .lab-textarea:focus, .lab-input:focus {
+            border-color: var(--kapo-sky);
+        }
+
+        .lab-output {
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.84rem;
+            color: #E0F2FE;
+            word-break: break-word;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        .zw-badge {
+            display: inline-block;
+            background: rgba(0, 255, 65, 0.18);
+            color: var(--matrix-green);
+            border: 1px solid rgba(0, 255, 65, 0.45);
+            border-radius: 4px;
+            padding: 0 4px;
+            margin: 0 1px;
+            font-size: 0.72rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .dropzone-forensic {
+            border: 2px dashed rgba(56, 189, 248, 0.45);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            background: rgba(29, 111, 214, 0.08);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 14px;
+        }
+
+        .dropzone-forensic:hover {
+            border-color: var(--kapo-sky);
+            background: rgba(29, 111, 214, 0.16);
+        }
+
+        .hex-viewer {
+            background: #020813;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            color: #94A3B8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.55;
+            margin-top: 10px;
+        }
+
+        .hex-highlight {
+            color: var(--matrix-green);
+            font-weight: 700;
+        }
+
+        .hex-marker {
+            color: #FBBF24;
+            font-weight: 700;
+        }
+
+        .hash-pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .hash-ok {
+            background: rgba(16, 185, 129, 0.18);
+            color: #6EE7B7;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .hash-tampered {
+            background: rgba(239, 68, 68, 0.2);
+            color: #FCA5A5;
+            border: 1px solid rgba(248, 113, 113, 0.5);
+        }
+
+        /* Bestehende Ordnerstruktur im Tab 4 */
         .decrypt-box {
-            font-size: 1.15rem;
-            margin: 18px 0;
-            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            margin: 12px 0;
+            padding: 14px;
             border: 1px dashed var(--matrix-green);
             background: rgba(0, 255, 65, 0.06);
+            color: var(--matrix-green);
             word-break: break-all;
-        }
-
-        .folder-tree {
-            display: none;
-            margin-top: 20px;
         }
 
         .folder-item {
             padding: 11px 15px;
             margin: 8px 0;
             border: 1px solid rgba(0, 255, 65, 0.35);
+            border-radius: 8px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             gap: 10px;
+            font-family: 'Courier New', monospace;
+            color: var(--matrix-green);
             transition: background 0.2s;
         }
 
         .folder-item:hover {
-            background: rgba(0, 255, 65, 0.16);
+            background: rgba(0, 255, 65, 0.14);
         }
 
         .sub-folder {
@@ -1963,7 +2165,8 @@
             border-left: 3px solid var(--matrix-green);
             padding: 14px;
             margin-top: 8px;
-            font-size: 0.9rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88rem;
             color: #D4FFE0;
         }
     </style>
@@ -2124,11 +2327,11 @@
                             <button class="btn-eyecatcher" onclick="navigateTo('fallanalyse')">
                                 <span>🔍</span> Live-Fallanalyse: So ermittle ich
                             </button>
-                            <button class="btn-primary" onclick="navigateTo('route')">
-                                <span>🗺️</span> Bewerbungs-Route
+                            <button class="btn-primary" onclick="openMatrix('unicode')">
+                                <span>🔬</span> Cyber-Forensik-Labor
                             </button>
-                            <button class="btn-secondary" onclick="openModal('truck-modal')">
-                                <span>🚛</span> SVZ vs. Kripo
+                            <button class="btn-secondary" onclick="navigateTo('route')">
+                                <span>🗺️</span> Route
                             </button>
                         </div>
                     </div>
@@ -2162,12 +2365,15 @@
                             <div class="spotlight-badge">
                                 <span class="kicker-dot"></span> Interaktives Highlight · Nicht 0815
                             </div>
-                            <h3>Kripo-Leitstand: Fallakte UR-2027 &amp; Einvernahme-Simulator</h3>
-                            <p>Statt nur über Stärken zu schreiben, zeige ich sie hier live in Aktion: Verbinde Spuren auf dem digitalen Ermittlungs-Board, teste eine taktische Beschuldigten-Einvernahme und entdecke mein 360°-Ermittler-Profil.</p>
+                            <h3>Kripo-Leitstand: Fallakte UR-2027 &amp; Cyber-Forensik-Labor</h3>
+                            <p>Statt nur über Stärken zu schreiben, zeige ich sie hier live in Aktion: Verbinde Spuren auf dem Ermittlungs-Board, teste die Einvernahme-Taktik oder entschlüssle im Cyber-Labor unsichtbare Unicode-Tinte, EXIF-Bilddaten und SHA-256-Hashes.</p>
                         </div>
                         <div class="spotlight-action">
-                            <button class="btn-eyecatcher" style="padding: 15px 26px; font-size: 0.96rem;" onclick="navigateTo('fallanalyse')">
+                            <button class="btn-eyecatcher" style="padding: 14px 24px; font-size: 0.94rem; width: 100%; justify-content: center;" onclick="navigateTo('fallanalyse')">
                                 🔍 Ermittlungs-Board öffnen &rarr;
+                            </button>
+                            <button class="btn-secondary" style="padding: 11px 20px; font-size: 0.86rem; width: 100%; justify-content: center;" onclick="openMatrix('unicode')">
+                                🔬 Cyber-Forensik-Labor starten
                             </button>
                         </div>
                     </div>
@@ -2263,7 +2469,10 @@
                 <div class="container">
                     <div class="back-bar">
                         <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Rechtsgrundlagen öffnen</button>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn-eyecatcher" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openMatrix('unicode')">🔬 Cyber-Forensik-Labor öffnen</button>
+                            <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Rechtsgrundlagen</button>
+                        </div>
                     </div>
 
                     <div class="section-header">
@@ -2382,12 +2591,10 @@
                                 <h3>Mein Profil für die Kriminalpolizei</h3>
                             </div>
                             <svg viewBox="0 0 360 270" width="100%" style="max-width: 360px; margin-top: 6px;">
-                                <!-- Hintergrund-Netze (Hexagon) -->
                                 <polygon points="180,35 266,85 266,185 180,235 94,185 94,85" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
                                 <polygon points="180,68 237,101 237,169 180,202 123,169 123,101" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
                                 <polygon points="180,101 208,118 208,152 180,169 152,152 152,118" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
 
-                                <!-- Achsen -->
                                 <line x1="180" y1="135" x2="180" y2="35" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
                                 <line x1="180" y1="135" x2="266" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
                                 <line x1="180" y1="135" x2="266" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
@@ -2395,10 +2602,8 @@
                                 <line x1="180" y1="135" x2="94" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
                                 <line x1="180" y1="135" x2="94" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
 
-                                <!-- Kompetenz-Fläche -->
                                 <polygon points="180,42 258,90 254,178 180,224 102,180 100,89" fill="rgba(56, 189, 248, 0.24)" stroke="#38BDF8" stroke-width="2.5"/>
 
-                                <!-- Klickbare Eckpunkte -->
                                 <g style="cursor:pointer;" onclick="selectRadarAxis('einvernahme')">
                                     <circle cx="180" cy="42" r="6" fill="#38BDF8"/>
                                     <text x="180" y="22" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Einvernahme &amp; VG</text>
@@ -2911,6 +3116,7 @@
                 <h4>Direktzugriff</h4>
                 <button class="footer-link-btn" onclick="navigateTo('home')">&rarr; Startseite</button>
                 <button class="footer-link-btn" onclick="navigateTo('fallanalyse')">&rarr; Live-Fallanalyse (Eyecatcher)</button>
+                <button class="footer-link-btn" onclick="openMatrix('unicode')">&rarr; Cyber-Forensik-Labor</button>
                 <button class="footer-link-btn" onclick="navigateTo('route')">&rarr; Interaktive Route</button>
                 <button class="footer-link-btn" onclick="navigateTo('zertifikate')">&rarr; Zertifikate &amp; Zeugnisse</button>
                 <button class="footer-link-btn" onclick="navigateTo('motivation')">&rarr; Motivationsschreiben</button>
@@ -2921,9 +3127,9 @@
     <!-- GEHEIMER BESUCHER-KNOPF (UNTEN LINKS) -->
     <button id="secret-tracker-btn" onclick="openTrackerModal()" title="Zugriffsprotokoll">●</button>
 
-    <!-- VERSTECKTER MATRIX BUTTON -->
-    <button id="secret-matrix-btn" onclick="openMatrix()" title="Systemzugriff / Ermittlungsmodus">
-        [ &gt;_ SYS.DECRYPT ]
+    <!-- CYBER-FORENSIK-LABOR BUTTON (UNTEN RECHTS) -->
+    <button id="secret-matrix-btn" onclick="openMatrix('unicode')" title="Cyber-Forensik-Labor öffnen">
+        [ &gt;_ CYBER.LAB ]
     </button>
 
     <!-- MODAL 0: GEHEIMES BESUCHER-PROTOKOLL (FIREBASE + IP-GEOLOKALISIERUNG) -->
@@ -3114,66 +3320,168 @@
         </div>
     </div>
 
-    <!-- MATRIX OVERLAY & TIEFE ORDNERSTRUKTUR -->
+    <!-- =========================================================
+         CYBER-FORENSIK-LABOR (3 SPEZIAL-WERKZEUGE + KRIPO-ORDNER)
+         ========================================================= -->
     <div id="matrix-overlay">
         <canvas id="matrix-canvas"></canvas>
         <div class="matrix-ui">
             <div class="matrix-header">
-                <div><strong>&gt;_ KRIPO_URI // ENTSCHLÜSSELUNGS-MODUL</strong></div>
-                <button class="matrix-close" onclick="closeMatrix()">[X] SCHLIESSEN</button>
+                <div class="lab-title-group">
+                    <span class="lab-pill">&gt;_ CYBER-FORENSIK-LABOR</span>
+                    <h2 style="color: #FFFFFF; font-size: 1.35rem;">Digitale Spurensicherung &amp; Krypto-Analyse</h2>
+                </div>
+                <button class="matrix-close" onclick="closeMatrix()">✕ Schliessen</button>
             </div>
 
-            <div id="decrypt-stage">
-                <p>&gt; Eingehender verschlüsselter Datensatz erkannt...</p>
-                <div class="decrypt-box" id="cipher-text">X9#kL2!pQ8@mZ4$vR7*nW1%yT5^bJ0&amp;</div>
-                <p id="decrypt-status">&gt; Starte automatische Entschlüsselung...</p>
+            <!-- Navigation der 4 Forensik-Module -->
+            <div class="lab-tabs">
+                <button class="lab-tab-btn active" data-lab="unicode" onclick="switchLabTab('unicode', this)">👻 1. Unsichtbare Unicode-Tinte</button>
+                <button class="lab-tab-btn" data-lab="exif" onclick="switchLabTab('exif', this)">📷 2. Bild- &amp; Hex-Forensik</button>
+                <button class="lab-tab-btn" data-lab="hash" onclick="switchLabTab('hash', this)">🔐 3. SHA-256 &amp; Chat-Decoder</button>
+                <button class="lab-tab-btn" data-lab="archive" onclick="switchLabTab('archive', this)">📁 4. Kripo-Verzeichnis</button>
             </div>
 
-            <div class="folder-tree" id="folder-tree">
-                <p style="margin-bottom: 15px;">&gt; ZUGRIFF GEWÄHRT. Durchsuche die Ordnerstruktur nach verdeckten Delikten:</p>
-
-                <div class="folder-item" onclick="toggleFolder('f1')">
-                    <span>📁 /ROOT/URI_SEKTOR_01/VERDACHTSMOMENTE</span>
-                    <span>[ÖFFNEN]</span>
-                </div>
-                <div class="sub-folder" id="f1">
-                    <div class="folder-item" onclick="toggleFolder('f1-1')">
-                        <span>📂 /UNTERORDNER_A/FINANZSTRÖME</span>
-                        <span>[ANALYSIEREN]</span>
+            <!-- WERKZEUG 1: UNSICHTBARE UNICODE-TINTE (ZERO-WIDTH STEGANOGRAFIE) -->
+            <div id="lab-unicode" class="lab-panel active">
+                <div class="lab-grid-2">
+                    <div class="lab-box">
+                        <h4>🔍 Verdachtstext röntgen (Zero-Width Scanner)</h4>
+                        <p class="lab-hint">In diesem scheinbar harmlosen Inserat sind unsichtbare Unicode-Steuerzeichen (<code>U+200B</code> / <code>U+200C</code>) zwischen den Buchstaben versteckt – eine Technik, die Cyberermittler auch für Leak-Tracking (Canary-Traps) nutzen.</p>
+                        <textarea id="zw-input" class="lab-textarea" rows="3"></textarea>
+                        <button class="btn-eyecatcher" style="padding: 10px 18px; font-size: 0.86rem;" onclick="decodeZeroWidthUI()">
+                            🔬 Unsichtbare Zeichen aufdecken &amp; entschlüsseln
+                        </button>
+                        <div id="zw-decode-result" class="lab-output" style="display: none;"></div>
                     </div>
-                    <div class="sub-folder" id="f1-1">
-                        <div class="case-file">
-                            <strong>🚨 DELIKT GEFUNDEN: Art. 146 StGB (Betrug)</strong><br>
-                            Muster erkannt: Mehrfache Scheinrechnungen über Scheinfirmen. Beweismittel gesichert für Rapport an Staatsanwaltschaft Uri.
+
+                    <div class="lab-box">
+                        <h4>✍️ Selbst testen: Eigene Geheim-Botschaft tarnen</h4>
+                        <p class="lab-hint">Gib einen normalen Tarnsatz und eine geheime Botschaft ein – das Tool webt den Code unsichtbar in den Text ein.</p>
+                        <input type="text" id="zw-cover-input" class="lab-input" value="Kontrolle am Gotthard ohne besondere Vorkommnisse abgeschlossen.">
+                        <input type="text" id="zw-secret-input" class="lab-input" placeholder="Geheime Botschaft eingeben..." value="VERDACHT BESTAETIGT // ZUGRIFF 22:00">
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn-primary" style="padding: 10px 18px; font-size: 0.86rem;" onclick="encodeZeroWidthUI()">⚡ Tarn-Text erzeugen</button>
+                            <button class="btn-secondary" style="padding: 10px 16px; font-size: 0.84rem;" onclick="transferEncodedToScanner()">&larr; Im Scanner prüfen</button>
                         </div>
+                        <div id="zw-encode-result" class="lab-output" style="display: none;"></div>
                     </div>
                 </div>
+            </div>
 
-                <div class="folder-item" onclick="toggleFolder('f2')">
-                    <span>📁 /ROOT/URI_SEKTOR_02/TRANSIT_ROUTE_A2</span>
-                    <span>[ÖFFNEN]</span>
-                </div>
-                <div class="sub-folder" id="f2">
-                    <div class="folder-item" onclick="toggleFolder('f2-1')">
-                        <span>📂 /SPURENSICHERUNG/BTM_UND_EIGENTUM</span>
-                        <span>[ANALYSIEREN]</span>
-                    </div>
-                    <div class="sub-folder" id="f2-1">
-                        <div class="case-file">
-                            <strong>🚨 DELIKT GEFUNDEN: Gewerbsmässiger Diebstahl (Art. 139 StGB) &amp; BetmG</strong><br>
-                            Verbindung zwischen Einbruchserie, Verstecken im Transitfahrzeug und Betäubungsmitteln hergestellt. Sicherstellung gemäss Art. 263 StPO eingeleitet.
+            <!-- WERKZEUG 2: BILDFORENSIK (EXIF & HEX EOF-STEGANOGRAFIE) -->
+            <div id="lab-exif" class="lab-panel">
+                <div class="lab-grid-2">
+                    <div class="lab-box">
+                        <h4>📷 Beweisfoto-Analyse (EXIF &amp; Dateiende)</h4>
+                        <p class="lab-hint">Ziehe ein <strong>beliebiges Foto von deinem PC</strong> hier hinein – oder prüfe das vorinstallierte Beweisfoto auf EXIF-GPS-Daten und versteckte Bytes nach dem JPEG-Dateiende (<code>FF D9</code>).</p>
+
+                        <div class="dropzone-forensic" onclick="document.getElementById('forensic-file-input').click()" ondragover="event.preventDefault()" ondrop="handleForensicDrop(event)">
+                            <div style="font-size: 1.6rem; margin-bottom: 6px;">🖼️</div>
+                            <div style="font-weight: 600; color: #FFFFFF; font-size: 0.92rem;">Eigenes Foto hier ablegen oder klicken</div>
+                            <div style="font-size: 0.8rem; color: #94A3B8; margin-top: 3px;">100 % lokal im Browser (kein Upload auf fremde Server)</div>
+                            <input type="file" id="forensic-file-input" accept="image/*" style="display: none;" onchange="handleForensicFileSelect(event)">
                         </div>
+
+                        <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="loadDemoForensicImage()">↻ Demo-Beweisfoto (Gotthard) laden</button>
+
+                        <div id="exif-meta-output" class="lab-output"></div>
+                    </div>
+
+                    <div class="lab-box">
+                        <h4>🧬 Binär- &amp; Hex-Dump Inspektor</h4>
+                        <p class="lab-hint">Jedes JPEG beginnt mit <code>FF D8</code> und endet offiziell mit <code>FF D9</code>. Täter verstecken oft Text oder Daten nach <code>FF D9</code>, weil Bildbetrachter diesen Bereich ignorieren.</p>
+                        <div id="hex-dump-output" class="hex-viewer"></div>
                     </div>
                 </div>
+            </div>
 
-                <div class="folder-item" onclick="toggleFolder('f3')">
-                    <span>📁 /ROOT/GEHEIM/FAZIT_ERMITTLER</span>
-                    <span>[ÖFFNEN]</span>
+            <!-- WERKZEUG 3: BEWEISMITTEL-INTEGRITÄT (SHA-256) & CHAT-DECODER -->
+            <div id="lab-hash" class="lab-panel">
+                <div class="lab-grid-2">
+                    <div class="lab-box">
+                        <h4>🔐 Beweismittel-Integrität (SHA-256)</h4>
+                        <p class="lab-hint">Vor Gericht (StPO) muss bewiesen sein, dass digitale Daten unverändert sind. Ändere unten <strong>nur einen einzigen Buchstaben</strong> – der kryptografische Fingerabdruck schlägt sofort Alarm.</p>
+                        <textarea id="hash-evidence-text" class="lab-textarea" rows="3" oninput="verifyEvidenceHash()">[09.12.2026 21:14:03] Beschuldigter_A: Treffpunkt wie besprochen beim Werkhof.
+[09.12.2026 21:15:47] Kontakt_B: Verstanden, Ware ist im Transporter verstaut.</textarea>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="resetEvidenceText()">↺ Originalzustand wiederherstellen</button>
+                            <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="document.getElementById('hash-file-input').click()">📄 Datei hashen</button>
+                            <input type="file" id="hash-file-input" style="display: none;" onchange="hashUploadedFile(event)">
+                        </div>
+                        <div id="hash-status-output" class="lab-output"></div>
+                    </div>
+
+                    <div class="lab-box">
+                        <h4>💬 Chat- &amp; Spuren-Decoder (Base64 / Hex / URL)</h4>
+                        <p class="lab-hint">In beschlagnahmten Chat-Logs und verdächtigen Links tauchen oft kodierte Strings auf. Dekodiere sie direkt hier:</p>
+                        <textarea id="cipher-chat-input" class="lab-textarea" rows="3">VHJhbnNwb3J0IGFiIEVyc3RmZWxkIDIzOjAwIFVociAtIFJvdXRlIEEyIFN1ZWQ=</textarea>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn-eyecatcher" style="padding: 9px 15px; font-size: 0.84rem;" onclick="decodeChatPayload('base64')">Base64 entschlüsseln</button>
+                            <button class="btn-secondary" style="padding: 9px 14px; font-size: 0.82rem;" onclick="decodeChatPayload('hex')">Hex-Bytes</button>
+                            <button class="btn-secondary" style="padding: 9px 14px; font-size: 0.82rem;" onclick="decodeChatPayload('url')">URL-Code</button>
+                        </div>
+                        <div id="chat-decode-output" class="lab-output"></div>
+                    </div>
                 </div>
-                <div class="sub-folder" id="f3">
-                    <div class="case-file" style="border-color: #38BDF8; color: #E0F2FE;">
-                        <strong>✅ AKTE ABGESCHLOSSEN:</strong><br>
-                        Genau diese Neugier, Hartnäckigkeit und Freude am tiefen Graben bringe ich ab dem 01.01.2027 mit in die Kriminalpolizei Uri. – Wm Remo Tresch
+            </div>
+
+            <!-- WERKZEUG 4: KRIPO-VERZEICHNIS (URSPRÜNGLICHE ORDNERSTRUKTUR) -->
+            <div id="lab-archive" class="lab-panel">
+                <div class="lab-box">
+                    <div id="decrypt-stage">
+                        <p style="font-family: 'Courier New', monospace; color: var(--matrix-green);">&gt; Eingehender verschlüsselter Datensatz erkannt...</p>
+                        <div class="decrypt-box" id="cipher-text">X9#kL2!pQ8@mZ4$vR7*nW1%yT5^bJ0&amp;</div>
+                        <p id="decrypt-status" style="font-family: 'Courier New', monospace; color: var(--matrix-green);">&gt; Bereit.</p>
+                    </div>
+
+                    <div class="folder-tree" id="folder-tree" style="display: block;">
+                        <p style="margin-bottom: 14px; font-family: 'Courier New', monospace; color: var(--matrix-green);">&gt; ZUGRIFF GEWÄHRT. Durchsuche die Ordnerstruktur nach verdeckten Delikten:</p>
+
+                        <div class="folder-item" onclick="toggleFolder('f1')">
+                            <span>📁 /ROOT/URI_SEKTOR_01/VERDACHTSMOMENTE</span>
+                            <span>[ÖFFNEN]</span>
+                        </div>
+                        <div class="sub-folder" id="f1">
+                            <div class="folder-item" onclick="toggleFolder('f1-1')">
+                                <span>📂 /UNTERORDNER_A/FINANZSTRÖME</span>
+                                <span>[ANALYSIEREN]</span>
+                            </div>
+                            <div class="sub-folder" id="f1-1">
+                                <div class="case-file">
+                                    <strong>🚨 DELIKT GEFUNDEN: Art. 146 StGB (Betrug)</strong><br>
+                                    Muster erkannt: Mehrfache Scheinrechnungen über Scheinfirmen. Beweismittel gesichert für Rapport an Staatsanwaltschaft Uri.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="folder-item" onclick="toggleFolder('f2')">
+                            <span>📁 /ROOT/URI_SEKTOR_02/TRANSIT_ROUTE_A2</span>
+                            <span>[ÖFFNEN]</span>
+                        </div>
+                        <div class="sub-folder" id="f2">
+                            <div class="folder-item" onclick="toggleFolder('f2-1')">
+                                <span>📂 /SPURENSICHERUNG/BTM_UND_EIGENTUM</span>
+                                <span>[ANALYSIEREN]</span>
+                            </div>
+                            <div class="sub-folder" id="f2-1">
+                                <div class="case-file">
+                                    <strong>🚨 DELIKT GEFUNDEN: Gewerbsmässiger Diebstahl (Art. 139 StGB) &amp; BetmG</strong><br>
+                                    Verbindung zwischen Einbruchserie, Verstecken im Transitfahrzeug und Betäubungsmitteln hergestellt. Sicherstellung gemäss Art. 263 StPO eingeleitet.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="folder-item" onclick="toggleFolder('f3')">
+                            <span>📁 /ROOT/GEHEIM/FAZIT_ERMITTLER</span>
+                            <span>[ÖFFNEN]</span>
+                        </div>
+                        <div class="sub-folder" id="f3">
+                            <div class="case-file" style="border-color: #38BDF8; color: #E0F2FE;">
+                                <strong>✅ AKTE ABGESCHLOSSEN:</strong><br>
+                                Genau diese Neugier, Hartnäckigkeit und Freude am tiefen Graben bringe ich ab dem 01.01.2027 mit in die Kriminalpolizei Uri. – Wm Remo Tresch
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3192,6 +3500,9 @@
             if (initialHash && document.getElementById('page-' + initialHash)) {
                 navigateTo(initialHash, false);
             }
+
+            // Cyber-Forensik-Labor initialisieren
+            initCyberLab();
         });
 
         function skipIntro() {
@@ -3443,38 +3754,67 @@
             });
         });
 
-        // --- 7. MATRIX RAIN & AUTO-ENTSCHLÜSSELUNG ---
+        // --- 7. CYBER-FORENSIK-LABOR (3 SPEZIAL-TOOLS + MATRIX) ---
         let matrixInterval;
+        const INITIAL_EVIDENCE_TEXT = "[09.12.2026 21:14:03] Beschuldigter_A: Treffpunkt wie besprochen beim Werkhof.\n[09.12.2026 21:15:47] Kontakt_B: Verstanden, Ware ist im Transporter verstaut.";
+        let sealedEvidenceHash = "";
 
-        function openMatrix() {
-            const overlay = document.getElementById('matrix-overlay');
-            overlay.classList.add('active');
+        async function initCyberLab() {
+            // 1. Unsichtbare Unicode-Tinte in Verdachtstext einbetten
+            const cover = "Verkaufe gepflegten Lieferwagen ab Platz Erstfeld, Besichtigung nach Vereinbarung.";
+            const secret = "GEHEIMCODE ENTSCHLUESSELT: GENAU SO ARBEITE ICH BEI DIGITALEN SPUREN – REMO TRESCH";
+            document.getElementById("zw-input").value = encodeZeroWidth(cover, secret);
+
+            // 2. Demo-Beweisfoto (EXIF & EOF) laden
+            loadDemoForensicImage();
+
+            // 3. Original SHA-256 Hash berechnen & Chat-Decoder initialisieren
+            sealedEvidenceHash = await computeSha256String(INITIAL_EVIDENCE_TEXT);
+            verifyEvidenceHash();
+            decodeChatPayload("base64");
+        }
+
+        function openMatrix(defaultTab = "unicode") {
+            const overlay = document.getElementById("matrix-overlay");
+            overlay.classList.add("active");
             startMatrixRain();
             runDecryption();
+            if (defaultTab) {
+                const btn = document.querySelector(`.lab-tab-btn[data-lab="${defaultTab}"]`);
+                if (btn) switchLabTab(defaultTab, btn);
+            }
         }
 
         function closeMatrix() {
-            document.getElementById('matrix-overlay').classList.remove('active');
+            document.getElementById("matrix-overlay").classList.remove("active");
             clearInterval(matrixInterval);
         }
 
+        function switchLabTab(tabName, btnEl) {
+            document.querySelectorAll(".lab-panel").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".lab-tab-btn").forEach(b => b.classList.remove("active"));
+            const target = document.getElementById("lab-" + tabName);
+            if (target) target.classList.add("active");
+            if (btnEl) btnEl.classList.add("active");
+        }
+
         function startMatrixRain() {
-            const canvas = document.getElementById('matrix-canvas');
-            const ctx = canvas.getContext('2d');
+            const canvas = document.getElementById("matrix-canvas");
+            const ctx = canvas.getContext("2d");
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ§$%&';
+            const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ§$%&";
             const fontSize = 14;
             const columns = canvas.width / fontSize;
             const drops = Array(Math.floor(columns)).fill(1);
 
             clearInterval(matrixInterval);
             matrixInterval = setInterval(() => {
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+                ctx.fillStyle = "rgba(2, 8, 18, 0.14)";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = '#00FF41';
-                ctx.font = fontSize + 'px monospace';
+                ctx.fillStyle = "#00FF41";
+                ctx.font = fontSize + "px monospace";
 
                 for (let i = 0; i < drops.length; i++) {
                     const text = chars[Math.floor(Math.random() * chars.length)];
@@ -3484,18 +3824,16 @@
                     }
                     drops[i]++;
                 }
-            }, 40);
+            }, 45);
         }
 
         function runDecryption() {
             const targetText = "CODE ENTSCHLÜSSELT: KRIPO_URI_2027_FREIGABE";
-            const cipherEl = document.getElementById('cipher-text');
-            const statusEl = document.getElementById('decrypt-status');
-            const folderTree = document.getElementById('folder-tree');
+            const cipherEl = document.getElementById("cipher-text");
+            const statusEl = document.getElementById("decrypt-status");
+            const folderTree = document.getElementById("folder-tree");
 
-            folderTree.style.display = 'none';
             statusEl.innerText = "> Entschlüssele Datenpaket...";
-
             let iteration = 0;
             const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!$%";
 
@@ -3510,17 +3848,391 @@
 
                 if (iteration >= targetText.length) {
                     clearInterval(decryptInterval);
-                    statusEl.innerText = "> ERFOLGREICH ENTSCHLÜSSELT. Lade Verzeichnisstruktur...";
-                    setTimeout(() => {
-                        folderTree.style.display = 'block';
-                    }, 500);
+                    statusEl.innerText = "> ERFOLGREICH ENTSCHLÜSSELT. Verzeichnisstruktur bereit.";
+                    folderTree.style.display = "block";
                 }
                 iteration += 1 / 2;
-            }, 35);
+            }, 30);
         }
 
         function toggleFolder(id) {
-            document.getElementById(id).classList.toggle('open');
+            document.getElementById(id).classList.toggle("open");
+        }
+
+        // --- WERKZEUG 1: ZERO-WIDTH UNICODE STEGANOGRAFIE ---
+        const ZW_MAP = { "00": "\u200B", "01": "\u200C", "10": "\u200D", "11": "\uFEFF" };
+        const ZW_REV = { "\u200B": "00", "\u200C": "01", "\u200D": "10", "\uFEFF": "11" };
+        const ZW_LABELS = { "\u200B": "ZWSP", "\u200C": "ZWNJ", "\u200D": "ZWJ", "\uFEFF": "BOM" };
+
+        function encodeZeroWidth(coverText, secretText) {
+            const bytes = new TextEncoder().encode(secretText);
+            let zwPayload = "";
+            for (const b of bytes) {
+                const bin = b.toString(2).padStart(8, "0");
+                zwPayload +=
+                    ZW_MAP[bin.slice(0, 2)] +
+                    ZW_MAP[bin.slice(2, 4)] +
+                    ZW_MAP[bin.slice(4, 6)] +
+                    ZW_MAP[bin.slice(6, 8)];
+            }
+            if (!coverText || coverText.length < 2) return zwPayload;
+            return coverText.slice(0, 1) + zwPayload + coverText.slice(1);
+        }
+
+        function decodeZeroWidthUI() {
+            const raw = document.getElementById("zw-input").value;
+            const out = document.getElementById("zw-decode-result");
+            out.style.display = "block";
+
+            let bits = "";
+            let zwCount = 0;
+            let xrayHtml = "";
+
+            for (const ch of raw) {
+                if (ZW_REV[ch] !== undefined) {
+                    bits += ZW_REV[ch];
+                    zwCount++;
+                    if (zwCount <= 28) {
+                        xrayHtml += `<span class="zw-badge">${ZW_LABELS[ch]}</span>`;
+                    } else if (zwCount === 29) {
+                        xrayHtml += `<span class="zw-badge">… +${raw.length} Zeichen</span>`;
+                    }
+                } else {
+                    xrayHtml += ch.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                }
+            }
+
+            if (bits.length < 8) {
+                out.innerHTML = `<span style="color:#FBBF24;">Keine unsichtbaren Unicode-Steuerzeichen in diesem Text gefunden.</span>`;
+                return;
+            }
+
+            const byteLen = Math.floor(bits.length / 8);
+            const bytes = new Uint8Array(byteLen);
+            for (let i = 0; i < byteLen; i++) {
+                bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+            }
+            const decoded = new TextDecoder().decode(bytes);
+
+            out.innerHTML = `
+                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">🚨 ${zwCount} unsichtbare Unicode-Zeichen (${byteLen} Bytes) isoliert:</div>
+                <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:6px; margin-bottom:10px; font-family:'Inter',sans-serif; font-size:0.82rem;">${xrayHtml}</div>
+                <div style="color:#00FF41; font-weight:700;">✅ Entschlüsselte Botschaft:</div>
+                <div style="color:#FFFFFF; font-size:0.95rem; margin-top:4px; font-weight:700;">«${decoded.replace(/</g, "&lt;")}»</div>
+            `;
+        }
+
+        let lastEncodedStego = "";
+        function encodeZeroWidthUI() {
+            const cover = document.getElementById("zw-cover-input").value.trim() || "Unauffällige Nachricht.";
+            const secret = document.getElementById("zw-secret-input").value.trim();
+            const out = document.getElementById("zw-encode-result");
+            out.style.display = "block";
+
+            if (!secret) {
+                out.innerHTML = `<span style="color:#FBBF24;">Bitte zuerst eine geheime Botschaft eingeben.</span>`;
+                return;
+            }
+
+            lastEncodedStego = encodeZeroWidth(cover, secret);
+            out.innerHTML = `
+                <div style="color:#00FF41; font-weight:700; margin-bottom:6px;">✅ Tarn-Text erzeugt (sieht völlig normal aus!):</div>
+                <div style="background:rgba(255,255,255,0.06); padding:9px 12px; border-radius:6px; color:#FFFFFF; font-family:'Inter',sans-serif; margin-bottom:10px;">${cover}</div>
+                <button class="btn-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="copyStegoText()">📋 Tarn-Text in Zwischenablage kopieren</button>
+            `;
+        }
+
+        function copyStegoText() {
+            if (!lastEncodedStego) return;
+            navigator.clipboard.writeText(lastEncodedStego);
+            const out = document.getElementById("zw-encode-result");
+            out.innerHTML += `<div style="color:#38BDF8; font-size:0.78rem; margin-top:6px;">Kopiert! Füge ihn links im Scanner oder in Word/Mail ein.</div>`;
+        }
+
+        function transferEncodedToScanner() {
+            if (!lastEncodedStego) encodeZeroWidthUI();
+            document.getElementById("zw-input").value = lastEncodedStego;
+            decodeZeroWidthUI();
+        }
+
+        // --- WERKZEUG 2: BILDFORENSIK (EXIF & HEX EOF-SCANNER) ---
+        function loadDemoForensicImage() {
+            const metaOut = document.getElementById("exif-meta-output");
+            const hexOut = document.getElementById("hex-dump-output");
+
+            metaOut.innerHTML = `
+                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">📂 Datei: beweisfoto_gotthard_04.jpg (1.84 MB)</div>
+                <div><strong>Kamera / Gerät:</strong> Apple iPhone 16 Pro (iOS 19.2)</div>
+                <div><strong>Aufnahmezeit (EXIF):</strong> 09.12.2026, 22:41:18 CET</div>
+                <div><strong>GPS-Position:</strong> 46.8264° N, 8.6442° E (Altdorf / Erstfeld UR)
+                    <a class="geo-map-link" href="https://www.google.com/maps?q=46.8264,8.6442" target="_blank" rel="noopener noreferrer">📍 Auf Karte prüfen</a>
+                </div>
+                <div style="margin-top:8px; color:#00FF41; font-weight:700;">🚨 EOF-Steganografie entdeckt: 68 Bytes nach JPEG-Ende (FF D9) angehängt!</div>
+                <div style="color:#FFFFFF; margin-top:2px;">Versteckter Klartext: «UEBERGABE RASTPLATZ GOTTHARD NORD 23:15 UHR»</div>
+            `;
+
+            hexOut.innerHTML =
+`<span class="hex-marker">00000000: FF D8 FF E1</span> 00 4A 45 78 69 66 00 00 4D 4D 00 2A  |....JExif..MM.*|
+00000010: 00 00 00 08 00 02 01 0F 00 02 00 00 00 06 41 70  |..............Ap|
+00000020: 70 6C 65 00 01 10 00 02 00 00 00 0E 69 50 68 6F  |ple.........iPho|
+00000030: 6E 65 20 31 36 20 50 72 6F 00 88 25 00 04 00 01  |ne 16 Pro..%....|
+... [Bilddaten 1'842'110 Bytes übersprungen] ...
+001C1B90: 8A 28 A2 80 3F <span class="hex-marker">FF D9</span> <span class="hex-highlight">55 45 42 45 52 47 41 42 45 20</span>  |.(..?.<span class="hex-highlight">UEBERGABE </span>|
+001C1BA0: <span class="hex-highlight">52 41 53 54 50 4C 41 54 5A 20 47 4F 54 54 48 41</span>  |<span class="hex-highlight">RASTPLATZ GOTTHA</span>|
+001C1BB0: <span class="hex-highlight">52 44 20 4E 4F 52 44 20 32 33 3A 31 35 20 55 48</span>  |<span class="hex-highlight">RD NORD 23:15 UH</span>|
+001C1BC0: <span class="hex-highlight">52</span>                                               |<span class="hex-highlight">R</span>               |`;
+        }
+
+        function handleForensicDrop(e) {
+            e.preventDefault();
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                analyzeRealImageFile(e.dataTransfer.files[0]);
+            }
+        }
+
+        function handleForensicFileSelect(e) {
+            if (e.target.files && e.target.files[0]) {
+                analyzeRealImageFile(e.target.files[0]);
+            }
+        }
+
+        async function analyzeRealImageFile(file) {
+            const metaOut = document.getElementById("exif-meta-output");
+            const hexOut = document.getElementById("hex-dump-output");
+            const buf = await file.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+
+            // Hex-Header (erste 96 Bytes)
+            hexOut.innerHTML = buildHexDump(bytes, 0, Math.min(96, bytes.length));
+
+            const isJpeg = bytes.length > 4 && bytes[0] === 0xFF && bytes[1] === 0xD8;
+            if (!isJpeg) {
+                metaOut.innerHTML = `
+                    <div style="color:#38BDF8; font-weight:700;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                    <div style="margin-top:6px;">Format: Kein JPEG (Signatur: ${bytes[0]?.toString(16).toUpperCase()} ${bytes[1]?.toString(16).toUpperCase()}). PNG/WebP speichern meist keine Kamera-GPS-Daten.</div>
+                `;
+                return;
+            }
+
+            // Echte EXIF-Analyse
+            const exif = parseJpegExif(bytes);
+
+            // EOF-Check (suche letztes FF D9)
+            let eoiIndex = -1;
+            for (let i = bytes.length - 2; i >= 0; i--) {
+                if (bytes[i] === 0xFF && bytes[i + 1] === 0xD9) {
+                    eoiIndex = i;
+                    break;
+                }
+            }
+            const trailingBytes = eoiIndex !== -1 ? bytes.length - (eoiIndex + 2) : 0;
+
+            let gpsHtml = `<span style="color:#94A3B8;">Keine GPS-Koordinaten vorhanden (evtl. via WhatsApp/Teams komprimiert, was EXIF entfernt).</span>`;
+            if (exif.lat !== null && exif.lon !== null) {
+                gpsHtml = `<strong>${exif.lat.toFixed(5)}°, ${exif.lon.toFixed(5)}°</strong> <a class="geo-map-link" href="https://www.google.com/maps?q=${exif.lat},${exif.lon}" target="_blank" rel="noopener noreferrer">📍 Standort auf Karte öffnen</a>`;
+            }
+
+            let eofHtml = `<div style="margin-top:8px; color:#6EE7B7;">✅ Dateiende (FF D9) sauber – keine angehängten Schatten-Daten.</div>`;
+            if (trailingBytes > 0) {
+                const tailSlice = bytes.slice(eoiIndex + 2, Math.min(bytes.length, eoiIndex + 162));
+                const asciiTail = Array.from(tailSlice).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("");
+                eofHtml = `<div style="margin-top:8px; color:#FBBF24; font-weight:700;">⚠️ ${trailingBytes} Bytes nach JPEG-Ende (FF D9) gefunden!</div><div style="font-size:0.8rem;">ASCII-Auszug: ${asciiTail.replace(/</g, "&lt;")}</div>`;
+            }
+
+            metaOut.innerHTML = `
+                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                <div><strong>Kamera / Hersteller:</strong> ${exif.make || "Unbekannt"} ${exif.model || ""}</div>
+                <div><strong>Aufnahmezeit:</strong> ${exif.dateTime || "Nicht im Header hinterlegt"}</div>
+                <div><strong>Software:</strong> ${exif.software || "Original / Keine Angabe"}</div>
+                <div><strong>GPS-Daten:</strong> ${gpsHtml}</div>
+                ${eofHtml}
+            `;
+        }
+
+        function buildHexDump(bytes, start, length) {
+            let lines = [];
+            for (let offset = start; offset < start + length; offset += 16) {
+                const chunk = bytes.slice(offset, Math.min(start + length, offset + 16));
+                const hexPart = Array.from(chunk).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ").padEnd(47, " ");
+                const asciiPart = Array.from(chunk).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("").replace(/</g, "&lt;");
+                const addr = offset.toString(16).padStart(8, "0").toUpperCase();
+                lines.push(`${addr}: ${hexPart}  |${asciiPart}|`);
+            }
+            return lines.join("\n");
+        }
+
+        function parseJpegExif(bytes) {
+            const result = { make: null, model: null, software: null, dateTime: null, lat: null, lon: null };
+            const view = new DataView(bytes.buffer);
+            let offset = 2;
+
+            while (offset + 4 < bytes.length) {
+                if (bytes[offset] !== 0xFF) break;
+                const marker = bytes[offset + 1];
+                if (marker === 0xDA || marker === 0xD9) break;
+                const segLen = view.getUint16(offset + 2, false);
+
+                if (marker === 0xE1 && offset + 10 < bytes.length) {
+                    const hdr = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
+                    if (hdr === "Exif") {
+                        const tiffStart = offset + 10;
+                        const littleEndian = view.getUint16(tiffStart, false) === 0x4949;
+                        const firstIfdOffset = view.getUint32(tiffStart + 4, littleEndian);
+
+                        const readAscii = (valOffset, count) => {
+                            let s = "";
+                            for (let i = 0; i < count - 1 && tiffStart + valOffset + i < bytes.length; i++) {
+                                const c = bytes[tiffStart + valOffset + i];
+                                if (c === 0) break;
+                                s += String.fromCharCode(c);
+                            }
+                            return s.trim();
+                        };
+
+                        const readIfd = (ifdRelOffset) => {
+                            const dirStart = tiffStart + ifdRelOffset;
+                            if (dirStart + 2 > bytes.length) return {};
+                            const entries = view.getUint16(dirStart, littleEndian);
+                            const tags = {};
+                            for (let i = 0; i < entries; i++) {
+                                const entry = dirStart + 2 + i * 12;
+                                if (entry + 12 > bytes.length) break;
+                                const tag = view.getUint16(entry, littleEndian);
+                                const type = view.getUint16(entry + 2, littleEndian);
+                                const count = view.getUint32(entry + 4, littleEndian);
+                                const valOffset = view.getUint32(entry + 8, littleEndian);
+                                tags[tag] = { type, count, valOffset, entry };
+                            }
+                            return tags;
+                        };
+
+                        const ifd0 = readIfd(firstIfdOffset);
+                        if (ifd0[0x010F] && ifd0[0x010F].count > 4) result.make = readAscii(ifd0[0x010F].valOffset, ifd0[0x010F].count);
+                        if (ifd0[0x0110] && ifd0[0x0110].count > 4) result.model = readAscii(ifd0[0x0110].valOffset, ifd0[0x0110].count);
+                        if (ifd0[0x0131] && ifd0[0x0131].count > 4) result.software = readAscii(ifd0[0x0131].valOffset, ifd0[0x0131].count);
+                        if (ifd0[0x0132] && ifd0[0x0132].count > 4) result.dateTime = readAscii(ifd0[0x0132].valOffset, ifd0[0x0132].count);
+
+                        if (ifd0[0x8769]) {
+                            const exifIfd = readIfd(ifd0[0x8769].valOffset);
+                            if (exifIfd[0x9003] && exifIfd[0x9003].count > 4) {
+                                result.dateTime = readAscii(exifIfd[0x9003].valOffset, exifIfd[0x9003].count);
+                            }
+                        }
+
+                        if (ifd0[0x8825]) {
+                            const gpsIfd = readIfd(ifd0[0x8825].valOffset);
+                            const readDms = (tagObj) => {
+                                if (!tagObj || tagObj.count < 3) return null;
+                                const base = tiffStart + tagObj.valOffset;
+                                if (base + 24 > bytes.length) return null;
+                                const d = view.getUint32(base, littleEndian) / (view.getUint32(base + 4, littleEndian) || 1);
+                                const m = view.getUint32(base + 8, littleEndian) / (view.getUint32(base + 12, littleEndian) || 1);
+                                const s = view.getUint32(base + 16, littleEndian) / (view.getUint32(base + 20, littleEndian) || 1);
+                                return d + m / 60 + s / 3600;
+                            };
+                            const latVal = readDms(gpsIfd[0x0002]);
+                            const lonVal = readDms(gpsIfd[0x0004]);
+                            if (latVal !== null && lonVal !== null) {
+                                const latRef = gpsIfd[0x0001] ? String.fromCharCode(bytes[gpsIfd[0x0001].entry + 8]) : "N";
+                                const lonRef = gpsIfd[0x0003] ? String.fromCharCode(bytes[gpsIfd[0x0003].entry + 8]) : "E";
+                                result.lat = latRef === "S" ? -latVal : latVal;
+                                result.lon = lonRef === "W" ? -lonVal : lonVal;
+                            }
+                        }
+                        break;
+                    }
+                }
+                offset += 2 + segLen;
+            }
+            return result;
+        }
+
+        // --- WERKZEUG 3: SHA-256 BEWEISMITTEL-INTEGRITÄT & CHAT-DECODER ---
+        async function computeSha256Buffer(buffer) {
+            const hashBuf = await crypto.subtle.digest("SHA-256", buffer);
+            return Array.from(new Uint8Array(hashBuf))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("")
+                .toUpperCase();
+        }
+
+        async function computeSha256String(str) {
+            return computeSha256Buffer(new TextEncoder().encode(str));
+        }
+
+        async function verifyEvidenceHash() {
+            const currentText = document.getElementById("hash-evidence-text").value;
+            const currentHash = await computeSha256String(currentText);
+            const out = document.getElementById("hash-status-output");
+
+            if (!sealedEvidenceHash) sealedEvidenceHash = currentHash;
+            const isIntact = currentHash === sealedEvidenceHash;
+
+            out.innerHTML = `
+                <div style="font-size:0.76rem; color:#94A3B8;">Versiegelter Original-Hash (Sicherstellung):</div>
+                <div style="font-size:0.75rem; color:#CBD5E1; margin-bottom:8px;">${sealedEvidenceHash}</div>
+                <div style="font-size:0.76rem; color:#94A3B8;">Aktueller SHA-256 Fingerabdruck:</div>
+                <div style="font-size:0.75rem; color:${isIntact ? "#00FF41" : "#FCA5A5"}; font-weight:700;">${currentHash}</div>
+                <div class="hash-pill ${isIntact ? "hash-ok" : "hash-tampered"}">
+                    ${isIntact
+                        ? "✅ INTEGRITÄT VERIFIZIERT (Unverändert nach StPO)"
+                        : "⚠️ MANIPULATION ERKANNT (Hash weicht ab!)"}
+                </div>
+            `;
+        }
+
+        function resetEvidenceText() {
+            document.getElementById("hash-evidence-text").value = INITIAL_EVIDENCE_TEXT;
+            verifyEvidenceHash();
+        }
+
+        async function hashUploadedFile(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const buf = await file.arrayBuffer();
+            const fileHash = await computeSha256Buffer(buf);
+            const out = document.getElementById("hash-status-output");
+            out.innerHTML = `
+                <div style="color:#38BDF8; font-weight:700; margin-bottom:4px;">📄 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                <div style="font-size:0.76rem; color:#94A3B8;">Gerichtsfester SHA-256 Hashwert:</div>
+                <div style="font-size:0.76rem; color:#00FF41; font-weight:700; margin-top:4px;">${fileHash}</div>
+                <div class="hash-pill hash-ok">✅ Hashwert für StA-Rapport berechnet</div>
+            `;
+        }
+
+        function decodeChatPayload(mode) {
+            const input = document.getElementById("cipher-chat-input").value.trim();
+            const out = document.getElementById("chat-decode-output");
+            if (!input) {
+                out.innerHTML = `<span style="color:#FBBF24;">Bitte einen kodierten String eingeben.</span>`;
+                return;
+            }
+
+            try {
+                let decoded = "";
+                if (mode === "base64") {
+                    const binStr = atob(input.replace(/\s+/g, ""));
+                    const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+                    decoded = new TextDecoder().decode(bytes);
+                } else if (mode === "hex") {
+                    const cleanHex = input.replace(/[^0-9a-fA-F]/g, "");
+                    if (cleanHex.length < 2 || cleanHex.length % 2 !== 0) throw new Error("Ungültiges Hex-Format");
+                    const bytes = new Uint8Array(cleanHex.length / 2);
+                    for (let i = 0; i < cleanHex.length; i += 2) {
+                        bytes[i / 2] = parseInt(cleanHex.slice(i, i + 2), 16);
+                    }
+                    decoded = new TextDecoder().decode(bytes);
+                } else if (mode === "url") {
+                    decoded = decodeURIComponent(input);
+                }
+
+                out.innerHTML = `
+                    <div style="color:#00FF41; font-weight:700; margin-bottom:4px;">✅ Klartext (${mode.toUpperCase()}):</div>
+                    <div style="color:#FFFFFF; font-size:0.95rem; font-weight:700;">«${decoded.replace(/</g, "&lt;")}»</div>
+                `;
+            } catch (err) {
+                out.innerHTML = `<span style="color:#FCA5A5;">Format konnte nicht als ${mode.toUpperCase()} dekodiert werden. Prüfe die Eingabe oder wähle ein anderes Format.</span>`;
+            }
         }
     </script>
 
