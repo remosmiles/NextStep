@@ -1579,7 +1579,7 @@
         }
 
         /* =========================================================
-           VERSTECKTER MATRIX BUTTON & MODALS
+           VERSTECKTER MATRIX BUTTON, GEHEIMER BESUCHER-KNOPF & MODALS
            ========================================================= */
         #secret-matrix-btn {
             position: fixed;
@@ -1603,6 +1603,63 @@
             border-color: var(--matrix-green);
             background: #000;
             box-shadow: 0 0 18px rgba(0, 255, 65, 0.5);
+        }
+
+        /* Unscheinbarer geheimer Knopf unten links für Besucher-Log */
+        #secret-tracker-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(6, 21, 43, 0.18);
+            color: rgba(148, 163, 184, 0.35);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            font-size: 0.65rem;
+            cursor: pointer;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        #secret-tracker-btn:hover {
+            background: rgba(6, 21, 43, 0.9);
+            color: var(--kapo-sky);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: scale(1.12);
+        }
+
+        .pin-box {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            max-width: 400px;
+        }
+
+        .pin-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .pin-input {
+            flex: 1;
+            background: rgba(5, 17, 36, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .pin-input:focus {
+            border-color: var(--kapo-sky);
         }
 
         .modal-backdrop {
@@ -2848,10 +2905,55 @@
         </div>
     </footer>
 
+    <!-- GEHEIMER BESUCHER-KNOPF (UNTEN LINKS) -->
+    <button id="secret-tracker-btn" onclick="openTrackerModal()" title="Zugriffsprotokoll">●</button>
+
     <!-- VERSTECKTER MATRIX BUTTON -->
     <button id="secret-matrix-btn" onclick="openMatrix()" title="Systemzugriff / Ermittlungsmodus">
         [ &gt;_ SYS.DECRYPT ]
     </button>
+
+    <!-- MODAL 0: GEHEIMES BESUCHER-PROTOKOLL (FIREBASE) -->
+    <div class="modal-backdrop" id="tracker-modal">
+        <div class="modal" style="max-width: 680px;">
+            <button class="modal-close" onclick="closeModal('tracker-modal')">&times;</button>
+            <h2 style="color: #FFFFFF; font-size: 1.55rem;">🔒 Zugriffsprotokoll (Bewerbungsseite)</h2>
+            <p style="color: #94A3B8; margin-top: 6px; font-size: 0.9rem;">Übersicht der bisherigen Aufrufe aus Firebase Firestore.</p>
+
+            <!-- PIN-Abfrage -->
+            <div id="tracker-pin-section" class="pin-box">
+                <label for="tracker-pin-input" style="font-size: 0.88rem; color: #CBD5E1; font-weight: 600;">PIN eingeben:</label>
+                <div class="pin-row">
+                    <input type="password" id="tracker-pin-input" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') unlockTracker()">
+                    <button class="btn-primary" style="padding: 10px 18px;" onclick="unlockTracker()">Öffnen</button>
+                </div>
+                <p id="tracker-pin-error" style="color: #F87171; font-size: 0.82rem; margin-top: 8px; display: none;">Falscher PIN.</p>
+            </div>
+
+            <!-- Datenbereich nach PIN-Freigabe -->
+            <div id="tracker-data-section" style="display: none; margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span id="tracker-status" style="font-size: 0.85rem; color: var(--kapo-sky);">Lade Daten...</span>
+                    <button class="btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;" onclick="loadVisitsFromFirebase()">↻ Aktualisieren</button>
+                </div>
+
+                <table class="comparison-table" style="margin-top: 14px;">
+                    <thead>
+                        <tr>
+                            <th>IP-Adresse</th>
+                            <th>Datum &amp; Uhrzeit</th>
+                            <th>Aufenthaltsdauer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tracker-table-body">
+                        <tr>
+                            <td colspan="3">Lade Einträge...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL 1: PARAGRAPHEN (StGB, StPO & POLG URI INKL. URNER SACHVERHALTEN) -->
     <div class="modal-backdrop" id="law-modal">
@@ -3406,6 +3508,199 @@
         function toggleFolder(id) {
             document.getElementById(id).classList.toggle('open');
         }
+    </script>
+
+    <!-- =========================================================
+         8. FIREBASE BESUCHER-TRACKING (IP, DATUM & AUFENTHALTSDAUER)
+         ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            updateDoc,
+            doc,
+            getDocs,
+            query,
+            orderBy,
+            limit,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // 1. HIER DEINE FIREBASE-DATEN AUS DER FIREBASE CONSOLE EINFÜGEN:
+        const firebaseConfig = {
+            apiKey: "DEIN_API_KEY",
+            authDomain: "DEIN_PROJEKT.firebaseapp.com",
+            projectId: "DEIN_PROJEKT_ID",
+            storageBucket: "DEIN_PROJEKT.appspot.com",
+            messagingSenderId: "DEINE_SENDER_ID",
+            appId: "DEINE_APP_ID"
+        };
+
+        // 2. DEIN GEHEIMER PIN FÜR DEN KNOPF UNTEN LINKS:
+        const ADMIN_PIN = "2027";
+
+        let db = null;
+        let visitDocRef = null;
+        const visitStartTime = Date.now();
+        let isUnlocked = false;
+
+        const isFirebaseConfigured =
+            firebaseConfig.apiKey &&
+            firebaseConfig.apiKey !== "DEIN_API_KEY" &&
+            firebaseConfig.projectId &&
+            firebaseConfig.projectId !== "DEIN_PROJEKT_ID";
+
+        if (isFirebaseConfigured) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                initVisitorTracking();
+            } catch (err) {
+                console.error("Firebase Init Fehler:", err);
+            }
+        }
+
+        async function fetchVisitorIp() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 4000);
+                const res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                return data.ip || "Unbekannt";
+            } catch (e) {
+                return "Nicht ermittelbar";
+            }
+        }
+
+        async function initVisitorTracking() {
+            if (!db) return;
+            const ip = await fetchVisitorIp();
+            const now = new Date();
+            const datumFormatiert = now.toLocaleString("de-CH", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            try {
+                visitDocRef = await addDoc(collection(db, "kripo_bewerbung_besucher"), {
+                    ip: ip,
+                    datum: datumFormatiert,
+                    timestamp: serverTimestamp(),
+                    dauerSekunden: 0
+                });
+
+                // Alle 5 Sekunden die aktuelle Aufenthaltsdauer aktualisieren
+                setInterval(() => {
+                    updateVisitDuration();
+                }, 5000);
+
+                // Sofort speichern, wenn der Tab verlassen oder gewechselt wird
+                document.addEventListener("visibilitychange", () => {
+                    if (document.visibilityState === "hidden") {
+                        updateVisitDuration();
+                    }
+                });
+            } catch (err) {
+                console.error("Fehler beim Speichern des Besuchs:", err);
+            }
+        }
+
+        async function updateVisitDuration() {
+            if (!db || !visitDocRef) return;
+            const sekunden = Math.max(1, Math.round((Date.now() - visitStartTime) / 1000));
+            try {
+                await updateDoc(visitDocRef, {
+                    dauerSekunden: sekunden
+                });
+            } catch (err) {
+                // Stiller Catch bei Netzwerkabbruch
+            }
+        }
+
+        function formatDuration(sekunden) {
+            const s = Number(sekunden) || 0;
+            if (s < 60) return s + " Sek.";
+            const min = Math.floor(s / 60);
+            const rest = s % 60;
+            return min + " Min. " + rest + " Sek.";
+        }
+
+        window.openTrackerModal = function () {
+            openModal("tracker-modal");
+            if (isUnlocked) {
+                loadVisitsFromFirebase();
+            } else {
+                const input = document.getElementById("tracker-pin-input");
+                input.value = "";
+                setTimeout(() => input.focus(), 80);
+            }
+        };
+
+        window.unlockTracker = function () {
+            const input = document.getElementById("tracker-pin-input").value.trim();
+            const errEl = document.getElementById("tracker-pin-error");
+            if (input === ADMIN_PIN) {
+                isUnlocked = true;
+                errEl.style.display = "none";
+                document.getElementById("tracker-pin-section").style.display = "none";
+                document.getElementById("tracker-data-section").style.display = "block";
+                loadVisitsFromFirebase();
+            } else {
+                errEl.style.display = "block";
+            }
+        };
+
+        window.loadVisitsFromFirebase = async function () {
+            const tbody = document.getElementById("tracker-table-body");
+            const statusEl = document.getElementById("tracker-status");
+
+            if (!isFirebaseConfigured || !db) {
+                statusEl.innerText = "Firebase ist noch nicht verknüpft.";
+                tbody.innerHTML = '<tr><td colspan="3">Bitte trage zuerst deine <strong>firebaseConfig</strong> im Code ein.</td></tr>';
+                return;
+            }
+
+            statusEl.innerText = "Lade Einträge aus Firestore...";
+            try {
+                const q = query(
+                    collection(db, "kripo_bewerbung_besucher"),
+                    orderBy("timestamp", "desc"),
+                    limit(50)
+                );
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    statusEl.innerText = "0 Aufrufe registriert";
+                    tbody.innerHTML = '<tr><td colspan="3">Noch keine Besuche gespeichert.</td></tr>';
+                    return;
+                }
+
+                let rows = "";
+                snapshot.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    rows += `
+                        <tr>
+                            <td><strong>${d.ip || "Unbekannt"}</strong></td>
+                            <td>${d.datum || "-"}</td>
+                            <td>${formatDuration(d.dauerSekunden)}</td>
+                        </tr>
+                    `;
+                });
+
+                statusEl.innerText = snapshot.size + " Aufruf(e) geladen";
+                tbody.innerHTML = rows;
+            } catch (err) {
+                statusEl.innerText = "Fehler beim Laden";
+                tbody.innerHTML = '<tr><td colspan="3">Zugriff fehlgeschlagen. Prüfe die Firestore-Sicherheitsregeln.</td></tr>';
+            }
+        };
     </script>
 </body>
 </html>
