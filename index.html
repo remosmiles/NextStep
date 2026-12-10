@@ -9,31 +9,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Moderne Kapo-Blau Farbpalette */
-            --kapo-navy: #06152B;
-            --kapo-deep: #0B2545;
+            /* Seriöse, tiefblaue Kapo-Farbpalette */
+            --kapo-abyss: #040C18;
+            --kapo-navy: #07152B;
+            --kapo-deep: #0B2242;
             --kapo-blue: #004A99;
             --kapo-bright: #1D6FD6;
-            --kapo-sky: #38BDF8;
+            --kapo-sky: #7DD3FC;
+            --kapo-ice: #38BDF8;
             --kapo-tint: #EFF6FF;
             --kapo-tint-strong: #DBEAFE;
-            --accent-gold: #F59E0B;
 
-            --surface-bg: #F6F8FC;
+            --surface-bg: #F5F7FB;
             --surface-white: #FFFFFF;
-            --border-subtle: rgba(11, 37, 69, 0.09);
-            --border-dark: rgba(255, 255, 255, 0.12);
+            --border-subtle: rgba(11, 34, 66, 0.08);
+            --border-dark: rgba(148, 163, 184, 0.16);
 
             --text-primary: #0F172A;
             --text-secondary: #475569;
             --text-on-dark: #F8FAFC;
             --text-muted-dark: #94A3B8;
 
-            --shadow-sm: 0 2px 10px rgba(6, 21, 43, 0.04);
-            --shadow-md: 0 12px 32px rgba(6, 21, 43, 0.08);
-            --shadow-lg: 0 24px 54px rgba(6, 21, 43, 0.14);
+            --shadow-sm: 0 2px 12px rgba(4, 12, 24, 0.04);
+            --shadow-md: 0 14px 34px rgba(4, 12, 24, 0.07);
+            --shadow-lg: 0 24px 60px rgba(4, 12, 24, 0.14);
             --radius-md: 14px;
-            --radius-lg: 22px;
+            --radius-lg: 20px;
             --matrix-green: #00FF41;
         }
 
@@ -51,7 +52,7 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background-color: var(--surface-bg);
             color: var(--text-primary);
-            line-height: 1.68;
+            line-height: 1.7;
             overflow-x: hidden;
             min-height: 100vh;
             display: flex;
@@ -65,19 +66,19 @@
         }
 
         /* =========================================================
-           1. UPGRADED SVG-LASTWAGEN INTRO (KAPO BLAU)
+           1. DEZENTES SVG-LASTWAGEN INTRO (KAPO NACHTBLAU)
            ========================================================= */
         #intro-overlay {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 42%, #0E2F5A 0%, #051124 72%);
+            background: radial-gradient(circle at 50% 42%, #0B254A 0%, #030A14 75%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             overflow: hidden;
-            transition: opacity 0.75s ease, visibility 0.75s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         #intro-overlay.hidden {
@@ -100,12 +101,12 @@
 
         .truck-motion-wrap {
             position: relative;
-            width: 400px;
+            width: 390px;
             max-width: 90vw;
             z-index: 3;
             margin-bottom: -6px;
             animation: truckDriveInOut 3.1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-            filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
         }
 
         .truck-chassis-bounce {
@@ -120,10 +121,10 @@
 
         .road-container {
             width: 100%;
-            height: 20px;
-            background: rgba(255, 255, 255, 0.04);
-            border-top: 1px solid rgba(56, 189, 248, 0.28);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(125, 211, 252, 0.22);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             position: relative;
             overflow: hidden;
             z-index: 2;
@@ -131,10 +132,10 @@
 
         .road-dashes {
             position: absolute;
-            top: 8px;
+            top: 7px;
             left: 0;
             width: 200%;
-            height: 3px;
+            height: 2px;
             background: repeating-linear-gradient(
                 90deg,
                 var(--kapo-sky) 0px,
@@ -142,7 +143,7 @@
                 transparent 44px,
                 transparent 96px
             );
-            opacity: 0.75;
+            opacity: 0.65;
             animation: roadScroll 0.45s linear infinite;
         }
 
@@ -154,9 +155,9 @@
         .intro-caption-main {
             color: var(--text-on-dark);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: 0.08em;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
         }
 
@@ -165,9 +166,9 @@
         }
 
         .intro-progress-bar {
-            width: 240px;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.12);
+            width: 220px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 99px;
             margin: 14px auto 0;
             overflow: hidden;
@@ -185,12 +186,12 @@
             position: absolute;
             bottom: 28px;
             right: 28px;
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.04);
             color: var(--text-muted-dark);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             padding: 8px 16px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
@@ -199,7 +200,7 @@
         .intro-skip-btn:hover {
             color: #FFFFFF;
             border-color: var(--kapo-sky);
-            background: rgba(56, 189, 248, 0.12);
+            background: rgba(125, 211, 252, 0.08);
         }
 
         @keyframes truckDriveInOut {
@@ -231,21 +232,21 @@
         }
 
         /* =========================================================
-           SLEEK GLASS NAVBAR (KAPO BLAU)
+           SERIÖSE, SCHLICHTE GLASS-NAVIGATION
            ========================================================= */
         nav {
             position: sticky;
             top: 0;
             z-index: 500;
-            background: rgba(6, 21, 43, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-            padding: 12px 24px;
+            background: rgba(4, 12, 24, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            padding: 13px 24px;
         }
 
         .nav-inner {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -263,27 +264,27 @@
         }
 
         .brand-shield {
-            background: linear-gradient(135deg, var(--kapo-bright), var(--kapo-blue));
-            color: #FFFFFF;
+            background: rgba(29, 111, 214, 0.25);
+            color: var(--kapo-sky);
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
-            font-size: 0.9rem;
-            padding: 6px 11px;
-            border-radius: 10px;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            box-shadow: 0 4px 12px rgba(0, 74, 153, 0.35);
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            letter-spacing: 0.04em;
         }
 
         .brand-text {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             letter-spacing: -0.01em;
         }
 
         .brand-text span {
-            color: var(--kapo-sky);
-            font-weight: 600;
+            color: var(--text-muted-dark);
+            font-weight: 500;
         }
 
         .nav-links {
@@ -297,59 +298,66 @@
             background: transparent;
             border: none;
             color: #CBD5E1;
-            padding: 8px 13px;
+            padding: 7px 13px;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 500;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
             transition: all 0.2s ease;
         }
 
         .nav-link-btn:hover {
             color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.06);
         }
 
         .nav-link-btn.active {
             color: #FFFFFF;
-            background: rgba(29, 111, 214, 0.38);
-            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+            background: rgba(29, 111, 214, 0.32);
+            box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.3);
             font-weight: 600;
         }
 
-        .nav-live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--kapo-sky);
-            box-shadow: 0 0 8px var(--kapo-sky);
-            animation: pulseDot 1.8s infinite;
+        .nav-divider {
+            width: 1px;
+            height: 16px;
+            background: rgba(148, 163, 184, 0.22);
+            margin: 0 6px;
         }
 
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.6; }
+        .nav-link-subtle {
+            background: transparent;
+            border: none;
+            color: #94A3B8;
+            padding: 7px 11px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-subtle:hover, .nav-link-subtle.active {
+            color: var(--kapo-sky);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .nav-cta {
-            background: linear-gradient(135deg, var(--kapo-bright), var(--kapo-blue));
-            color: #FFFFFF;
-            padding: 8px 16px;
+            background: transparent;
+            color: var(--kapo-sky);
+            padding: 6px 13px;
             font-weight: 600;
             border-radius: 999px;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            border: 1px solid rgba(125, 211, 252, 0.32);
             cursor: pointer;
-            font-size: 0.84rem;
-            margin-left: 6px;
+            font-size: 0.8rem;
+            margin-left: 4px;
             transition: all 0.2s ease;
         }
 
         .nav-cta:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(29, 111, 214, 0.45);
+            background: rgba(125, 211, 252, 0.12);
+            color: #FFFFFF;
         }
 
         /* =========================================================
@@ -357,197 +365,200 @@
            ========================================================= */
         main {
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .page-view {
             display: none;
-            animation: pageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            flex: 1;
+            animation: pageFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .page-view.active {
-            display: block;
+            display: flex;
+            flex-direction: column;
         }
 
         @keyframes pageFadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+            from { opacity: 0; transform: translateY(10px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
         /* =========================================================
-           HOME PAGE: EDLER KAPO-BLAU HERO & BENTO HUB
+           HOME PAGE: SCHLICHT, MYSTISCH & SERIÖS
            ========================================================= */
-        .hero {
+        .hero-minimal {
+            flex: 1;
             background:
-                radial-gradient(circle at 12% 18%, rgba(29, 111, 214, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
-                linear-gradient(145deg, #051124 0%, #0A2242 58%, #0E2F5C 100%);
+                radial-gradient(circle at 18% 22%, rgba(0, 74, 153, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.09) 0%, transparent 46%),
+                linear-gradient(155deg, #040C18 0%, #081A33 55%, #0B2547 100%);
             color: #FFFFFF;
-            padding: 72px 24px 82px;
+            padding: 84px 24px 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             position: relative;
-            overflow: hidden;
         }
 
         .hero-inner {
-            max-width: 1180px;
+            max-width: 1120px;
+            width: 100%;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.32fr 0.68fr;
-            gap: 50px;
+            gap: 56px;
             align-items: center;
         }
 
         @media (max-width: 880px) {
-            .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .hero-minimal { padding: 56px 24px; }
         }
 
         .hero-kicker {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(56, 189, 248, 0.12);
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.04);
             color: #BAE6FD;
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            padding: 6px 16px;
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            padding: 6px 15px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            margin-bottom: 22px;
+            letter-spacing: 0.03em;
+            margin-bottom: 24px;
         }
 
         .kicker-dot {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--kapo-sky);
             box-shadow: 0 0 8px var(--kapo-sky);
         }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 3.85rem);
+        .hero-minimal h1 {
+            font-size: clamp(2.5rem, 4.8vw, 3.8rem);
             line-height: 1.08;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             font-weight: 800;
             color: #FFFFFF;
         }
 
-        .hero h1 span {
-            background: linear-gradient(90deg, #60A5FA, #38BDF8);
+        .hero-minimal h1 span {
+            background: linear-gradient(90deg, #93C5FD, #38BDF8);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-dialect {
-            font-size: 1.15rem;
+        .hero-subtitle {
+            font-size: 1.12rem;
             color: #CBD5E1;
-            font-weight: 500;
-            margin-bottom: 26px;
+            font-weight: 400;
+            margin-bottom: 28px;
         }
 
         .quote-box {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid var(--kapo-sky);
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--kapo-sky);
             border-radius: var(--radius-md);
             padding: 20px 24px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-style: italic;
             color: #E2E8F0;
-            margin-bottom: 30px;
-            line-height: 1.7;
+            margin-bottom: 34px;
+            line-height: 1.75;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            align-items: center;
+            gap: 18px;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #1D6FD6, #004A99);
             color: #FFFFFF;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 13px 22px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            padding: 14px 26px;
             border-radius: 12px;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 9px;
-            box-shadow: 0 10px 24px rgba(0, 74, 153, 0.35);
+            gap: 10px;
+            box-shadow: 0 12px 28px rgba(0, 42, 92, 0.45);
             transition: all 0.25s ease;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(29, 111, 214, 0.45);
+            box-shadow: 0 16px 34px rgba(29, 111, 214, 0.42);
             background: linear-gradient(135deg, #257CE8, #0056B3);
         }
 
-        .btn-eyecatcher {
-            background: linear-gradient(135deg, #0284C7, #1D4ED8);
-            color: #FFFFFF;
-            border: 1px solid rgba(125, 211, 252, 0.65);
-            padding: 13px 22px;
-            border-radius: 12px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
-            transition: all 0.25s ease;
-        }
-
-        .btn-eyecatcher:hover {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 0 34px rgba(56, 189, 248, 0.55);
-        }
-
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: #E2E8F0;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 13px 22px;
             border-radius: 12px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            backdrop-filter: blur(8px);
             transition: all 0.25s ease;
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.11);
             border-color: var(--kapo-sky);
-            transform: translateY(-2px);
+            color: #FFFFFF;
         }
 
-        /* Glassmorphic Profilkarte im Hero */
+        .ghost-link-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 4px;
+            transition: color 0.2s;
+        }
+
+        .ghost-link-btn:hover {
+            color: var(--kapo-sky);
+        }
+
+        /* Edle, dunkle Profilkarte im Hero */
         .hero-profile-card {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: var(--radius-lg);
-            padding: 32px 28px;
+            padding: 34px 28px;
             text-align: center;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
         }
 
         .profile-photo-wrap {
-            width: 144px;
-            height: 144px;
-            margin: 0 auto 18px;
+            width: 146px;
+            height: 146px;
+            margin: 0 auto 20px;
             border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--kapo-sky), var(--kapo-blue));
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            padding: 3px;
+            background: linear-gradient(135deg, rgba(125, 211, 252, 0.85), rgba(0, 74, 153, 0.9));
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -579,7 +590,7 @@
         }
 
         .hero-profile-card h3 {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 4px;
             color: #FFFFFF;
@@ -594,9 +605,9 @@
 
         .profile-meta {
             text-align: left;
-            font-size: 0.87rem;
+            font-size: 0.86rem;
             color: #CBD5E1;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 16px;
             display: grid;
             gap: 9px;
@@ -607,219 +618,81 @@
             font-weight: 600;
         }
 
-        /* Eyecatcher Spotlight Banner auf der Home-Seite */
-        .eyecatcher-spotlight {
-            background: linear-gradient(135deg, #071A36 0%, #0D3266 55%, #12458A 100%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: var(--radius-lg);
-            padding: 32px 36px;
-            margin-bottom: 44px;
+        /* Dezente 3-Schritte-Orientierung unten auf der Startseite */
+        .dossier-trail {
+            max-width: 1120px;
+            width: 100%;
+            margin: 64px auto 0;
+            padding-top: 28px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
             display: grid;
-            grid-template-columns: 1.4fr 0.6fr;
-            gap: 28px;
-            align-items: center;
-            color: #FFFFFF;
-            box-shadow: 0 20px 45px rgba(6, 21, 43, 0.16);
-            position: relative;
-            overflow: hidden;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
 
-        .eyecatcher-spotlight::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 340px;
-            height: 340px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
-            pointer-events: none;
+        @media (max-width: 760px) {
+            .dossier-trail { grid-template-columns: 1fr; margin-top: 44px; }
         }
 
-        @media (max-width: 820px) {
-            .eyecatcher-spotlight { grid-template-columns: 1fr; padding: 26px 24px; }
-        }
-
-        .spotlight-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #BAE6FD;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 5px 12px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-
-        .eyecatcher-spotlight h3 {
-            font-size: 1.55rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-            color: #FFFFFF;
-        }
-
-        .eyecatcher-spotlight p {
-            color: #CBD5E1;
-            font-size: 0.95rem;
-            max-width: 650px;
-        }
-
-        .spotlight-action {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-        }
-
-        @media (max-width: 820px) {
-            .spotlight-action { align-items: flex-start; }
-        }
-
-        /* Home Dashboard Hub Cards */
-        .hub-section {
-            padding: 56px 24px 88px;
-            background: var(--surface-bg);
-        }
-
-        .hub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .hub-card {
-            background: var(--surface-white);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        .trail-step {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
             text-align: left;
-            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.25s ease;
         }
 
-        .hub-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 74, 153, 0.3);
-            box-shadow: var(--shadow-lg);
+        .trail-step:hover {
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(125, 211, 252, 0.35);
+            transform: translateY(-2px);
         }
 
-        .hub-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .hub-icon-pill {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: var(--kapo-tint);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            transition: transform 0.25s ease;
-        }
-
-        .hub-card:hover .hub-icon-pill {
-            transform: scale(1.06);
-            background: var(--kapo-tint-strong);
-        }
-
-        .hub-num {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.78rem;
+        .trail-num {
+            font-size: 0.74rem;
             font-weight: 700;
-            color: var(--kapo-blue);
-            background: var(--kapo-tint);
-            padding: 4px 11px;
-            border-radius: 999px;
-        }
-
-        .hub-card h3 {
-            font-size: 1.32rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 10px;
-        }
-
-        .hub-card p {
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            margin-bottom: 22px;
-        }
-
-        .hub-link {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--kapo-blue);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: gap 0.2s ease;
-        }
-
-        .hub-card:hover .hub-link {
-            gap: 10px;
-        }
-
-        .hub-card.highlight-kapo {
-            background: linear-gradient(145deg, #071933 0%, #0E3161 100%);
-            color: #FFFFFF;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-        }
-
-        .hub-card.highlight-kapo .hub-icon-pill {
-            background: rgba(56, 189, 248, 0.16);
-        }
-
-        .hub-card.highlight-kapo .hub-num {
-            background: rgba(56, 189, 248, 0.18);
-            color: #BAE6FD;
-        }
-
-        .hub-card.highlight-kapo h3 {
-            color: #FFFFFF;
-        }
-
-        .hub-card.highlight-kapo p {
-            color: #CBD5E1;
-        }
-
-        .hub-card.highlight-kapo .hub-link {
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             color: var(--kapo-sky);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .trail-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 3px;
+        }
+
+        .trail-sub {
+            font-size: 0.83rem;
+            color: #94A3B8;
         }
 
         /* =========================================================
            SHARED SUBPAGE LAYOUT & NAVIGATION CONTROLS
            ========================================================= */
         .section {
-            padding: 48px 24px 80px;
+            padding: 52px 24px 84px;
+            flex: 1;
         }
 
         .section-light {
             background: var(--surface-bg);
             color: var(--text-primary);
-            min-height: 76vh;
         }
 
         .section-dark {
-            background: linear-gradient(180deg, #06152B 0%, #0A2140 100%);
+            background: linear-gradient(180deg, #050F1F 0%, #091D3A 100%);
             color: var(--text-on-dark);
-            min-height: 76vh;
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
         }
 
@@ -827,7 +700,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
             flex-wrap: wrap;
             gap: 12px;
         }
@@ -838,7 +711,7 @@
             color: var(--text-primary);
             padding: 9px 18px;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
             box-shadow: var(--shadow-sm);
@@ -852,8 +725,8 @@
         }
 
         .section-dark .back-btn {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
             color: #FFFFFF;
             box-shadow: none;
         }
@@ -861,11 +734,11 @@
         .section-dark .back-btn:hover {
             border-color: var(--kapo-sky);
             color: var(--kapo-sky);
-            background: rgba(56, 189, 248, 0.1);
+            background: rgba(125, 211, 252, 0.08);
         }
 
         .subpage-pager {
-            margin-top: 52px;
+            margin-top: 56px;
             padding-top: 28px;
             border-top: 1px solid var(--border-subtle);
             display: flex;
@@ -889,281 +762,33 @@
             display: inline-block;
             padding: 5px 14px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             margin-bottom: 12px;
         }
 
         .section-dark .section-eyebrow {
-            background: rgba(56, 189, 248, 0.15);
+            background: rgba(125, 211, 252, 0.12);
             color: var(--kapo-sky);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            border: 1px solid rgba(125, 211, 252, 0.24);
         }
 
         .section-header h2 {
-            font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+            font-size: clamp(1.9rem, 3.5vw, 2.55rem);
             line-height: 1.15;
             font-weight: 800;
             margin-bottom: 10px;
         }
 
         /* =========================================================
-           EYECATCHER PAGE: INTERAKTIVES ERMITTLUNGS-BOARD & RADAR
-           ========================================================= */
-        .board-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            border-radius: var(--radius-md);
-            padding: 16px 22px;
-            margin-bottom: 24px;
-        }
-
-        .case-progress-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .case-progress-track {
-            width: 190px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .case-progress-bar {
-            height: 100%;
-            width: 20%;
-            background: linear-gradient(90deg, var(--kapo-bright), var(--kapo-sky));
-            border-radius: 999px;
-            transition: width 0.4s ease;
-        }
-
-        .board-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 24px;
-            margin-bottom: 28px;
-        }
-
-        @media (max-width: 920px) {
-            .board-grid { grid-template-columns: 1fr; }
-        }
-
-        .evidence-canvas-card {
-            background: rgba(5, 17, 36, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: var(--radius-lg);
-            padding: 22px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-        }
-
-        .evidence-svg-wrap {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        svg.evidence-board-svg {
-            width: 100%;
-            min-width: 580px;
-            height: 360px;
-            background:
-                radial-gradient(circle at 50% 50%, rgba(29, 111, 214, 0.18) 0%, transparent 65%),
-                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 28px 28px, 28px 28px;
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .clue-node {
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        .clue-node:hover rect {
-            stroke: #38BDF8;
-            stroke-width: 2.5;
-        }
-
-        .clue-node.active rect {
-            fill: #133E7C;
-            stroke: #38BDF8;
-            stroke-width: 2.5;
-            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
-        }
-
-        .clue-line {
-            stroke: rgba(148, 163, 184, 0.28);
-            stroke-width: 2;
-            stroke-dasharray: 5, 5;
-            transition: all 0.35s ease;
-        }
-
-        .clue-line.lit {
-            stroke: #38BDF8;
-            stroke-width: 3;
-            stroke-dasharray: none;
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
-        }
-
-        .clue-detail-panel {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .clue-tag {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.16);
-            color: var(--kapo-sky);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-
-        .clue-detail-panel h3 {
-            font-size: 1.35rem;
-            color: #FFFFFF;
-            margin-bottom: 12px;
-        }
-
-        .clue-detail-panel p {
-            color: #CBD5E1;
-            font-size: 0.94rem;
-            margin-bottom: 16px;
-        }
-
-        .clue-proof-box {
-            background: rgba(5, 17, 36, 0.65);
-            border-left: 3px solid var(--kapo-sky);
-            padding: 13px 15px;
-            border-radius: 0 10px 10px 0;
-            font-size: 0.85rem;
-            color: #E0F2FE;
-        }
-
-        /* Untere Reihe: Einvernahme-Simulator & 360° Stärken-Radar */
-        .eyecatcher-bottom-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        @media (max-width: 900px) {
-            .eyecatcher-bottom-grid { grid-template-columns: 1fr; }
-        }
-
-        .sim-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-        }
-
-        .sim-card h3 {
-            font-size: 1.3rem;
-            color: #FFFFFF;
-            margin-bottom: 8px;
-        }
-
-        .sim-scenario {
-            background: rgba(5, 17, 36, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 12px;
-            padding: 15px 18px;
-            font-size: 0.9rem;
-            color: #E2E8F0;
-            margin: 14px 0 18px;
-        }
-
-        .sim-options {
-            display: grid;
-            gap: 10px;
-        }
-
-        .sim-opt-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 13px 16px;
-            color: #F8FAFC;
-            text-align: left;
-            font-size: 0.89rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .sim-opt-btn:hover {
-            border-color: var(--kapo-sky);
-            background: rgba(56, 189, 248, 0.12);
-        }
-
-        .sim-opt-btn.selected-best {
-            border-color: #34D399;
-            background: rgba(16, 185, 129, 0.18);
-        }
-
-        .sim-opt-btn.selected-warn {
-            border-color: #FBBF24;
-            background: rgba(245, 158, 11, 0.16);
-        }
-
-        .sim-feedback {
-            margin-top: 16px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            line-height: 1.58;
-            display: none;
-        }
-
-        .sim-feedback.show {
-            display: block;
-            animation: pageFadeIn 0.25s ease;
-        }
-
-        .radar-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .radar-note {
-            margin-top: 12px;
-            width: 100%;
-            background: rgba(5, 17, 36, 0.65);
-            border-left: 3px solid var(--kapo-sky);
-            padding: 12px 15px;
-            border-radius: 0 10px 10px 0;
-            font-size: 0.86rem;
-            color: #E0F2FE;
-        }
-
-        /* =========================================================
-           PAGE 1: INTERAKTIVE KARTE
+           SEITE 1: WERDEGANG (INTERAKTIVE KARTE + STATIONEN)
            ========================================================= */
         .map-wrapper {
-            background: linear-gradient(155deg, #06152B 0%, #0C284D 100%);
+            background: linear-gradient(155deg, #051124 0%, #0B2547 100%);
             color: #FFFFFF;
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            border: 1px solid rgba(125, 211, 252, 0.2);
             border-radius: var(--radius-lg);
             padding: 30px;
             box-shadow: var(--shadow-lg);
@@ -1187,9 +812,9 @@
             width: 100%;
             min-width: 720px;
             height: 360px;
-            background: radial-gradient(circle at 55% 45%, #123666 0%, #051226 100%);
+            background: radial-gradient(circle at 55% 45%, #11325E 0%, #040E1F 100%);
             border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.09);
         }
 
         .map-node {
@@ -1215,9 +840,9 @@
 
         .station-info-box {
             margin-top: 22px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid var(--kapo-sky);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-left: 3px solid var(--kapo-sky);
             border-radius: var(--radius-md);
             padding: 22px 26px;
             min-height: 104px;
@@ -1225,18 +850,43 @@
 
         .station-info-box h3 {
             color: var(--kapo-sky);
-            font-size: 1.25rem;
+            font-size: 1.22rem;
             font-weight: 700;
             margin-bottom: 6px;
         }
 
         .station-info-box p {
             color: #E2E8F0;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
+        }
+
+        .discreet-links-row {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .subtle-chip-btn {
+            background: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .subtle-chip-btn:hover {
+            border-color: var(--kapo-blue);
+            color: var(--kapo-blue);
         }
 
         /* =========================================================
-           PAGE 2: KOMPETENZEN (MODERNE PILL-TABS)
+           SEITE 2: KOMPETENZEN & LEBENSLAUF VEREINT
            ========================================================= */
         .tabs-nav {
             display: inline-flex;
@@ -1244,7 +894,7 @@
             padding: 6px;
             border-radius: 14px;
             border: 1px solid var(--border-subtle);
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             flex-wrap: wrap;
             gap: 6px;
             box-shadow: var(--shadow-sm);
@@ -1253,10 +903,10 @@
         .tab-btn {
             background: transparent;
             border: none;
-            padding: 11px 22px;
+            padding: 10px 20px;
             border-radius: 10px;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--text-secondary);
             cursor: pointer;
@@ -1270,7 +920,7 @@
         .tab-btn.active {
             color: #FFFFFF;
             background: linear-gradient(135deg, var(--kapo-bright), var(--kapo-blue));
-            box-shadow: 0 6px 16px rgba(0, 74, 153, 0.28);
+            box-shadow: 0 6px 16px rgba(0, 74, 153, 0.25);
         }
 
         .tab-panel {
@@ -1280,102 +930,43 @@
 
         .tab-panel.active {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+            gap: 22px;
         }
 
         .info-card {
             background: var(--surface-white);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 30px;
+            padding: 28px;
             box-shadow: var(--shadow-sm);
             transition: all 0.25s ease;
         }
 
         .info-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(0, 74, 153, 0.28);
+            transform: translateY(-3px);
+            border-color: rgba(0, 74, 153, 0.26);
             box-shadow: var(--shadow-md);
         }
 
         .info-card h4 {
-            font-size: 1.2rem;
+            font-size: 1.16rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             color: var(--kapo-deep);
         }
 
         .info-card p {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
-        /* =========================================================
-           PAGE 3: ZERTIFIKATE & ZEUGNISSE (EDLES DUNKELBLAU)
-           ========================================================= */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-            gap: 22px;
+        .section-divider {
+            margin: 54px 0 42px;
+            border: none;
+            border-top: 1px solid var(--border-subtle);
         }
 
-        .cert-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            border-radius: var(--radius-lg);
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.25s ease;
-        }
-
-        .cert-card:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateY(-4px);
-        }
-
-        .cert-badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: #BAE6FD;
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            font-size: 0.74rem;
-            font-weight: 600;
-            padding: 4px 11px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-            align-self: flex-start;
-        }
-
-        .cert-card h3 {
-            font-size: 1.22rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .cert-card p {
-            font-size: 0.9rem;
-            color: #CBD5E1;
-            margin-bottom: 18px;
-        }
-
-        .cert-footer {
-            font-size: 0.82rem;
-            color: var(--kapo-sky);
-            font-weight: 600;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 12px;
-        }
-
-        /* =========================================================
-           PAGE 4: LEBENSLAUF (CLEAN EXECUTIVE TIMELINE)
-           ========================================================= */
         .cv-layout {
             display: grid;
             grid-template-columns: 1.5fr 0.85fr;
@@ -1395,9 +986,9 @@
 
         .timeline-item {
             position: relative;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             background: var(--surface-white);
-            padding: 24px 26px;
+            padding: 22px 26px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-subtle);
             box-shadow: var(--shadow-sm);
@@ -1405,14 +996,14 @@
         }
 
         .timeline-item:hover {
-            border-color: rgba(0, 74, 153, 0.28);
+            border-color: rgba(0, 74, 153, 0.26);
         }
 
         .timeline-item::before {
             content: '';
             position: absolute;
             left: -36px;
-            top: 26px;
+            top: 25px;
             width: 14px;
             height: 14px;
             border-radius: 50%;
@@ -1434,7 +1025,7 @@
 
         .timeline-role {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: var(--text-primary);
             margin-bottom: 10px;
@@ -1443,7 +1034,7 @@
         .timeline-list {
             padding-left: 18px;
             color: var(--text-secondary);
-            font-size: 0.93rem;
+            font-size: 0.92rem;
         }
 
         .timeline-list li {
@@ -1451,17 +1042,17 @@
         }
 
         .cv-sidebar-box {
-            background: linear-gradient(155deg, #071933 0%, #0D2D59 100%);
+            background: linear-gradient(155deg, #06152B 0%, #0C284D 100%);
             color: #FFFFFF;
-            padding: 28px;
+            padding: 26px;
             border-radius: var(--radius-lg);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            margin-bottom: 22px;
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            margin-bottom: 20px;
             box-shadow: var(--shadow-md);
         }
 
         .cv-sidebar-box h3 {
-            font-size: 1.2rem;
+            font-size: 1.16rem;
             font-weight: 700;
             color: var(--kapo-sky);
             margin-bottom: 14px;
@@ -1469,7 +1060,7 @@
 
         .skill-item {
             margin-bottom: 14px;
-            font-size: 0.91rem;
+            font-size: 0.9rem;
             color: #CBD5E1;
         }
 
@@ -1484,15 +1075,15 @@
         }
 
         /* =========================================================
-           PAGE 5: MOTIVATIONSSCHREIBEN
+           SEITE 3: MOTIVATIONSSCHREIBEN
            ========================================================= */
         .letter-paper {
             background: var(--surface-white);
             border: 1px solid var(--border-subtle);
-            border-top: 5px solid var(--kapo-blue);
+            border-top: 4px solid var(--kapo-blue);
             border-radius: var(--radius-lg);
             padding: 48px 52px;
-            max-width: 900px;
+            max-width: 880px;
             box-shadow: var(--shadow-md);
         }
 
@@ -1526,23 +1117,332 @@
 
         .letter-signature strong {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             color: var(--kapo-deep);
+        }
+
+        /* =========================================================
+           DISKRETE SEITE A: ZERTIFIKATE & ZEUGNISSE
+           ========================================================= */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 22px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .cert-card:hover {
+            border-color: rgba(125, 211, 252, 0.4);
+            background: rgba(255, 255, 255, 0.075);
+            transform: translateY(-3px);
+        }
+
+        .cert-badge {
+            display: inline-block;
+            background: rgba(125, 211, 252, 0.12);
+            color: #BAE6FD;
+            border: 1px solid rgba(125, 211, 252, 0.24);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+
+        .cert-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .cert-card p {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            margin-bottom: 18px;
+        }
+
+        .cert-footer {
+            font-size: 0.82rem;
+            color: var(--kapo-sky);
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 12px;
+        }
+
+        /* =========================================================
+           DISKRETE SEITE B: LIVE-FALLANALYSE & ERMITTLUNGS-BOARD
+           ========================================================= */
+        .board-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(125, 211, 252, 0.2);
+            border-radius: var(--radius-md);
+            padding: 16px 22px;
+            margin-bottom: 24px;
+        }
+
+        .case-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .case-progress-track {
+            width: 190px;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .case-progress-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, var(--kapo-bright), var(--kapo-sky));
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 920px) {
+            .board-grid { grid-template-columns: 1fr; }
+        }
+
+        .evidence-canvas-card {
+            background: rgba(4, 12, 24, 0.85);
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .evidence-svg-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        svg.evidence-board-svg {
+            width: 100%;
+            min-width: 580px;
+            height: 360px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(29, 111, 214, 0.16) 0%, transparent 65%),
+                linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .clue-node {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .clue-node:hover rect {
+            stroke: #7DD3FC;
+            stroke-width: 2.5;
+        }
+
+        .clue-node.active rect {
+            fill: #113569;
+            stroke: #7DD3FC;
+            stroke-width: 2.5;
+            filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.38));
+        }
+
+        .clue-line {
+            stroke: rgba(148, 163, 184, 0.26);
+            stroke-width: 2;
+            stroke-dasharray: 5, 5;
+            transition: all 0.35s ease;
+        }
+
+        .clue-line.lit {
+            stroke: #7DD3FC;
+            stroke-width: 3;
+            stroke-dasharray: none;
+            filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.5));
+        }
+
+        .clue-detail-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .clue-tag {
+            display: inline-block;
+            background: rgba(125, 211, 252, 0.14);
+            color: var(--kapo-sky);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .clue-detail-panel h3 {
+            font-size: 1.32rem;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .clue-detail-panel p {
+            color: #CBD5E1;
+            font-size: 0.94rem;
+            margin-bottom: 16px;
+        }
+
+        .clue-proof-box {
+            background: rgba(4, 12, 24, 0.65);
+            border-left: 3px solid var(--kapo-sky);
+            padding: 13px 15px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.85rem;
+            color: #E0F2FE;
+        }
+
+        .eyecatcher-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .eyecatcher-bottom-grid { grid-template-columns: 1fr; }
+        }
+
+        .sim-card {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .sim-card h3 {
+            font-size: 1.28rem;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .sim-scenario {
+            background: rgba(4, 12, 24, 0.65);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            border-radius: 12px;
+            padding: 15px 18px;
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            margin: 14px 0 18px;
+        }
+
+        .sim-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .sim-opt-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: #F8FAFC;
+            text-align: left;
+            font-size: 0.89rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sim-opt-btn:hover {
+            border-color: var(--kapo-sky);
+            background: rgba(125, 211, 252, 0.1);
+        }
+
+        .sim-opt-btn.selected-best {
+            border-color: #34D399;
+            background: rgba(16, 185, 129, 0.16);
+        }
+
+        .sim-opt-btn.selected-warn {
+            border-color: #FBBF24;
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .sim-feedback {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.58;
+            display: none;
+        }
+
+        .sim-feedback.show {
+            display: block;
+            animation: pageFadeIn 0.25s ease;
+        }
+
+        .radar-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .radar-note {
+            margin-top: 12px;
+            width: 100%;
+            background: rgba(4, 12, 24, 0.65);
+            border-left: 3px solid var(--kapo-sky);
+            padding: 12px 15px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.86rem;
+            color: #E0F2FE;
         }
 
         /* =========================================================
            FOOTER
            ========================================================= */
         footer {
-            background: var(--kapo-navy);
+            background: var(--kapo-abyss);
             color: #FFFFFF;
-            border-top: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 46px 24px 54px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            padding: 42px 24px 50px;
             margin-top: auto;
         }
 
         .footer-inner {
-            max-width: 1180px;
+            max-width: 1140px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -1553,14 +1453,14 @@
 
         .footer-col h4 {
             color: var(--kapo-sky);
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 700;
             margin-bottom: 10px;
         }
 
         .footer-col p {
             color: #94A3B8;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.75;
         }
 
@@ -1569,7 +1469,7 @@
             border: none;
             color: #CBD5E1;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             padding: 3px 0;
             display: block;
             text-align: left;
@@ -1581,21 +1481,21 @@
         }
 
         /* =========================================================
-           VERSTECKTER CYBER-LABOR BUTTON, GEHEIMER BESUCHER-KNOPF & MODALS
+           DISKRETE GEHEIME BUTTONS & MODALS
            ========================================================= */
         #secret-matrix-btn {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(6, 21, 43, 0.88);
+            bottom: 18px;
+            right: 18px;
+            background: rgba(4, 12, 24, 0.55);
             backdrop-filter: blur(8px);
-            color: rgba(0, 255, 65, 0.72);
-            border: 1px solid rgba(0, 255, 65, 0.35);
-            border-radius: 10px;
-            padding: 9px 14px;
+            color: rgba(148, 163, 184, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 8px;
+            padding: 7px 12px;
             font-family: 'Courier New', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.74rem;
+            font-weight: 600;
             cursor: pointer;
             z-index: 400;
             transition: all 0.25s ease;
@@ -1603,23 +1503,22 @@
 
         #secret-matrix-btn:hover {
             color: var(--matrix-green);
-            border-color: var(--matrix-green);
-            background: #000;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+            border-color: rgba(0, 255, 65, 0.55);
+            background: rgba(2, 8, 18, 0.95);
+            box-shadow: 0 0 18px rgba(0, 255, 65, 0.28);
         }
 
-        /* Unscheinbarer geheimer Knopf unten links für Besucher-Log */
         #secret-tracker-btn {
             position: fixed;
             bottom: 18px;
             left: 18px;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
-            background: rgba(6, 21, 43, 0.18);
-            color: rgba(148, 163, 184, 0.35);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            font-size: 0.65rem;
+            background: rgba(4, 12, 24, 0.16);
+            color: rgba(148, 163, 184, 0.3);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            font-size: 0.6rem;
             cursor: pointer;
             z-index: 400;
             display: flex;
@@ -1629,16 +1528,16 @@
         }
 
         #secret-tracker-btn:hover {
-            background: rgba(6, 21, 43, 0.9);
+            background: rgba(4, 12, 24, 0.9);
             color: var(--kapo-sky);
-            border-color: rgba(56, 189, 248, 0.5);
-            transform: scale(1.12);
+            border-color: rgba(125, 211, 252, 0.45);
+            transform: scale(1.1);
         }
 
         .pin-box {
             margin-top: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(125, 211, 252, 0.22);
             border-radius: var(--radius-md);
             padding: 24px;
             max-width: 400px;
@@ -1652,8 +1551,8 @@
 
         .pin-input {
             flex: 1;
-            background: rgba(5, 17, 36, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(4, 12, 24, 0.85);
+            border: 1px solid rgba(125, 211, 252, 0.32);
             border-radius: 10px;
             padding: 10px 14px;
             color: #FFFFFF;
@@ -1681,7 +1580,7 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(5, 17, 36, 0.75);
+            background: rgba(3, 10, 20, 0.78);
             backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
@@ -1695,9 +1594,9 @@
         }
 
         .modal {
-            background: linear-gradient(160deg, #081A35 0%, #0D2952 100%);
+            background: linear-gradient(160deg, #07162E 0%, #0B2347 100%);
             color: #FFFFFF;
-            border: 1px solid rgba(56, 189, 248, 0.28);
+            border: 1px solid rgba(125, 211, 252, 0.25);
             border-radius: var(--radius-lg);
             max-width: 980px;
             width: 100%;
@@ -1705,7 +1604,7 @@
             overflow-y: auto;
             padding: 36px;
             position: relative;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
         }
 
         .modal-close {
@@ -1727,7 +1626,7 @@
         }
 
         .modal-close:hover {
-            background: rgba(56, 189, 248, 0.2);
+            background: rgba(125, 211, 252, 0.2);
             color: #FFFFFF;
         }
 
@@ -1753,7 +1652,7 @@
         }
 
         .law-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.045);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: var(--radius-md);
             padding: 22px;
@@ -1786,7 +1685,7 @@
         .law-example {
             margin-top: 6px;
             padding: 8px 12px;
-            background: rgba(56, 189, 248, 0.08);
+            background: rgba(125, 211, 252, 0.08);
             border-left: 2.5px solid var(--kapo-sky);
             border-radius: 0 8px 8px 0;
             font-size: 0.82rem;
@@ -1807,8 +1706,8 @@
         .stpo-case-box {
             margin-top: 18px;
             padding: 15px 16px;
-            background: rgba(29, 111, 214, 0.22);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(29, 111, 214, 0.2);
+            border: 1px solid rgba(125, 211, 252, 0.3);
             border-radius: 12px;
             font-size: 0.85rem;
             line-height: 1.6;
@@ -1838,7 +1737,7 @@
         }
 
         .comparison-table th {
-            background: rgba(29, 111, 214, 0.4);
+            background: rgba(29, 111, 214, 0.38);
             color: #FFFFFF;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.95rem;
@@ -1879,7 +1778,7 @@
             position: absolute;
             inset: 0;
             z-index: 1;
-            opacity: 0.22;
+            opacity: 0.2;
             pointer-events: none;
         }
 
@@ -1891,7 +1790,7 @@
             width: 95%;
             margin: auto;
             background: linear-gradient(160deg, rgba(6, 21, 43, 0.96) 0%, rgba(10, 32, 64, 0.97) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.38);
+            border: 1px solid rgba(125, 211, 252, 0.35);
             border-radius: var(--radius-lg);
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
             max-height: 92vh;
@@ -1904,7 +1803,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            border-bottom: 1px solid rgba(125, 211, 252, 0.2);
             padding-bottom: 16px;
             margin-bottom: 20px;
         }
@@ -1939,7 +1838,7 @@
         }
 
         .matrix-close:hover {
-            background: rgba(56, 189, 248, 0.22);
+            background: rgba(125, 211, 252, 0.2);
             border-color: var(--kapo-sky);
         }
 
@@ -1948,10 +1847,10 @@
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 22px;
-            background: rgba(5, 17, 36, 0.65);
+            background: rgba(4, 12, 24, 0.65);
             padding: 6px;
             border-radius: 14px;
-            border: 1px solid rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(125, 211, 252, 0.18);
         }
 
         .lab-tab-btn {
@@ -1997,8 +1896,8 @@
         }
 
         .lab-box {
-            background: rgba(5, 17, 36, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: rgba(4, 12, 24, 0.72);
+            border: 1px solid rgba(125, 211, 252, 0.2);
             border-radius: var(--radius-md);
             padding: 20px;
         }
@@ -2018,7 +1917,7 @@
         .lab-textarea, .lab-input {
             width: 100%;
             background: rgba(2, 10, 22, 0.9);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            border: 1px solid rgba(125, 211, 252, 0.3);
             border-radius: 10px;
             padding: 12px 14px;
             color: #F8FAFC;
@@ -2035,7 +1934,7 @@
 
         .lab-output {
             background: rgba(0, 0, 0, 0.55);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            border: 1px solid rgba(125, 211, 252, 0.25);
             border-radius: 10px;
             padding: 14px;
             font-family: 'Courier New', monospace;
@@ -2059,7 +1958,7 @@
         }
 
         .dropzone-forensic {
-            border: 2px dashed rgba(56, 189, 248, 0.45);
+            border: 2px dashed rgba(125, 211, 252, 0.4);
             border-radius: 12px;
             padding: 20px;
             text-align: center;
@@ -2076,7 +1975,7 @@
 
         .hex-viewer {
             background: #020813;
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            border: 1px solid rgba(125, 211, 252, 0.22);
             border-radius: 10px;
             padding: 12px 14px;
             font-family: 'Courier New', monospace;
@@ -2119,7 +2018,6 @@
             border: 1px solid rgba(248, 113, 113, 0.5);
         }
 
-        /* Bestehende Ordnerstruktur im Tab 4 */
         .decrypt-box {
             font-family: 'Courier New', monospace;
             font-size: 1.05rem;
@@ -2174,7 +2072,7 @@
 <body>
 
     <!-- =========================================================
-         1. UPGRADED SVG-LASTWAGEN INTRO (KAPO BLAU)
+         1. DEZENTES SVG-LASTWAGEN INTRO (KAPO NACHTBLAU)
          ========================================================= -->
     <div id="intro-overlay">
         <div class="intro-stage">
@@ -2182,7 +2080,7 @@
                 <svg viewBox="0 0 380 125" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="headlightBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-                            <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.78"/>
+                            <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.72"/>
                             <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
                         </linearGradient>
                         <linearGradient id="trailerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -2202,7 +2100,7 @@
                     <polygon points="304,80 380,62 380,114 304,92" fill="url(#headlightBeam)"/>
 
                     <g class="truck-chassis-bounce">
-                        <rect x="12" y="18" width="206" height="72" rx="5" fill="url(#trailerGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8"/>
+                        <rect x="12" y="18" width="206" height="72" rx="5" fill="url(#trailerGrad)" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="1.6"/>
                         <rect x="12" y="68" width="206" height="8" fill="#38BDF8"/>
                         <rect x="12" y="76" width="206" height="3" fill="#FFFFFF" fill-opacity="0.85"/>
                         <line x1="55" y1="22" x2="55" y2="66" stroke="#1E4E8C" stroke-width="1.5"/>
@@ -2215,10 +2113,10 @@
                         <rect x="20" y="90" width="265" height="9" rx="2" fill="#040D1A"/>
                         <rect x="218" y="76" width="12" height="16" fill="#0F294E"/>
 
-                        <path d="M 226 32 L 284 32 C 294 32 300 40 304 54 L 308 74 C 310 80 308 94 302 94 L 226 94 Z" fill="url(#cabGrad)" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.8"/>
-                        <path d="M 228 32 L 254 18 L 280 32 Z" fill="#0E3469" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.4"/>
+                        <path d="M 226 32 L 284 32 C 294 32 300 40 304 54 L 308 74 C 310 80 308 94 302 94 L 226 94 Z" fill="url(#cabGrad)" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.6"/>
+                        <path d="M 228 32 L 254 18 L 280 32 Z" fill="#0E3469" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.4"/>
                         <path d="M 262 39 L 287 39 C 292 39 296 46 299 58 L 262 58 Z" fill="url(#windshieldGrad)"/>
-                        <rect x="234" y="40" width="22" height="18" rx="3" fill="#0C2444" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+                        <rect x="234" y="40" width="22" height="18" rx="3" fill="#0C2444" stroke="#7DD3FC" stroke-opacity="0.3" stroke-width="1"/>
                         <rect x="226" y="68" width="80" height="7" fill="#38BDF8"/>
                         <rect x="296" y="78" width="10" height="3" fill="#94A3B8"/>
                         <rect x="296" y="83" width="10" height="3" fill="#94A3B8"/>
@@ -2271,7 +2169,7 @@
         </div>
 
         <div class="intro-caption">
-            <div class="intro-caption-main">Perspektivenwechsel <span>// Richtung Kriminalpolizei Uri</span></div>
+            <div class="intro-caption-main">Perspektivenwechsel <span>· Kriminalpolizei Uri</span></div>
             <div class="intro-progress-bar">
                 <div class="intro-progress-fill"></div>
             </div>
@@ -2281,57 +2179,53 @@
     </div>
 
     <!-- =========================================================
-         SLEEK GLASS NAVIGATION
+         SCHLICHTE, SERIÖSE NAVIGATION
          ========================================================= -->
     <nav>
         <div class="nav-inner">
             <div class="nav-brand" onclick="navigateTo('home')">
                 <div class="brand-shield">UR</div>
-                <div class="brand-text">Remo Tresch <span>· Kripo 2027</span></div>
+                <div class="brand-text">Remo Tresch <span>· Kriminalpolizei Uri</span></div>
             </div>
             <div class="nav-links">
-                <button class="nav-link-btn active" data-page="home" onclick="navigateTo('home')">Home</button>
-                <button class="nav-link-btn" data-page="fallanalyse" onclick="navigateTo('fallanalyse')">
-                    <span class="nav-live-dot"></span> Fallanalyse
-                </button>
-                <button class="nav-link-btn" data-page="route" onclick="navigateTo('route')">Route</button>
-                <button class="nav-link-btn" data-page="kompetenzen" onclick="navigateTo('kompetenzen')">Kompetenzen</button>
-                <button class="nav-link-btn" data-page="zertifikate" onclick="navigateTo('zertifikate')">Zertifikate</button>
-                <button class="nav-link-btn" data-page="lebenslauf" onclick="navigateTo('lebenslauf')">Lebenslauf</button>
+                <button class="nav-link-btn active" data-page="home" onclick="navigateTo('home')">Start</button>
+                <button class="nav-link-btn" data-page="werdegang" onclick="navigateTo('werdegang')">Werdegang</button>
+                <button class="nav-link-btn" data-page="kompetenzen-lebenslauf" onclick="navigateTo('kompetenzen-lebenslauf')">Kompetenzen &amp; CV</button>
                 <button class="nav-link-btn" data-page="motivation" onclick="navigateTo('motivation')">Motivation</button>
-                <button class="nav-cta" onclick="openModal('law-modal')">§ StGB / StPO / PolG</button>
+                <span class="nav-divider"></span>
+                <button class="nav-link-subtle" data-page="zertifikate" onclick="navigateTo('zertifikate')">Zertifikate</button>
+                <button class="nav-link-subtle" data-page="fallanalyse" onclick="navigateTo('fallanalyse')">Fallanalyse</button>
+                <button class="nav-cta" onclick="openModal('law-modal')">§ Recht</button>
             </div>
         </div>
     </nav>
 
     <main>
         <!-- =========================================================
-             SEITE 0: HOME (STARTSEITE + EYECATCHER SPOTLIGHT + HUB)
+             SEITE 0: STARTSEITE (SCHLICHT, SERIÖS & MYSTISCH)
              ========================================================= -->
         <div id="page-home" class="page-view active">
-            <header class="hero">
+            <section class="hero-minimal">
                 <div class="hero-inner">
                     <div>
                         <div class="hero-kicker">
                             <span class="kicker-dot"></span>
-                            Interne Bewerbung · Ermittler Kriminalpolizei Uri (ab 01.01.2027)
+                            Interne Bewerbung · Ermittler Kriminalpolizei Uri · Per 01.01.2027
                         </div>
                         <h1>Viele Wege führen <span>nach Rom.</span></h1>
-                        <div class="hero-dialect">Führungserfahrung im Gepäck. Ermittlungsgeist im Fokus. – Miär fir Üri.</div>
+                        <div class="hero-subtitle">Führungserfahrung im Gepäck. Ermittlungsgeist im Fokus. – Miär fir Üri.</div>
 
                         <div class="quote-box">
                             «Viele Wege führen nach Rom. Auch wenn das Ziel manchmal unerreichbar scheint – wenn man immer dran bleibt, führt der Traum einen eines Tages ans Ziel. Mit Resilienz und einem eisernen Willen.»
                         </div>
 
                         <div class="hero-actions">
-                            <button class="btn-eyecatcher" onclick="navigateTo('fallanalyse')">
-                                <span>🔍</span> Live-Fallanalyse: So ermittle ich
+                            <button class="btn-primary" onclick="navigateTo('werdegang')">
+                                <span>Werdegang &amp; Dossier einsehen</span>
+                                <span>&rarr;</span>
                             </button>
-                            <button class="btn-primary" onclick="openMatrix('unicode')">
-                                <span>🔬</span> Cyber-Forensik-Labor
-                            </button>
-                            <button class="btn-secondary" onclick="navigateTo('route')">
-                                <span>🗺️</span> Route
+                            <button class="ghost-link-btn" onclick="navigateTo('motivation')">
+                                Direkt zum Motivationsschreiben
                             </button>
                         </div>
                     </div>
@@ -2344,326 +2238,61 @@
                             </div>
                         </div>
                         <h3>Remo Tresch</h3>
-                        <div class="profile-rank"> Schichtchef SVZ Erstfeld</div>
+                        <div class="profile-rank">Schichtchef SVZ Erstfeld</div>
                         <div class="profile-meta">
                             <div><strong>Dienstjahre:</strong> 12+ Jahre Kantonspolizei Uri</div>
-                            <div><strong>Wohnort:</strong> 6460 Altdorf UR </div>
+                            <div><strong>Wohnort:</strong> 6460 Altdorf UR</div>
                             <div><strong>Nebenamt:</strong> PSI &amp; DSG Instruktor, Content SVZ</div>
                             <div><strong>Ehemalig:</strong> Sondergruppe Verhandlung (VG)</div>
                         </div>
                     </div>
                 </div>
-            </header>
 
-            <!-- Dossier-Hub auf der Home-Seite -->
-            <section class="hub-section">
-                <div class="container">
-
-                    <!-- Eyecatcher Spotlight Banner -->
-                    <div class="eyecatcher-spotlight">
-                        <div>
-                            <div class="spotlight-badge">
-                                <span class="kicker-dot"></span> Interaktives Highlight · Nicht 0815
-                            </div>
-                            <h3>Kripo-Leitstand: Fallakte UR-2027 &amp; Cyber-Forensik-Labor</h3>
-                            <p>Statt nur über Stärken zu schreiben, zeige ich sie hier live in Aktion: Verbinde Spuren auf dem Ermittlungs-Board, teste die Einvernahme-Taktik oder entschlüssle im Cyber-Labor unsichtbare Unicode-Tinte, EXIF-Bilddaten und SHA-256-Hashes.</p>
-                        </div>
-                        <div class="spotlight-action">
-                            <button class="btn-eyecatcher" style="padding: 14px 24px; font-size: 0.94rem; width: 100%; justify-content: center;" onclick="navigateTo('fallanalyse')">
-                                🔍 Ermittlungs-Board öffnen &rarr;
-                            </button>
-                            <button class="btn-secondary" style="padding: 11px 20px; font-size: 0.86rem; width: 100%; justify-content: center;" onclick="openMatrix('unicode')">
-                                🔬 Cyber-Forensik-Labor starten
-                            </button>
-                        </div>
+                <!-- Dezente 3-Schritte-Orientierung -->
+                <div class="dossier-trail">
+                    <div class="trail-step" onclick="navigateTo('werdegang')">
+                        <span class="trail-num">01 · Stationen</span>
+                        <div class="trail-title">Mein Werdegang</div>
+                        <div class="trail-sub">Vom Werkhof Flüelen über das SVZ bis nach Rom</div>
                     </div>
-
-                    <div class="section-header">
-                        <span class="section-eyebrow">Interaktives Bewerbungsdossier</span>
-                        <h2>Wähle deinen Einstieg</h2>
-                        <p style="color: var(--text-secondary); max-width: 650px;">Kompakt strukturiert und auf das Wesentliche reduziert: Klicke auf einen Bereich, um die jeweilige Seite direkt zu öffnen.</p>
+                    <div class="trail-step" onclick="navigateTo('kompetenzen-lebenslauf')">
+                        <span class="trail-num">02 · Profil</span>
+                        <div class="trail-title">Kompetenzen &amp; Lebenslauf</div>
+                        <div class="trail-sub">myABI, Einvernahmepraxis &amp; berufliche Laufbahn</div>
                     </div>
-
-                    <div class="hub-grid">
-                        <button class="hub-card" onclick="navigateTo('route')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">🗺️</div>
-                                    <span class="hub-num">01</span>
-                                </div>
-                                <h3>Meine Route ans Ziel</h3>
-                                <p>Interaktive Karte vom Werkhof Flüelen über das SVZ Erstfeld, Verhandler &amp; PSI bis nach Rom (Kriminalpolizei Uri).</p>
-                            </div>
-                            <span class="hub-link">Karte öffnen <span>&rarr;</span></span>
-                        </button>
-
-                        <button class="hub-card" onclick="navigateTo('kompetenzen')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">💻</div>
-                                    <span class="hub-num">02</span>
-                                </div>
-                                <h3>Kompetenzen &amp; myABI</h3>
-                                <p>Warum ich trotz SVZ bei myABI, StPO &amp; StGB stets à jour blieb und regelmässig anspruchsvolle Einvernahmen führe.</p>
-                            </div>
-                            <span class="hub-link">Kompetenzen ansehen <span>&rarr;</span></span>
-                        </button>
-
-                        <button class="hub-card" onclick="navigateTo('zertifikate')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">🏅</div>
-                                    <span class="hub-num">03</span>
-                                </div>
-                                <h3>Zertifikate &amp; Zeugnisse</h3>
-                                <p>BTM-Grundkurs, FLG I Diplom, DSG/Taser- &amp; PSI-Ausbilder sowie IPH-Schlusszeugnis (Note 5.00, 0 Absenztage).</p>
-                            </div>
-                            <span class="hub-link">Qualifikationen öffnen <span>&rarr;</span></span>
-                        </button>
-
-                        <button class="hub-card" onclick="navigateTo('lebenslauf')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">📄</div>
-                                    <span class="hub-num">04</span>
-                                </div>
-                                <h3>Lebenslauf</h3>
-                                <p>Kompletter beruflicher Werdegang, Nebenämter, digitale IT-Stärken, Sprachen sowie sportliche Belastbarkeit.</p>
-                            </div>
-                            <span class="hub-link">Lebenslauf lesen <span>&rarr;</span></span>
-                        </button>
-
-                        <button class="hub-card" onclick="navigateTo('motivation')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">✉️</div>
-                                    <span class="hub-num">05</span>
-                                </div>
-                                <h3>Motivationsschreiben</h3>
-                                <p>Persönlich und auf den Punkt: Mein Wunsch nach echter Erfüllung, Freude am Ermitteln und Rätsellösen.</p>
-                            </div>
-                            <span class="hub-link">Schreiben lesen <span>&rarr;</span></span>
-                        </button>
-
-                        <button class="hub-card highlight-kapo" onclick="openModal('law-modal')">
-                            <div>
-                                <div class="hub-card-top">
-                                    <div class="hub-icon-pill">⚖️</div>
-                                    <span class="hub-num">§</span>
-                                </div>
-                                <h3>StGB, StPO &amp; PolG UR</h3>
-                                <p>Direktzugriff auf praxisrelevante Artikel aus StPO, StGB und dem Polizeigesetz Uri inkl. Urner Fallbeispielen.</p>
-                            </div>
-                            <span class="hub-link">Artikel öffnen <span>&rarr;</span></span>
-                        </button>
+                    <div class="trail-step" onclick="navigateTo('motivation')">
+                        <span class="trail-num">03 · Haltung</span>
+                        <div class="trail-title">Motivationsschreiben</div>
+                        <div class="trail-sub">Warum ich mich bewusst für die Fallarbeit entscheide</div>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- =========================================================
-             EYECATCHER SEITE: LIVE-FALLANALYSE & ERMITTLUNGS-BOARD
+             SEITE 1: WERDEGANG (EIGENE SEITE MIT INTERAKTIVER ROUTE)
              ========================================================= -->
-        <div id="page-fallanalyse" class="page-view">
-            <section class="section section-dark">
-                <div class="container">
-                    <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button class="btn-eyecatcher" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openMatrix('unicode')">🔬 Cyber-Forensik-Labor öffnen</button>
-                            <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Rechtsgrundlagen</button>
-                        </div>
-                    </div>
-
-                    <div class="section-header">
-                        <span class="section-eyebrow">Interaktiver Kripo-Leitstand · Aktenzeichen UR-2027</span>
-                        <h2>So arbeite ich als Ermittler</h2>
-                        <p style="color: var(--text-muted-dark); max-width: 750px;">Klicke auf die fünf Ermittlungsschritte auf dem Board, um zu sehen, wie ich Front-Erfahrung, digitale Analyse, Verhandlungspsychologie und Strafprozessrecht zu einer lückenlosen Beweiskette verbinde.</p>
-                    </div>
-
-                    <!-- Status-Leiste -->
-                    <div class="board-top-bar">
-                        <div class="case-progress-wrap">
-                            <span style="font-size: 0.86rem; font-weight: 600; color: #BAE6FD;">Beweiskette analysiert:</span>
-                            <div class="case-progress-track">
-                                <div class="case-progress-bar" id="case-progress-bar"></div>
-                            </div>
-                            <span id="case-progress-label" style="font-size: 0.86rem; font-weight: 700; color: var(--kapo-sky);">1 / 5 Spuren</span>
-                        </div>
-                        <button class="btn-eyecatcher" style="padding: 9px 18px; font-size: 0.84rem;" onclick="connectAllClues()">⚡ Gesamte Beweiskette verknüpfen</button>
-                    </div>
-
-                    <!-- Haupt-Grid: Links SVG Board, Rechts Detail-Dossier -->
-                    <div class="board-grid">
-                        <div class="evidence-canvas-card">
-                            <div class="evidence-svg-wrap">
-                                <svg class="evidence-board-svg" viewBox="0 0 640 350">
-                                    <!-- Verbindungslinien (Beweisfäden) -->
-                                    <line id="line-1-2" class="clue-line" x1="125" y1="85" x2="320" y2="75"/>
-                                    <line id="line-2-3" class="clue-line" x1="320" y1="75" x2="515" y2="95"/>
-                                    <line id="line-1-4" class="clue-line" x1="125" y1="85" x2="195" y2="255"/>
-                                    <line id="line-3-4" class="clue-line" x1="515" y1="95" x2="195" y2="255"/>
-                                    <line id="line-3-5" class="clue-line" x1="515" y1="95" x2="455" y2="265"/>
-                                    <line id="line-4-5" class="clue-line" x1="195" y1="255" x2="455" y2="265"/>
-
-                                    <!-- Node 1: Tatort & Erstintervention -->
-                                    <g id="node-clue1" class="clue-node active" onclick="selectClue(1)">
-                                        <rect x="30" y="42" width="190" height="84" rx="14" fill="#0D2952" stroke="#38BDF8" stroke-width="2"/>
-                                        <text x="46" y="68" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 01 · BVP BASIS</text>
-                                        <text x="46" y="89" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tatort &amp; Spurenbild</text>
-                                        <text x="46" y="109" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Erstintervention &amp; Sicherung</text>
-                                    </g>
-
-                                    <!-- Node 2: Digitale Forensik & OSINT -->
-                                    <g id="node-clue2" class="clue-node" onclick="selectClue(2)">
-                                        <rect x="225" y="28" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
-                                        <text x="241" y="54" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 02 · DIGITAL &amp; POLG</text>
-                                        <text x="241" y="75" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">OSINT, AFV &amp; Metadaten</text>
-                                        <text x="241" y="95" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 21a &amp; Art. 23 PolG UR</text>
-                                    </g>
-
-                                    <!-- Node 3: SVZ-Analytik -->
-                                    <g id="node-clue3" class="clue-node" onclick="selectClue(3)">
-                                        <rect x="420" y="52" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
-                                        <text x="436" y="78" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 03 · SVZ ANALYTIK</text>
-                                        <text x="436" y="99" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Daten &amp; Widersprüche</text>
-                                        <text x="436" y="119" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Tacho-, GPS- &amp; Zeitabgleich</text>
-                                    </g>
-
-                                    <!-- Node 4: Verhandler-Einvernahme -->
-                                    <g id="node-clue4" class="clue-node" onclick="selectClue(4)">
-                                        <rect x="95" y="212" width="200" height="86" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
-                                        <text x="111" y="238" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 04 · VERHANDLER ZPK</text>
-                                        <text x="111" y="259" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Taktische Einvernahme</text>
-                                        <text x="111" y="279" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 158 StPO &amp; Konfrontation</text>
-                                    </g>
-
-                                    <!-- Node 5: Rapport & Staatsanwaltschaft -->
-                                    <g id="node-clue5" class="clue-node" onclick="selectClue(5)">
-                                        <rect x="355" y="220" width="205" height="86" rx="14" fill="#0B2244" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
-                                        <text x="371" y="246" fill="#38BDF8" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 05 · ABSCHLUSS</text>
-                                        <text x="371" y="267" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">myABI &amp; StA-Rapport</text>
-                                        <text x="371" y="287" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 263 / 306 StPO gerichtsfest</text>
-                                    </g>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="clue-detail-panel" id="clue-detail-panel">
-                            <div>
-                                <span class="clue-tag" id="clue-tag">Spur 01 · Tatort &amp; Erstintervention</span>
-                                <h3 id="clue-title">Saubere Basis ab der ersten Minute</h3>
-                                <p id="clue-desc">Über zehn Jahre Frontdienst in der BVP haben meinen Blick für unscheinbare Details am Ereignisort geschärft. Ob Einbruchdiebstahl oder Delikt auf der Gotthardachse: Nur was zu Beginn sauber gesichert wird, trägt später vor Gericht.</p>
-                            </div>
-                            <div class="clue-proof-box" id="clue-proof">
-                                <strong>Mein Rüstzeug:</strong> IPH-Schlussnote 5.50 in Kriminaltechnik, über 10 Jahre BVP-Einsatzerfahrung im Kanton Uri und routinierte Spurensicherung.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Untere Reihe: Interaktiver Einvernahme-Simulator & 360° Stärken-Radar -->
-                    <div class="eyecatcher-bottom-grid">
-                        <!-- Mini-Simulator -->
-                        <div class="sim-card">
-                            <span class="clue-tag">Interaktiver Taktik-Check</span>
-                            <h3>Beschuldigten-Einvernahme in der Praxis</h3>
-                            <div class="sim-scenario">
-                                <strong>Ausgangslage:</strong> Ein Tatverdächtiger behauptet in der Einvernahme, zur Tatzeit in Altdorf zu Hause geschlafen zu haben. Dir liegen jedoch Treffer aus der Fahrzeugfahndung und digitale Standortdaten vor, die das Gegenteil belegen. Als du nachhakst, wird er nervös und droht abzublocken. <strong>Wie gehe ich vor?</strong>
-                            </div>
-                            <div class="sim-options">
-                                <button class="sim-opt-btn" onclick="chooseInterrogation('a', this)">
-                                    <strong>A)</strong> Sofort alle Beweise auf den Tisch legen und ihn direkt mit der Lüge konfrontieren.
-                                </button>
-                                <button class="sim-opt-btn" onclick="chooseInterrogation('b', this)">
-                                    <strong>B)</strong> Den Widerspruch unkommentiert stehen lassen und direkt zum nächsten Thema springen.
-                                </button>
-                                <button class="sim-opt-btn" onclick="chooseInterrogation('c', this)">
-                                    <strong>C)</strong> Ruhe bewahren, Gesprächsebene halten, seine Version erst lückenlos festnageln – und dann sachlich mit den objektiven Daten konfrontieren.
-                                </button>
-                            </div>
-                            <div class="sim-feedback" id="sim-feedback"></div>
-                        </div>
-
-                        <!-- 360° Stärken-Radar -->
-                        <div class="sim-card radar-wrap">
-                            <div style="width: 100%;">
-                                <span class="clue-tag">360° Kompetenz-Radar</span>
-                                <h3>Mein Profil für die Kriminalpolizei</h3>
-                            </div>
-                            <svg viewBox="0 0 360 270" width="100%" style="max-width: 360px; margin-top: 6px;">
-                                <polygon points="180,35 266,85 266,185 180,235 94,185 94,85" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
-                                <polygon points="180,68 237,101 237,169 180,202 123,169 123,101" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
-                                <polygon points="180,101 208,118 208,152 180,169 152,152 152,118" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
-
-                                <line x1="180" y1="135" x2="180" y2="35" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                                <line x1="180" y1="135" x2="266" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                                <line x1="180" y1="135" x2="266" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                                <line x1="180" y1="135" x2="180" y2="235" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                                <line x1="180" y1="135" x2="94" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-                                <line x1="180" y1="135" x2="94" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
-
-                                <polygon points="180,42 258,90 254,178 180,224 102,180 100,89" fill="rgba(56, 189, 248, 0.24)" stroke="#38BDF8" stroke-width="2.5"/>
-
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('einvernahme')">
-                                    <circle cx="180" cy="42" r="6" fill="#38BDF8"/>
-                                    <text x="180" y="22" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Einvernahme &amp; VG</text>
-                                </g>
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('digital')">
-                                    <circle cx="258" cy="90" r="6" fill="#38BDF8"/>
-                                    <text x="275" y="86" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Digital &amp; IT</text>
-                                </g>
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('recht')">
-                                    <circle cx="254" cy="178" r="6" fill="#38BDF8"/>
-                                    <text x="274" y="186" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">StPO / PolG</text>
-                                </g>
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('front')">
-                                    <circle cx="180" cy="224" r="6" fill="#38BDF8"/>
-                                    <text x="180" y="254" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">12+ J. Frontpraxis</text>
-                                </g>
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('analytik')">
-                                    <circle cx="102" cy="180" r="6" fill="#38BDF8"/>
-                                    <text x="86" y="186" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Analytik</text>
-                                </g>
-                                <g style="cursor:pointer;" onclick="selectRadarAxis('resilienz')">
-                                    <circle cx="100" cy="89" r="6" fill="#38BDF8"/>
-                                    <text x="86" y="86" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Resilienz</text>
-                                </g>
-                            </svg>
-                            <div class="radar-note" id="radar-note">
-                                <strong>Klicke auf einen Eckpunkt im Radar:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) sowie laufende SVZ-Einvernahmen sorgen für ruhige, präzise Befragungen.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <button class="btn-primary" onclick="navigateTo('route')">Weiter: Meine Route ans Ziel &rarr;</button>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- =========================================================
-             SEITE 1: ROUTE (INTERAKTIVE KARTE)
-             ========================================================= -->
-        <div id="page-route" class="page-view">
+        <div id="page-werdegang" class="page-view">
             <section class="section section-light">
                 <div class="container">
                     <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('truck-modal')">🚛 SVZ vs. Kripo Vergleich</button>
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Startseite</button>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="subtle-chip-btn" onclick="openModal('truck-modal')">SVZ vs. Kripo Vergleich</button>
+                            <button class="subtle-chip-btn" onclick="navigateTo('zertifikate')">Zertifikate &amp; Zeugnisse</button>
+                        </div>
                     </div>
 
                     <div class="section-header">
-                        <span class="section-eyebrow">01 · Stationen &amp; Werdegang</span>
-                        <h2>Meine Route ans Ziel</h2>
-                        <p style="color: var(--text-secondary); max-width: 700px;">Jede Station bei der Kantonspolizei Uri hat mein Fundament für die Ermittlungsarbeit geschärft. Starte die Animation oder klicke direkt auf eine Station.</p>
+                        <span class="section-eyebrow">01 · Mein Werdegang</span>
+                        <h2>Stationen bei der Kantonspolizei Uri</h2>
+                        <p style="color: var(--text-secondary); max-width: 720px;">Jede Station hat mein Fundament für die kriminalpolizeiliche Ermittlungsarbeit geschärft. Starte die Animation oder wähle eine Station auf der Karte aus.</p>
                     </div>
 
                     <div class="map-wrapper">
                         <div class="map-controls">
-                            <span style="color: #CBD5E1; font-size: 0.94rem;">Interaktive Karte: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Rom (Kriminalpolizei Uri)</span>
-                            <button class="btn-primary" style="padding: 10px 20px; font-size: 0.88rem;" onclick="animateRoute()">▶ Route abfahren</button>
+                            <span style="color: #CBD5E1; font-size: 0.93rem;">Interaktive Route: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Rom (Kriminalpolizei Uri)</span>
+                            <button class="btn-primary" style="padding: 10px 20px; font-size: 0.86rem;" onclick="animateRoute()">▶ Route abfahren</button>
                         </div>
 
                         <div class="map-svg-container">
@@ -2671,9 +2300,9 @@
                                 <path id="path-1" d="M 80 260 Q 170 200 260 220" stroke="#93C5FD" stroke-width="3.5" fill="none" stroke-dasharray="7,7"/>
                                 <path id="path-2" d="M 260 220 Q 450 220 700 80" stroke="#38BDF8" stroke-width="4" fill="none" stroke-dasharray="7,7"/>
 
-                                <path d="M 260 220 L 380 90" stroke="rgba(148,163,184,0.45)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
-                                <path d="M 260 220 L 470 150" stroke="rgba(148,163,184,0.45)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
-                                <path d="M 260 220 L 420 285" stroke="rgba(148,163,184,0.45)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                                <path d="M 260 220 L 380 90" stroke="rgba(148,163,184,0.42)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                                <path d="M 260 220 L 470 150" stroke="rgba(148,163,184,0.42)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                                <path d="M 260 220 L 420 285" stroke="rgba(148,163,184,0.42)" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
 
                                 <g class="map-node" onclick="showStation('flueelen')">
                                     <circle cx="80" cy="260" r="11" fill="#FFFFFF" stroke="#38BDF8" stroke-width="3"/>
@@ -2723,27 +2352,31 @@
                     </div>
 
                     <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('fallanalyse')">&larr; Zurück: Live-Fallanalyse</button>
-                        <button class="btn-primary" onclick="navigateTo('kompetenzen')">Weiter: Kompetenzen &amp; myABI &rarr;</button>
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Startseite</button>
+                        <button class="btn-primary" onclick="navigateTo('kompetenzen-lebenslauf')">Weiter: Kompetenzen &amp; Lebenslauf &rarr;</button>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- =========================================================
-             SEITE 2: KOMPETENZEN & MYABI
+             SEITE 2: KOMPETENZEN & LEBENSLAUF (VEREINT)
              ========================================================= -->
-        <div id="page-kompetenzen" class="page-view">
+        <div id="page-kompetenzen-lebenslauf" class="page-view">
             <section class="section section-light">
                 <div class="container">
                     <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="openModal('law-modal')">⚖️ § Wichtige StGB, StPO &amp; PolG Artikel</button>
+                        <button class="back-btn" onclick="navigateTo('werdegang')">&larr; Zurück: Werdegang</button>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="subtle-chip-btn" onclick="navigateTo('zertifikate')">Zertifikate &amp; Zeugnisse</button>
+                            <button class="subtle-chip-btn" onclick="openModal('law-modal')">§ StGB / StPO / PolG UR</button>
+                        </div>
                     </div>
 
+                    <!-- Teil A: Kompetenzen -->
                     <div class="section-header">
                         <span class="section-eyebrow">02 · Einsatzbereit ab Tag 1</span>
-                        <h2>Warum ich für die Kripo bereit bin</h2>
+                        <h2>Kompetenzen &amp; Ermittlungspraxis</h2>
                     </div>
 
                     <div class="tabs-nav">
@@ -2797,124 +2430,11 @@
                         </div>
                     </div>
 
-                    <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('route')">&larr; Zurück: Route</button>
-                        <button class="btn-primary" onclick="navigateTo('zertifikate')">Weiter: Zertifikate &amp; Zeugnisse &rarr;</button>
-                    </div>
-                </div>
-            </section>
-        </div>
+                    <hr class="section-divider">
 
-        <!-- =========================================================
-             SEITE 3: ZERTIFIKATE, DIPLOME & ZEUGNISSE
-             ========================================================= -->
-        <div id="page-zertifikate" class="page-view">
-            <section class="section section-dark">
-                <div class="container">
-                    <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                    </div>
-
+                    <!-- Teil B: Lebenslauf -->
                     <div class="section-header">
-                        <span class="section-eyebrow">03 · Belegte Qualifikationen</span>
-                        <h2>Diplome, Zertifikate &amp; Zeugnis-Highlights</h2>
-                        <p style="color: var(--text-muted-dark); max-width: 720px;">Auszug aus meinen absolvierten SPI-Ausbildungen, Prüfungen und Fachzeugnissen – alle Dokumente liegen vollständig vor.</p>
-                    </div>
-
-                    <div class="cert-grid">
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">SPI Zertifikat · Mai 2023</span>
-                                <h3>Betäubungsmittelkriminalität (Niveau I)</h3>
-                                <p>Grundwissen über illegale Drogen &amp; Vorläuferstoffe sowie rechtliche, taktische und technische Mittel (Verstecke, Vorgehensweisen, Praxisfälle).</p>
-                            </div>
-                            <div class="cert-footer">Schweizerisches Polizei-Institut, Neuchâtel</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">SPI Diplom · Jan. 2025</span>
-                                <h3>Führungslehrgang I (FLG I)</h3>
-                                <p>Erste Führungsebene: Einsatz-, Betriebs- und Personalführung, Kommunikation, Selbstmanagement und Umgang mit Stress (2 Lernzielüberprüfungen bestanden).</p>
-                            </div>
-                            <div class="cert-footer">16.12.2024 – 31.01.2025 · SPI</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">IPH Hitzkirch · Aug. 2014</span>
-                                <h3>Schlusszeugnis Note 5.00</h3>
-                                <p><strong>0 Absenztage.</strong> Highlights: Kriminaltechnik <strong>5.50</strong>, Strafrecht AT &amp; BT <strong>5.50</strong>, Kriminaltaktik <strong>5.00</strong>, Sicherheit <strong>5.50</strong>, Schusswaffengebrauch <strong>6.00</strong>.</p>
-                            </div>
-                            <div class="cert-footer">Lehrgang Polizist 2013-2 · IPH</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">Eidg. Fachausweis · Feb. 2015</span>
-                                <h3>Berufsprüfung Polizist (Note 4.7)</h3>
-                                <p>Bestandener Eidg. Fachausweis. Besonders stark in Häuslicher Gewalt (<strong>5.5</strong>), Berufsethik Fallbeispielen (<strong>5.5</strong>) und Verkehrsunfall (<strong>5.0</strong>).</p>
-                            </div>
-                            <div class="cert-footer">Session 21-15 · Hitzkirch</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">SPI Zertifikat · April 2026</span>
-                                <h3>DSG (Taser) Ausbilder</h3>
-                                <p>Schriftlicher &amp; praktisch-pädagogischer Test bestanden. Berechtigt zur Durchführung von Grundkursen und Prüfungen für Anwender/-innen.</p>
-                            </div>
-                            <div class="cert-footer">14. – 15.04.2026 · SPI</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">SPI Zertifikat · 2019 &amp; 2024</span>
-                                <h3>Persönliche Sicherheit (PSI) Ausbilder</h3>
-                                <p>Module 1 &amp; 2 (2019) sowie erfolgreiche Rezertifizierung / Weiterbildung (Januar 2024) für taktische Ausbildung und Eigensicherung.</p>
-                            </div>
-                            <div class="cert-footer">Schweizerisches Polizei-Institut</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">SPI Zertifikat · Nov. 2025</span>
-                                <h3>Schwerverkehrskurs</h3>
-                                <p>Vertieftes Fachwissen im Strassenverkehrsrecht und bei Kontrollen schwerer Nutzfahrzeuge – zertifiziert als polizeilicher Schwerverkehrsspezialist.</p>
-                            </div>
-                            <div class="cert-footer">24. – 28.11.2025 · SPI</div>
-                        </div>
-
-                        <div class="cert-card">
-                            <div>
-                                <span class="cert-badge">Nebenamt · 2020 – 2025</span>
-                                <h3>Verhandler ZPK (Kurs 1 &amp; 2)</h3>
-                                <p>Spezialist für Deeskalation, strategischen Gesprächsaufbau, Gefährdungsbeurteilung und Gefährderansprachen in kritischen Stresssituationen.</p>
-                            </div>
-                            <div class="cert-footer">6 Jahre Sondergruppe Verhandlung</div>
-                        </div>
-                    </div>
-
-                    <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('kompetenzen')">&larr; Zurück: Kompetenzen</button>
-                        <button class="btn-primary" onclick="navigateTo('lebenslauf')">Weiter: Lebenslauf &rarr;</button>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- =========================================================
-             SEITE 4: LEBENSLAUF
-             ========================================================= -->
-        <div id="page-lebenslauf" class="page-view">
-            <section class="section section-light">
-                <div class="container">
-                    <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
-                    </div>
-
-                    <div class="section-header">
-                        <span class="section-eyebrow">04 · Curriculum Vitae</span>
+                        <span class="section-eyebrow">Curriculum Vitae</span>
                         <h2>Lebenslauf</h2>
                     </div>
 
@@ -2995,7 +2515,7 @@
                         <div>
                             <div class="cv-sidebar-box">
                                 <h3>Kurzprofil Kripo</h3>
-                                <p style="font-size: 0.93rem; color: #CBD5E1;">
+                                <p style="font-size: 0.92rem; color: #CBD5E1;">
                                     Polizeiliche Führungspersönlichkeit mit über 12 Jahren operativer Erfahrung an der Front und aktueller Verantwortung als Schichtchef. Vereint Krisenkommunikation (Verhandler ZPK), taktische Sicherheit (PSI/DSG), solide Rechts- und BTM-Grundlagen sowie ausgeprägte digitale Kompetenz mit dem klaren Ziel, komplexe Fälle in der Kriminalpolizei Uri akribisch aufzuklären.
                                 </p>
                             </div>
@@ -3035,7 +2555,7 @@
                     </div>
 
                     <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('zertifikate')">&larr; Zurück: Zertifikate</button>
+                        <button class="back-btn" onclick="navigateTo('werdegang')">&larr; Zurück: Werdegang</button>
                         <button class="btn-primary" onclick="navigateTo('motivation')">Weiter: Motivationsschreiben &rarr;</button>
                     </div>
                 </div>
@@ -3043,17 +2563,17 @@
         </div>
 
         <!-- =========================================================
-             SEITE 5: MOTIVATIONSSCHREIBEN
+             SEITE 3: MOTIVATIONSSCHREIBEN
              ========================================================= -->
         <div id="page-motivation" class="page-view">
             <section class="section section-light">
                 <div class="container">
                     <div class="back-bar">
-                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Übersicht</button>
+                        <button class="back-btn" onclick="navigateTo('kompetenzen-lebenslauf')">&larr; Zurück: Kompetenzen &amp; Lebenslauf</button>
                     </div>
 
                     <div class="section-header">
-                        <span class="section-eyebrow">05 · Persönliche Motivation</span>
+                        <span class="section-eyebrow">03 · Persönliche Motivation</span>
                         <h2>Motivationsschreiben</h2>
                     </div>
 
@@ -3082,8 +2602,277 @@
                     </div>
 
                     <div class="subpage-pager">
-                        <button class="back-btn" onclick="navigateTo('lebenslauf')">&larr; Zurück: Lebenslauf</button>
+                        <button class="back-btn" onclick="navigateTo('kompetenzen-lebenslauf')">&larr; Zurück: Kompetenzen &amp; Lebenslauf</button>
                         <button class="btn-primary" onclick="navigateTo('home')">Zurück zur Startseite &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             DISKRETE SEITE A: ZERTIFIKATE, DIPLOME & ZEUGNISSE
+             ========================================================= -->
+        <div id="page-zertifikate" class="page-view">
+            <section class="section section-dark">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Startseite</button>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">Belegte Qualifikationen</span>
+                        <h2>Diplome, Zertifikate &amp; Zeugnis-Highlights</h2>
+                        <p style="color: var(--text-muted-dark); max-width: 720px;">Auszug aus meinen absolvierten SPI-Ausbildungen, Prüfungen und Fachzeugnissen – alle Dokumente liegen vollständig vor.</p>
+                    </div>
+
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat · Mai 2023</span>
+                                <h3>Betäubungsmittelkriminalität (Niveau I)</h3>
+                                <p>Grundwissen über illegale Drogen &amp; Vorläuferstoffe sowie rechtliche, taktische und technische Mittel (Verstecke, Vorgehensweisen, Praxisfälle).</p>
+                            </div>
+                            <div class="cert-footer">Schweizerisches Polizei-Institut, Neuchâtel</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Diplom · Jan. 2025</span>
+                                <h3>Führungslehrgang I (FLG I)</h3>
+                                <p>Erste Führungsebene: Einsatz-, Betriebs- und Personalführung, Kommunikation, Selbstmanagement und Umgang mit Stress (2 Lernzielüberprüfungen bestanden).</p>
+                            </div>
+                            <div class="cert-footer">16.12.2024 – 31.01.2025 · SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">IPH Hitzkirch · Aug. 2014</span>
+                                <h3>Schlusszeugnis Note 5.00</h3>
+                                <p><strong>0 Absenztage.</strong> Highlights: Kriminaltechnik <strong>5.50</strong>, Strafrecht AT &amp; BT <strong>5.50</strong>, Kriminaltaktik <strong>5.00</strong>, Sicherheit <strong>5.50</strong>, Schusswaffengebrauch <strong>6.00</strong>.</p>
+                            </div>
+                            <div class="cert-footer">Lehrgang Polizist 2013-2 · IPH</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">Eidg. Fachausweis · Feb. 2015</span>
+                                <h3>Berufsprüfung Polizist (Note 4.7)</h3>
+                                <p>Bestandener Eidg. Fachausweis. Besonders stark in Häuslicher Gewalt (<strong>5.5</strong>), Berufsethik Fallbeispielen (<strong>5.5</strong>) und Verkehrsunfall (<strong>5.0</strong>).</p>
+                            </div>
+                            <div class="cert-footer">Session 21-15 · Hitzkirch</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat · April 2026</span>
+                                <h3>DSG (Taser) Ausbilder</h3>
+                                <p>Schriftlicher &amp; praktisch-pädagogischer Test bestanden. Berechtigt zur Durchführung von Grundkursen und Prüfungen für Anwender/-innen.</p>
+                            </div>
+                            <div class="cert-footer">14. – 15.04.2026 · SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat · 2019 &amp; 2024</span>
+                                <h3>Persönliche Sicherheit (PSI) Ausbilder</h3>
+                                <p>Module 1 &amp; 2 (2019) sowie erfolgreiche Rezertifizierung / Weiterbildung (Januar 2024) für taktische Ausbildung und Eigensicherung.</p>
+                            </div>
+                            <div class="cert-footer">Schweizerisches Polizei-Institut</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">SPI Zertifikat · Nov. 2025</span>
+                                <h3>Schwerverkehrskurs</h3>
+                                <p>Vertieftes Fachwissen im Strassenverkehrsrecht und bei Kontrollen schwerer Nutzfahrzeuge – zertifiziert als polizeilicher Schwerverkehrsspezialist.</p>
+                            </div>
+                            <div class="cert-footer">24. – 28.11.2025 · SPI</div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div>
+                                <span class="cert-badge">Nebenamt · 2020 – 2025</span>
+                                <h3>Verhandler ZPK (Kurs 1 &amp; 2)</h3>
+                                <p>Spezialist für Deeskalation, strategischen Gesprächsaufbau, Gefährdungsbeurteilung und Gefährderansprachen in kritischen Stresssituationen.</p>
+                            </div>
+                            <div class="cert-footer">6 Jahre Sondergruppe Verhandlung</div>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('werdegang')">&larr; Zurück: Werdegang</button>
+                        <button class="btn-primary" onclick="navigateTo('kompetenzen-lebenslauf')">Weiter: Kompetenzen &amp; Lebenslauf &rarr;</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             DISKRETE SEITE B: LIVE-FALLANALYSE & ERMITTLUNGS-BOARD
+             ========================================================= -->
+        <div id="page-fallanalyse" class="page-view">
+            <section class="section section-dark">
+                <div class="container">
+                    <div class="back-bar">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Zurück zur Startseite</button>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn-secondary" style="padding: 9px 16px; font-size: 0.84rem;" onclick="openMatrix('unicode')">🔬 Cyber-Forensik-Labor</button>
+                            <button class="btn-secondary" style="padding: 9px 16px; font-size: 0.84rem;" onclick="openModal('law-modal')">§ Rechtsgrundlagen</button>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-eyebrow">Fallstudie · Aktenzeichen UR-2027</span>
+                        <h2>Methodik &amp; Ermittlungs-Board</h2>
+                        <p style="color: var(--text-muted-dark); max-width: 750px;">Klicke auf die fünf Ermittlungsschritte auf dem Board, um zu sehen, wie ich Front-Erfahrung, digitale Analyse, Verhandlungspsychologie und Strafprozessrecht zu einer lückenlosen Beweiskette verbinde.</p>
+                    </div>
+
+                    <div class="board-top-bar">
+                        <div class="case-progress-wrap">
+                            <span style="font-size: 0.86rem; font-weight: 600; color: #BAE6FD;">Beweiskette analysiert:</span>
+                            <div class="case-progress-track">
+                                <div class="case-progress-bar" id="case-progress-bar"></div>
+                            </div>
+                            <span id="case-progress-label" style="font-size: 0.86rem; font-weight: 700; color: var(--kapo-sky);">1 / 5 Spuren</span>
+                        </div>
+                        <button class="btn-primary" style="padding: 9px 18px; font-size: 0.84rem;" onclick="connectAllClues()">Gesamte Beweiskette verknüpfen</button>
+                    </div>
+
+                    <div class="board-grid">
+                        <div class="evidence-canvas-card">
+                            <div class="evidence-svg-wrap">
+                                <svg class="evidence-board-svg" viewBox="0 0 640 350">
+                                    <line id="line-1-2" class="clue-line" x1="125" y1="85" x2="320" y2="75"/>
+                                    <line id="line-2-3" class="clue-line" x1="320" y1="75" x2="515" y2="95"/>
+                                    <line id="line-1-4" class="clue-line" x1="125" y1="85" x2="195" y2="255"/>
+                                    <line id="line-3-4" class="clue-line" x1="515" y1="95" x2="195" y2="255"/>
+                                    <line id="line-3-5" class="clue-line" x1="515" y1="95" x2="455" y2="265"/>
+                                    <line id="line-4-5" class="clue-line" x1="195" y1="255" x2="455" y2="265"/>
+
+                                    <g id="node-clue1" class="clue-node active" onclick="selectClue(1)">
+                                        <rect x="30" y="42" width="190" height="84" rx="14" fill="#0D2952" stroke="#7DD3FC" stroke-width="2"/>
+                                        <text x="46" y="68" fill="#7DD3FC" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 01 · BVP BASIS</text>
+                                        <text x="46" y="89" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tatort &amp; Spurenbild</text>
+                                        <text x="46" y="109" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Erstintervention &amp; Sicherung</text>
+                                    </g>
+
+                                    <g id="node-clue2" class="clue-node" onclick="selectClue(2)">
+                                        <rect x="225" y="28" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(125,211,252,0.4)" stroke-width="1.5"/>
+                                        <text x="241" y="54" fill="#7DD3FC" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 02 · DIGITAL &amp; POLG</text>
+                                        <text x="241" y="75" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">OSINT, AFV &amp; Metadaten</text>
+                                        <text x="241" y="95" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 21a &amp; Art. 23 PolG UR</text>
+                                    </g>
+
+                                    <g id="node-clue3" class="clue-node" onclick="selectClue(3)">
+                                        <rect x="420" y="52" width="190" height="84" rx="14" fill="#0B2244" stroke="rgba(125,211,252,0.4)" stroke-width="1.5"/>
+                                        <text x="436" y="78" fill="#7DD3FC" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 03 · SVZ ANALYTIK</text>
+                                        <text x="436" y="99" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Daten &amp; Widersprüche</text>
+                                        <text x="436" y="119" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Tacho-, GPS- &amp; Zeitabgleich</text>
+                                    </g>
+
+                                    <g id="node-clue4" class="clue-node" onclick="selectClue(4)">
+                                        <rect x="95" y="212" width="200" height="86" rx="14" fill="#0B2244" stroke="rgba(125,211,252,0.4)" stroke-width="1.5"/>
+                                        <text x="111" y="238" fill="#7DD3FC" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 04 · VERHANDLER ZPK</text>
+                                        <text x="111" y="259" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Taktische Einvernahme</text>
+                                        <text x="111" y="279" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 158 StPO &amp; Konfrontation</text>
+                                    </g>
+
+                                    <g id="node-clue5" class="clue-node" onclick="selectClue(5)">
+                                        <rect x="355" y="220" width="205" height="86" rx="14" fill="#0B2244" stroke="rgba(125,211,252,0.4)" stroke-width="1.5"/>
+                                        <text x="371" y="246" fill="#7DD3FC" font-size="11" font-weight="700" font-family="Inter, sans-serif">SPUR 05 · ABSCHLUSS</text>
+                                        <text x="371" y="267" fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">myABI &amp; StA-Rapport</text>
+                                        <text x="371" y="287" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif">Art. 263 / 306 StPO gerichtsfest</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="clue-detail-panel" id="clue-detail-panel">
+                            <div>
+                                <span class="clue-tag" id="clue-tag">Spur 01 · Tatort &amp; Erstintervention</span>
+                                <h3 id="clue-title">Saubere Basis ab der ersten Minute</h3>
+                                <p id="clue-desc">Über zehn Jahre Frontdienst in der BVP haben meinen Blick für unscheinbare Details am Ereignisort geschärft. Ob Einbruchdiebstahl oder Delikt auf der Gotthardachse: Nur was zu Beginn sauber gesichert wird, trägt später vor Gericht.</p>
+                            </div>
+                            <div class="clue-proof-box" id="clue-proof">
+                                <strong>Mein Rüstzeug:</strong> IPH-Schlussnote 5.50 in Kriminaltechnik, über 10 Jahre BVP-Einsatzerfahrung im Kanton Uri und routinierte Spurensicherung.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eyecatcher-bottom-grid">
+                        <div class="sim-card">
+                            <span class="clue-tag">Interaktiver Taktik-Check</span>
+                            <h3>Beschuldigten-Einvernahme in der Praxis</h3>
+                            <div class="sim-scenario">
+                                <strong>Ausgangslage:</strong> Ein Tatverdächtiger behauptet in der Einvernahme, zur Tatzeit in Altdorf zu Hause geschlafen zu haben. Dir liegen jedoch Treffer aus der Fahrzeugfahndung und digitale Standortdaten vor, die das Gegenteil belegen. Als du nachhakst, wird er nervös und droht abzublocken. <strong>Wie gehe ich vor?</strong>
+                            </div>
+                            <div class="sim-options">
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('a', this)">
+                                    <strong>A)</strong> Sofort alle Beweise auf den Tisch legen und ihn direkt mit der Lüge konfrontieren.
+                                </button>
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('b', this)">
+                                    <strong>B)</strong> Den Widerspruch unkommentiert stehen lassen und direkt zum nächsten Thema springen.
+                                </button>
+                                <button class="sim-opt-btn" onclick="chooseInterrogation('c', this)">
+                                    <strong>C)</strong> Ruhe bewahren, Gesprächsebene halten, seine Version erst lückenlos festnageln – und dann sachlich mit den objektiven Daten konfrontieren.
+                                </button>
+                            </div>
+                            <div class="sim-feedback" id="sim-feedback"></div>
+                        </div>
+
+                        <div class="sim-card radar-wrap">
+                            <div style="width: 100%;">
+                                <span class="clue-tag">360° Kompetenz-Radar</span>
+                                <h3>Mein Profil für die Kriminalpolizei</h3>
+                            </div>
+                            <svg viewBox="0 0 360 270" width="100%" style="max-width: 360px; margin-top: 6px;">
+                                <polygon points="180,35 266,85 266,185 180,235 94,185 94,85" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                                <polygon points="180,68 237,101 237,169 180,202 123,169 123,101" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+                                <polygon points="180,101 208,118 208,152 180,169 152,152 152,118" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>
+
+                                <line x1="180" y1="135" x2="180" y2="35" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="266" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="266" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="180" y2="235" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="94" y2="185" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="180" y1="135" x2="94" y2="85" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+
+                                <polygon points="180,42 258,90 254,178 180,224 102,180 100,89" fill="rgba(125, 211, 252, 0.22)" stroke="#7DD3FC" stroke-width="2.5"/>
+
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('einvernahme')">
+                                    <circle cx="180" cy="42" r="6" fill="#7DD3FC"/>
+                                    <text x="180" y="22" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Einvernahme &amp; VG</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('digital')">
+                                    <circle cx="258" cy="90" r="6" fill="#7DD3FC"/>
+                                    <text x="275" y="86" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Digital &amp; IT</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('recht')">
+                                    <circle cx="254" cy="178" r="6" fill="#7DD3FC"/>
+                                    <text x="274" y="186" text-anchor="start" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">StPO / PolG</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('front')">
+                                    <circle cx="180" cy="224" r="6" fill="#7DD3FC"/>
+                                    <text x="180" y="254" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">12+ J. Frontpraxis</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('analytik')">
+                                    <circle cx="102" cy="180" r="6" fill="#7DD3FC"/>
+                                    <text x="86" y="186" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Analytik</text>
+                                </g>
+                                <g style="cursor:pointer;" onclick="selectRadarAxis('resilienz')">
+                                    <circle cx="100" cy="89" r="6" fill="#7DD3FC"/>
+                                    <text x="86" y="86" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">Resilienz</text>
+                                </g>
+                            </svg>
+                            <div class="radar-note" id="radar-note">
+                                <strong>Klicke auf einen Eckpunkt im Radar:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) sowie laufende SVZ-Einvernahmen sorgen für ruhige, präzise Befragungen.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subpage-pager">
+                        <button class="back-btn" onclick="navigateTo('home')">&larr; Startseite</button>
+                        <button class="btn-primary" onclick="navigateTo('werdegang')">Weiter: Mein Werdegang &rarr;</button>
                     </div>
                 </div>
             </section>
@@ -3091,7 +2880,7 @@
     </main>
 
     <!-- =========================================================
-         FOOTER
+         FOOTER (DEZENT & ÜBERSICHTLICH)
          ========================================================= -->
     <footer>
         <div class="footer-inner">
@@ -3113,13 +2902,18 @@
                 </p>
             </div>
             <div class="footer-col">
-                <h4>Direktzugriff</h4>
+                <h4>Dossier-Navigation</h4>
                 <button class="footer-link-btn" onclick="navigateTo('home')">&rarr; Startseite</button>
-                <button class="footer-link-btn" onclick="navigateTo('fallanalyse')">&rarr; Live-Fallanalyse (Eyecatcher)</button>
-                <button class="footer-link-btn" onclick="openMatrix('unicode')">&rarr; Cyber-Forensik-Labor</button>
-                <button class="footer-link-btn" onclick="navigateTo('route')">&rarr; Interaktive Route</button>
+                <button class="footer-link-btn" onclick="navigateTo('werdegang')">&rarr; 01 Werdegang</button>
+                <button class="footer-link-btn" onclick="navigateTo('kompetenzen-lebenslauf')">&rarr; 02 Kompetenzen &amp; Lebenslauf</button>
+                <button class="footer-link-btn" onclick="navigateTo('motivation')">&rarr; 03 Motivationsschreiben</button>
+            </div>
+            <div class="footer-col">
+                <h4>Beilagen &amp; Sonderakte</h4>
                 <button class="footer-link-btn" onclick="navigateTo('zertifikate')">&rarr; Zertifikate &amp; Zeugnisse</button>
-                <button class="footer-link-btn" onclick="navigateTo('motivation')">&rarr; Motivationsschreiben</button>
+                <button class="footer-link-btn" onclick="navigateTo('fallanalyse')">&rarr; Fallstudie &amp; Methodik</button>
+                <button class="footer-link-btn" onclick="openModal('law-modal')">&rarr; Rechtsgrundlagen (StPO/StGB/PolG)</button>
+                <button class="footer-link-btn" onclick="openMatrix('unicode')">&rarr; Cyber-Forensik-Labor</button>
             </div>
         </div>
     </footer>
@@ -3127,7 +2921,7 @@
     <!-- GEHEIMER BESUCHER-KNOPF (UNTEN LINKS) -->
     <button id="secret-tracker-btn" onclick="openTrackerModal()" title="Zugriffsprotokoll">●</button>
 
-    <!-- CYBER-FORENSIK-LABOR BUTTON (UNTEN RECHTS) -->
+    <!-- DISKRETER CYBER-FORENSIK-LABOR BUTTON (UNTEN RECHTS) -->
     <button id="secret-matrix-btn" onclick="openMatrix('unicode')" title="Cyber-Forensik-Labor öffnen">
         [ &gt;_ CYBER.LAB ]
     </button>
@@ -3334,7 +3128,6 @@
                 <button class="matrix-close" onclick="closeMatrix()">✕ Schliessen</button>
             </div>
 
-            <!-- Navigation der 4 Forensik-Module -->
             <div class="lab-tabs">
                 <button class="lab-tab-btn active" data-lab="unicode" onclick="switchLabTab('unicode', this)">👻 1. Unsichtbare Unicode-Tinte</button>
                 <button class="lab-tab-btn" data-lab="exif" onclick="switchLabTab('exif', this)">📷 2. Bild- &amp; Hex-Forensik</button>
@@ -3342,14 +3135,14 @@
                 <button class="lab-tab-btn" data-lab="archive" onclick="switchLabTab('archive', this)">📁 4. Kripo-Verzeichnis</button>
             </div>
 
-            <!-- WERKZEUG 1: UNSICHTBARE UNICODE-TINTE (ZERO-WIDTH STEGANOGRAFIE) -->
+            <!-- WERKZEUG 1: UNSICHTBARE UNICODE-TINTE -->
             <div id="lab-unicode" class="lab-panel active">
                 <div class="lab-grid-2">
                     <div class="lab-box">
                         <h4>🔍 Verdachtstext röntgen (Zero-Width Scanner)</h4>
                         <p class="lab-hint">In diesem scheinbar harmlosen Inserat sind unsichtbare Unicode-Steuerzeichen (<code>U+200B</code> / <code>U+200C</code>) zwischen den Buchstaben versteckt – eine Technik, die Cyberermittler auch für Leak-Tracking (Canary-Traps) nutzen.</p>
                         <textarea id="zw-input" class="lab-textarea" rows="3"></textarea>
-                        <button class="btn-eyecatcher" style="padding: 10px 18px; font-size: 0.86rem;" onclick="decodeZeroWidthUI()">
+                        <button class="btn-primary" style="padding: 10px 18px; font-size: 0.86rem;" onclick="decodeZeroWidthUI()">
                             🔬 Unsichtbare Zeichen aufdecken &amp; entschlüsseln
                         </button>
                         <div id="zw-decode-result" class="lab-output" style="display: none;"></div>
@@ -3369,7 +3162,7 @@
                 </div>
             </div>
 
-            <!-- WERKZEUG 2: BILDFORENSIK (EXIF & HEX EOF-STEGANOGRAFIE) -->
+            <!-- WERKZEUG 2: BILDFORENSIK -->
             <div id="lab-exif" class="lab-panel">
                 <div class="lab-grid-2">
                     <div class="lab-box">
@@ -3396,7 +3189,7 @@
                 </div>
             </div>
 
-            <!-- WERKZEUG 3: BEWEISMITTEL-INTEGRITÄT (SHA-256) & CHAT-DECODER -->
+            <!-- WERKZEUG 3: SHA-256 & CHAT-DECODER -->
             <div id="lab-hash" class="lab-panel">
                 <div class="lab-grid-2">
                     <div class="lab-box">
@@ -3417,7 +3210,7 @@
                         <p class="lab-hint">In beschlagnahmten Chat-Logs und verdächtigen Links tauchen oft kodierte Strings auf. Dekodiere sie direkt hier:</p>
                         <textarea id="cipher-chat-input" class="lab-textarea" rows="3">VHJhbnNwb3J0IGFiIEVyc3RmZWxkIDIzOjAwIFVociAtIFJvdXRlIEEyIFN1ZWQ=</textarea>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button class="btn-eyecatcher" style="padding: 9px 15px; font-size: 0.84rem;" onclick="decodeChatPayload('base64')">Base64 entschlüsseln</button>
+                            <button class="btn-primary" style="padding: 9px 15px; font-size: 0.84rem;" onclick="decodeChatPayload('base64')">Base64 entschlüsseln</button>
                             <button class="btn-secondary" style="padding: 9px 14px; font-size: 0.82rem;" onclick="decodeChatPayload('hex')">Hex-Bytes</button>
                             <button class="btn-secondary" style="padding: 9px 14px; font-size: 0.82rem;" onclick="decodeChatPayload('url')">URL-Code</button>
                         </div>
@@ -3426,7 +3219,7 @@
                 </div>
             </div>
 
-            <!-- WERKZEUG 4: KRIPO-VERZEICHNIS (URSPRÜNGLICHE ORDNERSTRUKTUR) -->
+            <!-- WERKZEUG 4: KRIPO-VERZEICHNIS -->
             <div id="lab-archive" class="lab-panel">
                 <div class="lab-box">
                     <div id="decrypt-stage">
@@ -3477,7 +3270,7 @@
                             <span>[ÖFFNEN]</span>
                         </div>
                         <div class="sub-folder" id="f3">
-                            <div class="case-file" style="border-color: #38BDF8; color: #E0F2FE;">
+                            <div class="case-file" style="border-color: #7DD3FC; color: #E0F2FE;">
                                 <strong>✅ AKTE ABGESCHLOSSEN:</strong><br>
                                 Genau diese Neugier, Hartnäckigkeit und Freude am tiefen Graben bringe ich ab dem 01.01.2027 mit in die Kriminalpolizei Uri. – Wm Remo Tresch
                             </div>
@@ -3501,7 +3294,6 @@
                 navigateTo(initialHash, false);
             }
 
-            // Cyber-Forensik-Labor initialisieren
             initCyberLab();
         });
 
@@ -3518,7 +3310,7 @@
             document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
             target.classList.add('active');
 
-            document.querySelectorAll('.nav-link-btn').forEach(btn => {
+            document.querySelectorAll('.nav-link-btn, .nav-link-subtle').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.page === pageId);
             });
 
@@ -3534,7 +3326,7 @@
             navigateTo(hash, false);
         });
 
-        // --- 3. EYECATCHER: INTERAKTIVES ERMITTLUNGS-BOARD ---
+        // --- 3. FALLANALYSE: INTERAKTIVES ERMITTLUNGS-BOARD ---
         const clueData = {
             1: {
                 tag: "Spur 01 · Tatort & Erstintervention",
@@ -3609,7 +3401,6 @@
             document.getElementById('case-progress-label').innerText = count + ' / 5 Spuren' + (count === 5 ? ' · Vollständig' : '');
         }
 
-        // Mini-Simulator: Einvernahme
         function chooseInterrogation(choice, btnEl) {
             document.querySelectorAll('.sim-opt-btn').forEach(b => {
                 b.classList.remove('selected-best', 'selected-warn');
@@ -3639,7 +3430,6 @@
             }
         }
 
-        // 360° Radar Details
         const radarDetails = {
             einvernahme: "<strong>Einvernahme &amp; Psychologie:</strong> 6 Jahre Sondergruppe Verhandlung (ZPK Kurs 1 &amp; 2) sowie laufende Beschuldigten-Einvernahmen im SVZ (FIAZ &amp; Manipulationen) sorgen für ruhige, zielgerichtete Befragungen.",
             digital: "<strong>Digital &amp; IT-Affinität:</strong> Selbst programmierte Web-Apps, souveräner Umgang mit KI- und Recherchetools sowie tiefes Verständnis für digitale Spuren und Online-Plattformen.",
@@ -3653,7 +3443,7 @@
             document.getElementById('radar-note').innerHTML = radarDetails[key];
         }
 
-        // --- 4. INTERAKTIVE KARTE ---
+        // --- 4. WERDEGANG: INTERAKTIVE KARTE ---
         const stations = {
             flueelen: {
                 title: "🚓 Werkhof Flüelen – Bereitschafts- und Verkehrspolizei (2014–2024)",
@@ -3754,21 +3544,18 @@
             });
         });
 
-        // --- 7. CYBER-FORENSIK-LABOR (3 SPEZIAL-TOOLS + MATRIX) ---
+        // --- 7. CYBER-FORENSIK-LABOR ---
         let matrixInterval;
         const INITIAL_EVIDENCE_TEXT = "[09.12.2026 21:14:03] Beschuldigter_A: Treffpunkt wie besprochen beim Werkhof.\n[09.12.2026 21:15:47] Kontakt_B: Verstanden, Ware ist im Transporter verstaut.";
         let sealedEvidenceHash = "";
 
         async function initCyberLab() {
-            // 1. Unsichtbare Unicode-Tinte in Verdachtstext einbetten
             const cover = "Verkaufe gepflegten Lieferwagen ab Platz Erstfeld, Besichtigung nach Vereinbarung.";
             const secret = "GEHEIMCODE ENTSCHLUESSELT: GENAU SO ARBEITE ICH BEI DIGITALEN SPUREN – REMO TRESCH";
             document.getElementById("zw-input").value = encodeZeroWidth(cover, secret);
 
-            // 2. Demo-Beweisfoto (EXIF & EOF) laden
             loadDemoForensicImage();
 
-            // 3. Original SHA-256 Hash berechnen & Chat-Decoder initialisieren
             sealedEvidenceHash = await computeSha256String(INITIAL_EVIDENCE_TEXT);
             verifyEvidenceHash();
             decodeChatPayload("base64");
@@ -3915,7 +3702,7 @@
             const decoded = new TextDecoder().decode(bytes);
 
             out.innerHTML = `
-                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">🚨 ${zwCount} unsichtbare Unicode-Zeichen (${byteLen} Bytes) isoliert:</div>
+                <div style="color:#7DD3FC; font-weight:700; margin-bottom:6px;">🚨 ${zwCount} unsichtbare Unicode-Zeichen (${byteLen} Bytes) isoliert:</div>
                 <div style="background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:6px; margin-bottom:10px; font-family:'Inter',sans-serif; font-size:0.82rem;">${xrayHtml}</div>
                 <div style="color:#00FF41; font-weight:700;">✅ Entschlüsselte Botschaft:</div>
                 <div style="color:#FFFFFF; font-size:0.95rem; margin-top:4px; font-weight:700;">«${decoded.replace(/</g, "&lt;")}»</div>
@@ -3946,7 +3733,7 @@
             if (!lastEncodedStego) return;
             navigator.clipboard.writeText(lastEncodedStego);
             const out = document.getElementById("zw-encode-result");
-            out.innerHTML += `<div style="color:#38BDF8; font-size:0.78rem; margin-top:6px;">Kopiert! Füge ihn links im Scanner oder in Word/Mail ein.</div>`;
+            out.innerHTML += `<div style="color:#7DD3FC; font-size:0.78rem; margin-top:6px;">Kopiert! Füge ihn links im Scanner oder in Word/Mail ein.</div>`;
         }
 
         function transferEncodedToScanner() {
@@ -3955,13 +3742,13 @@
             decodeZeroWidthUI();
         }
 
-        // --- WERKZEUG 2: BILDFORENSIK (EXIF & HEX EOF-SCANNER) ---
+        // --- WERKZEUG 2: BILDFORENSIK ---
         function loadDemoForensicImage() {
             const metaOut = document.getElementById("exif-meta-output");
             const hexOut = document.getElementById("hex-dump-output");
 
             metaOut.innerHTML = `
-                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">📂 Datei: beweisfoto_gotthard_04.jpg (1.84 MB)</div>
+                <div style="color:#7DD3FC; font-weight:700; margin-bottom:6px;">📂 Datei: beweisfoto_gotthard_04.jpg (1.84 MB)</div>
                 <div><strong>Kamera / Gerät:</strong> Apple iPhone 16 Pro (iOS 19.2)</div>
                 <div><strong>Aufnahmezeit (EXIF):</strong> 09.12.2026, 22:41:18 CET</div>
                 <div><strong>GPS-Position:</strong> 46.8264° N, 8.6442° E (Altdorf / Erstfeld UR)
@@ -4002,22 +3789,19 @@
             const buf = await file.arrayBuffer();
             const bytes = new Uint8Array(buf);
 
-            // Hex-Header (erste 96 Bytes)
             hexOut.innerHTML = buildHexDump(bytes, 0, Math.min(96, bytes.length));
 
             const isJpeg = bytes.length > 4 && bytes[0] === 0xFF && bytes[1] === 0xD8;
             if (!isJpeg) {
                 metaOut.innerHTML = `
-                    <div style="color:#38BDF8; font-weight:700;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                    <div style="color:#7DD3FC; font-weight:700;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
                     <div style="margin-top:6px;">Format: Kein JPEG (Signatur: ${bytes[0]?.toString(16).toUpperCase()} ${bytes[1]?.toString(16).toUpperCase()}). PNG/WebP speichern meist keine Kamera-GPS-Daten.</div>
                 `;
                 return;
             }
 
-            // Echte EXIF-Analyse
             const exif = parseJpegExif(bytes);
 
-            // EOF-Check (suche letztes FF D9)
             let eoiIndex = -1;
             for (let i = bytes.length - 2; i >= 0; i--) {
                 if (bytes[i] === 0xFF && bytes[i + 1] === 0xD9) {
@@ -4040,7 +3824,7 @@
             }
 
             metaOut.innerHTML = `
-                <div style="color:#38BDF8; font-weight:700; margin-bottom:6px;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                <div style="color:#7DD3FC; font-weight:700; margin-bottom:6px;">📂 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
                 <div><strong>Kamera / Hersteller:</strong> ${exif.make || "Unbekannt"} ${exif.model || ""}</div>
                 <div><strong>Aufnahmezeit:</strong> ${exif.dateTime || "Nicht im Header hinterlegt"}</div>
                 <div><strong>Software:</strong> ${exif.software || "Original / Keine Angabe"}</div>
@@ -4147,7 +3931,7 @@
             return result;
         }
 
-        // --- WERKZEUG 3: SHA-256 BEWEISMITTEL-INTEGRITÄT & CHAT-DECODER ---
+        // --- WERKZEUG 3: SHA-256 & CHAT-DECODER ---
         async function computeSha256Buffer(buffer) {
             const hashBuf = await crypto.subtle.digest("SHA-256", buffer);
             return Array.from(new Uint8Array(hashBuf))
@@ -4193,7 +3977,7 @@
             const fileHash = await computeSha256Buffer(buf);
             const out = document.getElementById("hash-status-output");
             out.innerHTML = `
-                <div style="color:#38BDF8; font-weight:700; margin-bottom:4px;">📄 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
+                <div style="color:#7DD3FC; font-weight:700; margin-bottom:4px;">📄 Datei: ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>
                 <div style="font-size:0.76rem; color:#94A3B8;">Gerichtsfester SHA-256 Hashwert:</div>
                 <div style="font-size:0.76rem; color:#00FF41; font-weight:700; margin-top:4px;">${fileHash}</div>
                 <div class="hash-pill hash-ok">✅ Hashwert für StA-Rapport berechnet</div>
@@ -4254,7 +4038,6 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Deine Firebase-Konfiguration für kripo-bewerbung-uri
         const firebaseConfig = {
             apiKey: "AIzaSyD6xrOnxVo9FbS7ATN3BnH9O4QSGKnPaU4",
             authDomain: "kripo-bewerbung-uri.firebaseapp.com",
@@ -4264,7 +4047,6 @@
             appId: "1:934803344273:web:57a6ef605c2e08b3912830"
         };
 
-        // Geheimer PIN für den Knopf unten links:
         const ADMIN_PIN = "2027";
 
         let db = null;
@@ -4281,7 +4063,6 @@
         }
 
         async function fetchVisitorGeo() {
-            // 1. Versuch: ipwho.is (liefert IP, Ort, Region, Land, ISP & Koordinaten)
             try {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 4500);
@@ -4300,11 +4081,8 @@
                         lon: typeof data.longitude === "number" ? data.longitude : null
                     };
                 }
-            } catch (e) {
-                // Weiter zum Fallback
-            }
+            } catch (e) {}
 
-            // 2. Versuch (Fallback): ipapi.co
             try {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 4500);
@@ -4322,11 +4100,8 @@
                         lon: typeof data.longitude === "number" ? data.longitude : null
                     };
                 }
-            } catch (e) {
-                // Weiter zum reinen IP-Fallback
-            }
+            } catch (e) {}
 
-            // 3. Versuch (Fallback): nur IP über ipify
             try {
                 const res = await fetch("https://api.ipify.org?format=json");
                 const data = await res.json();
@@ -4373,12 +4148,10 @@
                     dauerSekunden: 0
                 });
 
-                // Alle 5 Sekunden die aktuelle Aufenthaltsdauer aktualisieren
                 setInterval(() => {
                     updateVisitDuration();
                 }, 5000);
 
-                // Sofort speichern, wenn der Tab verlassen oder gewechselt wird
                 document.addEventListener("visibilitychange", () => {
                     if (document.visibilityState === "hidden") {
                         updateVisitDuration();
@@ -4396,9 +4169,7 @@
                 await updateDoc(visitDocRef, {
                     dauerSekunden: sekunden
                 });
-            } catch (err) {
-                // Stiller Catch bei Netzwerkabbruch
-            }
+            } catch (err) {}
         }
 
         function formatDuration(sekunden) {
