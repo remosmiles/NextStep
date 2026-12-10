@@ -3528,17 +3528,17 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // 1. HIER DEINE FIREBASE-DATEN AUS DER FIREBASE CONSOLE EINFÜGEN:
+        // Deine Firebase-Konfiguration für kripo-bewerbung-uri
         const firebaseConfig = {
-            apiKey: "DEIN_API_KEY",
-            authDomain: "DEIN_PROJEKT.firebaseapp.com",
-            projectId: "DEIN_PROJEKT_ID",
-            storageBucket: "DEIN_PROJEKT.appspot.com",
-            messagingSenderId: "DEINE_SENDER_ID",
-            appId: "DEINE_APP_ID"
+            apiKey: "AIzaSyD6xrOnxVo9FbS7ATN3BnH9O4QSGKnPaU4",
+            authDomain: "kripo-bewerbung-uri.firebaseapp.com",
+            projectId: "kripo-bewerbung-uri",
+            storageBucket: "kripo-bewerbung-uri.firebasestorage.app",
+            messagingSenderId: "934803344273",
+            appId: "1:934803344273:web:57a6ef605c2e08b3912830"
         };
 
-        // 2. DEIN GEHEIMER PIN FÜR DEN KNOPF UNTEN LINKS:
+        // Geheimer PIN für den Knopf unten links:
         const ADMIN_PIN = "2027";
 
         let db = null;
@@ -3546,20 +3546,12 @@
         const visitStartTime = Date.now();
         let isUnlocked = false;
 
-        const isFirebaseConfigured =
-            firebaseConfig.apiKey &&
-            firebaseConfig.apiKey !== "DEIN_API_KEY" &&
-            firebaseConfig.projectId &&
-            firebaseConfig.projectId !== "DEIN_PROJEKT_ID";
-
-        if (isFirebaseConfigured) {
-            try {
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                initVisitorTracking();
-            } catch (err) {
-                console.error("Firebase Init Fehler:", err);
-            }
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            initVisitorTracking();
+        } catch (err) {
+            console.error("Firebase Init Fehler:", err);
         }
 
         async function fetchVisitorIp() {
@@ -3661,9 +3653,9 @@
             const tbody = document.getElementById("tracker-table-body");
             const statusEl = document.getElementById("tracker-status");
 
-            if (!isFirebaseConfigured || !db) {
-                statusEl.innerText = "Firebase ist noch nicht verknüpft.";
-                tbody.innerHTML = '<tr><td colspan="3">Bitte trage zuerst deine <strong>firebaseConfig</strong> im Code ein.</td></tr>';
+            if (!db) {
+                statusEl.innerText = "Firebase ist nicht verbunden.";
+                tbody.innerHTML = '<tr><td colspan="3">Verbindung zu Firestore fehlgeschlagen.</td></tr>';
                 return;
             }
 
