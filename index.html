@@ -1662,6 +1662,19 @@
             border-color: var(--kapo-sky);
         }
 
+        .geo-map-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--kapo-sky);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .geo-map-link:hover {
+            text-decoration: underline;
+        }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -2913,12 +2926,12 @@
         [ &gt;_ SYS.DECRYPT ]
     </button>
 
-    <!-- MODAL 0: GEHEIMES BESUCHER-PROTOKOLL (FIREBASE) -->
+    <!-- MODAL 0: GEHEIMES BESUCHER-PROTOKOLL (FIREBASE + IP-GEOLOKALISIERUNG) -->
     <div class="modal-backdrop" id="tracker-modal">
-        <div class="modal" style="max-width: 680px;">
+        <div class="modal" style="max-width: 860px;">
             <button class="modal-close" onclick="closeModal('tracker-modal')">&times;</button>
             <h2 style="color: #FFFFFF; font-size: 1.55rem;">🔒 Zugriffsprotokoll (Bewerbungsseite)</h2>
-            <p style="color: #94A3B8; margin-top: 6px; font-size: 0.9rem;">Übersicht der bisherigen Aufrufe aus Firebase Firestore.</p>
+            <p style="color: #94A3B8; margin-top: 6px; font-size: 0.9rem;">Übersicht der bisherigen Aufrufe inklusive geografischer IP-Ortung aus Firebase Firestore.</p>
 
             <!-- PIN-Abfrage -->
             <div id="tracker-pin-section" class="pin-box">
@@ -2941,13 +2954,14 @@
                     <thead>
                         <tr>
                             <th>IP-Adresse</th>
+                            <th>Standort &amp; Netzwerk</th>
                             <th>Datum &amp; Uhrzeit</th>
                             <th>Aufenthaltsdauer</th>
                         </tr>
                     </thead>
                     <tbody id="tracker-table-body">
                         <tr>
-                            <td colspan="3">Lade Einträge...</td>
+                            <td colspan="4">Lade Einträge...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -3511,7 +3525,7 @@
     </script>
 
     <!-- =========================================================
-         8. FIREBASE BESUCHER-TRACKING (IP, DATUM & AUFENTHALTSDAUER)
+         8. FIREBASE BESUCHER-TRACKING (IP, GEO-ORTUNG, DATUM & DAUER)
          ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -3554,22 +3568,77 @@
             console.error("Firebase Init Fehler:", err);
         }
 
-        async function fetchVisitorIp() {
+        async function fetchVisitorGeo() {
+            // 1. Versuch: ipwho.is (liefert IP, Ort, Region, Land, ISP & Koordinaten)
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 4000);
-                const res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
+                const timeoutId = setTimeout(() => controller.abort(), 4500);
+                const res = await fetch("https://ipwho.is/", { signal: controller.signal });
                 clearTimeout(timeoutId);
                 const data = await res.json();
-                return data.ip || "Unbekannt";
+                if (data && data.success !== false && data.ip) {
+                    const ortTeile = [data.city, data.region].filter(Boolean).join(", ");
+                    const landCode = data.country_code ? ` (${data.country_code})` : "";
+                    const provider = (data.connection && (data.connection.org || data.connection.isp)) || "";
+                    return {
+                        ip: data.ip,
+                        ort: (ortTeile || "Unbekannter Ort") + landCode,
+                        provider: provider,
+                        lat: typeof data.latitude === "number" ? data.latitude : null,
+                        lon: typeof data.longitude === "number" ? data.longitude : null
+                    };
+                }
             } catch (e) {
-                return "Nicht ermittelbar";
+                // Weiter zum Fallback
+            }
+
+            // 2. Versuch (Fallback): ipapi.co
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 4500);
+                const res = await fetch("https://ipapi.co/json/", { signal: controller.signal });
+                clearTimeout(timeoutId);
+                const data = await res.json();
+                if (data && data.ip) {
+                    const ortTeile = [data.city, data.region].filter(Boolean).join(", ");
+                    const landCode = data.country_code ? ` (${data.country_code})` : "";
+                    return {
+                        ip: data.ip,
+                        ort: (ortTeile || "Unbekannter Ort") + landCode,
+                        provider: data.org || "",
+                        lat: typeof data.latitude === "number" ? data.latitude : null,
+                        lon: typeof data.longitude === "number" ? data.longitude : null
+                    };
+                }
+            } catch (e) {
+                // Weiter zum reinen IP-Fallback
+            }
+
+            // 3. Versuch (Fallback): nur IP über ipify
+            try {
+                const res = await fetch("https://api.ipify.org?format=json");
+                const data = await res.json();
+                return {
+                    ip: data.ip || "Unbekannt",
+                    ort: "Standort nicht ermittelbar",
+                    provider: "",
+                    lat: null,
+                    lon: null
+                };
+            } catch (e) {
+                return {
+                    ip: "Nicht ermittelbar",
+                    ort: "–",
+                    provider: "",
+                    lat: null,
+                    lon: null
+                };
             }
         }
 
         async function initVisitorTracking() {
             if (!db) return;
-            const ip = await fetchVisitorIp();
+            const geo = await fetchVisitorGeo();
             const now = new Date();
             const datumFormatiert = now.toLocaleString("de-CH", {
                 day: "2-digit",
@@ -3582,7 +3651,11 @@
 
             try {
                 visitDocRef = await addDoc(collection(db, "kripo_bewerbung_besucher"), {
-                    ip: ip,
+                    ip: geo.ip,
+                    ort: geo.ort,
+                    provider: geo.provider,
+                    lat: geo.lat,
+                    lon: geo.lon,
                     datum: datumFormatiert,
                     timestamp: serverTimestamp(),
                     dauerSekunden: 0
@@ -3655,7 +3728,7 @@
 
             if (!db) {
                 statusEl.innerText = "Firebase ist nicht verbunden.";
-                tbody.innerHTML = '<tr><td colspan="3">Verbindung zu Firestore fehlgeschlagen.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4">Verbindung zu Firestore fehlgeschlagen.</td></tr>';
                 return;
             }
 
@@ -3670,16 +3743,23 @@
 
                 if (snapshot.empty) {
                     statusEl.innerText = "0 Aufrufe registriert";
-                    tbody.innerHTML = '<tr><td colspan="3">Noch keine Besuche gespeichert.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="4">Noch keine Besuche gespeichert.</td></tr>';
                     return;
                 }
 
                 let rows = "";
                 snapshot.forEach((docSnap) => {
                     const d = docSnap.data();
+                    const ortText = d.ort || "–";
+                    const providerText = d.provider ? `<br><span style="font-size:0.8rem; color:#94A3B8;">${d.provider}</span>` : "";
+                    const mapLink = (typeof d.lat === "number" && typeof d.lon === "number")
+                        ? `<br><a class="geo-map-link" href="https://www.google.com/maps?q=${d.lat},${d.lon}" target="_blank" rel="noopener noreferrer">📍 Karte öffnen</a>`
+                        : "";
+
                     rows += `
                         <tr>
                             <td><strong>${d.ip || "Unbekannt"}</strong></td>
+                            <td><strong>${ortText}</strong>${providerText}${mapLink}</td>
                             <td>${d.datum || "-"}</td>
                             <td>${formatDuration(d.dauerSekunden)}</td>
                         </tr>
@@ -3690,7 +3770,7 @@
                 tbody.innerHTML = rows;
             } catch (err) {
                 statusEl.innerText = "Fehler beim Laden";
-                tbody.innerHTML = '<tr><td colspan="3">Zugriff fehlgeschlagen. Prüfe die Firestore-Sicherheitsregeln.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4">Zugriff fehlgeschlagen. Prüfe die Firestore-Sicherheitsregeln.</td></tr>';
             }
         };
     </script>
