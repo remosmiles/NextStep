@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Remo Tresch | Bewerbung Ermittler Kriminalpolizei Uri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +70,10 @@
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             letter-spacing: -0.025em;
+        }
+
+        h1, h2 {
+            text-wrap: balance;
         }
 
         /* =========================================================
@@ -2233,7 +2238,7 @@
                             <span class="kicker-dot"></span>
                             Interne Bewerbung · Ermittler Kriminalpolizei Uri · Per 01.01.2027
                         </div>
-                        <h1>Viele Wege führen <span>nach Rom.</span></h1>
+                        <h1>Viele Wege führen <span>in die Kripo.</span></h1>
                         <div class="hero-subtitle">Führungserfahrung im Gepäck. Ermittlungsgeist im Fokus. – Miär fir Üri.</div>
 
                         <div class="quote-box">
@@ -2274,7 +2279,7 @@
                     <div class="trail-step" onclick="navigateTo('werdegang')">
                         <span class="trail-num">01 · Stationen</span>
                         <div class="trail-title">Mein Werdegang</div>
-                        <div class="trail-sub">Vom Werkhof Flüelen über das SVZ bis nach Rom</div>
+                        <div class="trail-sub">Vom Werkhof Flüelen über das SVZ bis in die Kripo</div>
                     </div>
                     <div class="trail-step" onclick="navigateTo('kompetenzen-lebenslauf')">
                         <span class="trail-num">02 · Profil</span>
@@ -2312,7 +2317,7 @@
 
                     <div class="map-wrapper">
                         <div class="map-controls">
-                            <span style="color: #CBD5E1; font-size: 0.93rem;">Interaktive Route: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Rom (Kriminalpolizei Uri)</span>
+                            <span style="color: #CBD5E1; font-size: 0.93rem;">Interaktive Route: Werkhof Flüelen &rarr; SVZ Erstfeld &rarr; Kriminalpolizei Uri</span>
                             <button class="btn-primary" style="padding: 10px 20px; font-size: 0.86rem;" onclick="animateRoute()">▶ Route abfahren</button>
                         </div>
 
@@ -2357,7 +2362,7 @@
 
                                 <g class="map-node" onclick="showStation('rom')">
                                     <circle cx="700" cy="80" r="16" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
-                                    <text x="700" y="48" text-anchor="middle" class="node-label" style="fill:#7DD3FC; font-size:15px;">🏛️ Rom (Kripo Uri)</text>
+                                    <text x="700" y="48" text-anchor="middle" class="node-label" style="fill:#7DD3FC; font-size:15px;">🏛️ Kriminalpolizei Uri</text>
                                     <text x="700" y="114" text-anchor="middle" class="node-sub">Ziel: Ermittler ab 01.01.2027</text>
                                 </g>
 
@@ -3328,6 +3333,7 @@
 
         // --- ÄSTHETISCHE FALLENDE LICHTPARTIKEL AUF DER STARTSEITE ---
         let homeAmbientAnimId = null;
+        let homeResizeBound = false;
 
         function startHomeAmbient() {
             const canvas = document.getElementById('home-ambient-canvas');
@@ -3339,7 +3345,10 @@
                 canvas.height = canvas.offsetHeight || window.innerHeight;
             }
             resize();
-            window.addEventListener('resize', resize);
+            if (!homeResizeBound) {
+                window.addEventListener('resize', resize);
+                homeResizeBound = true;
+            }
 
             const motes = Array.from({ length: 46 }, () => ({
                 x: Math.random() * canvas.width,
@@ -3365,7 +3374,6 @@
                 if (!document.body.classList.contains('is-home')) return;
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                // Zarte, langsam fallende vertikale Lichtfäden
                 for (const t of threads) {
                     t.y += t.speedY;
                     if (t.y - t.len > canvas.height) {
@@ -3383,7 +3391,6 @@
                     ctx.stroke();
                 }
 
-                // Schwebende, sanft sinkende Lichtpartikel
                 for (const m of motes) {
                     m.y += m.speedY;
                     m.phase += 0.015;
@@ -3587,7 +3594,7 @@
                 text: "Verantwortung für den digitalen Auftritt, eigenständige Konzeption, Dreh und Schnitt. Zeigt Kreativität, Eigeninitiative und hohe digitale Kompetenz."
             },
             rom: {
-                title: "🏛️ Rom – Ermittler Kriminalpolizei Uri (ab 01.01.2027)",
+                title: "🏛️ Kriminalpolizei Uri – Ermittler (ab 01.01.2027)",
                 text: "Mein langjähriger Traum: Alle bisherigen Stationen führen genau hierhin. Bereit, mich mit voller Energie und Ausdauer in komplexe Ermittlungen reinzubeissen."
             }
         };
@@ -3650,7 +3657,7 @@
             btnEl.classList.add('active');
         }
 
-        // --- 6. MODALS ---
+        // --- 6. MODALS & ESC-TASTE ---
         function openModal(id) {
             document.getElementById(id).classList.add('active');
         }
@@ -3663,6 +3670,16 @@
             backdrop.addEventListener('click', (e) => {
                 if (e.target === backdrop) backdrop.classList.remove('active');
             });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-backdrop.active').forEach(m => m.classList.remove('active'));
+                const labOverlay = document.getElementById('matrix-overlay');
+                if (labOverlay && labOverlay.classList.contains('active')) {
+                    closeMatrix();
+                }
+            }
         });
 
         // --- 7. CYBER-FORENSIK-LABOR ---
